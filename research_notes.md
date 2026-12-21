@@ -46,3 +46,15 @@ Here are concise, actionable notes for designing a fair rewarded ad and coin eco
 *   **Balance Match Entry Fees and Payouts:** Set standard match entry fees low (e.g., 100 gold) with a 1.8x winner payout. Ensure free-to-play players can always afford basic matches through daily login bonuses (e.g., 200 gold) without being forced to watch ads.
 *   **Incentivize Combat/Progression, Not Just Currency:** Since it’s *Warrior Battle* Ludo, use soft currency primarily for upgrading cosmetic warrior skins, custom dice, and board themes rather than core gameplay advantages, preventing a "pay-to-win" perception.
 *   **Capacitor-Specific Implementation Note:** Preload your ad plugins (like AdMob) during the splash screen and handle offline states gracefully in JavaScript so the game doesn’t freeze or soft-lock when a player has poor mobile connectivity.
+
+
+---
+### [2026-12-21 21:30 UTC] Online multiplayer room sync and reconnect handling with Firebase Realtime DB
+
+Here are concise, actionable notes for your HTML5/Capacitor Android game:
+
+*   **Implement Exponential Backoff for Reconnects:** Use Firebase’s built-in `.info/connected` reference. When offline, cache player state locally in `localStorage` and attempt auto-reconnects with randomized exponential backoff (e.g., 2s, 4s, 8s) to prevent server flooding.
+*   **Use Server-Authoritative Timestamps:** Do not trust the local Capacitor device clock for turn timers or dice rolls. Use `firebase.database.ServerValue.TIMESTAMP` to sync game state and handle disconnections fairly during active turns.
+*   **Leverage `onDisconnect()` Handlers:** The moment a player joins a room, set up a Firebase `onDisconnect().update({ status: 'disconnected', lastActive: ServerValue.TIMESTAMP })` trigger so the database automatically flags dropped connections without waiting for timeouts.
+*   **Design a 30-Second Grace Period State:** When a player drops, change their room status to `reconnecting` and start a 30-second countdown in the database. AI takes over if they don't return; if they reconnect, seamlessly push the latest board state via snapshot.
+*   **Handle Mobile Lifecycle Events:** Capacitor apps frequently lose focus or sleep in Android background states. Listen to `document.addEventListener('pause')` to pause socket traffic gracefully, and `'resume'` to immediately force a Firebase connection sync and state validation.
