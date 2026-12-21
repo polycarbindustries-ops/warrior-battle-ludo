@@ -18,7 +18,8 @@ TOPICS = [
     "Viral short-form video hooks (Reels/YouTube Shorts) for showcasing Warrior Battle Ludo",
 ]
 
-hour_index = datetime.datetime.utcnow().hour % len(TOPICS)
+now_utc = datetime.datetime.now(datetime.UTC)
+hour_index = now_utc.hour % len(TOPICS)
 topic = TOPICS[hour_index]
 
 prompt = (
@@ -27,7 +28,7 @@ prompt = (
     f"Include 4-5 bullet points with concrete implementation ideas. Keep it short and clear."
 )
 
-url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={API_KEY}"
+url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={API_KEY}"
 payload = json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode("utf-8")
 req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"}, method="POST")
 
@@ -35,7 +36,7 @@ with urllib.request.urlopen(req, timeout=60) as resp:
     data = json.loads(resp.read().decode("utf-8"))
 
 text = data["candidates"][0]["content"]["parts"][0]["text"]
-timestamp = datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC")
+timestamp = now_utc.strftime("%Y-%m-%d %H:%M UTC")
 
 entry = f"\n\n---\n### [{timestamp}] {topic}\n\n{text}\n"
 
