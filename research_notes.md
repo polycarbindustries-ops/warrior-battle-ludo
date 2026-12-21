@@ -70,3 +70,15 @@ Here are concise, practical balancing notes for 'Warrior Battle Ludo' power-up t
 *   **Shield Tile (1-Turn Invulnerability):** Make the shield absorb one hostile landing or attack, then shatter immediately. Do not allow stacking multiple shields on a single token to prevent invincible turtle strategies.
 *   **Double Roll (Bonus Turn):** If the player rolls doubles *and* lands on this tile, cap the max consecutive bonus turns at two. This eliminates infinite-loop RNG frustration for opponents.
 *   **Capacitor Performance & UX:** Execute all tile landing animations and state updates under 300ms in JavaScript. Queue particle effects via CSS rather than heavy DOM manipulation to ensure steady 60fps on low-end Android devices.
+
+
+---
+### [2026-12-21 23:27 UTC] Viral short-form video hooks (Reels/YouTube Shorts) for showcasing Warrior Battle Ludo
+
+Here are concise, actionable short-form video hooks for **Warrior Battle Ludo**:
+
+*   **The "Betrayal/Revenge" Hook:** Start a video mid-game with text overlay: *"Destroying my best friend’s winning streak in 3 seconds."* Show the exact moment you land on their piece and send them back to start, followed by their live or simulated reaction. 
+*   **The "Visual Contrast" Hook:** Use the split-screen or fast-zoom technique. Text: *"Regular Ludo vs. WARRIOR Ludo."* Show a boring standard move on one side, then cut instantly to an epic combat animation, hero ability, or board destruction event in your game.
+*   **The "Impossible Odds" Comeback:** Open with the health bar flashing red and the opponent about to win. Text: *"Down to my last HP... watch this insane 6-roll clutch."* Fast-forward through the tense dice roll and dramatic win screen.
+*   **The "Mechanic Flex" Hook:** Highlight a unique gameplay feature immediately. Text: *"Ludo is cool, but can you use special powers to assassinate your opponent's tokens?"* Show a character ability or battle mechanic in action within the first 2 seconds to stop the scroll.
+*   **The "Challenge/Call to Action" Hook:** Directly address the viewer: *"I bet you can't beat me in Warrior Battle Ludo."* Show a fast-paced clip of a tricky board state, then end the video with: *"Download free on Android and prove me wrong."*
