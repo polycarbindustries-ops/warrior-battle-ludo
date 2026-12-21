@@ -11,3 +11,15 @@ Here are concise, actionable AI heuristics for your Ludo bot, optimized for perf
 *   **Home Run Efficiency:** Prioritize advancing tokens that are closest to the home column to finish the game faster. *Implementation:* Score = (Tiles Traveled). Once a token enters the home stretch, add a heavy bonus multiplier (e.g., +10 per step closer to home) to prevent the AI from dithering near the finish line.
 *   **Risk vs. Reward (Vulnerability Minimization):** Avoid moving vulnerable tokens out of safe zones if enemy tokens are directly behind them (1 to 6 steps). *Implementation:* Check if any opponent token lies within a 6-tile reverse radius of the *destination* tile. If yes, apply a negative weight penalty proportional to the danger.
 *   **Base Deployment Balance:** Don't hoard tokens in the base, but don't over-expose them either. *Implementation:* If a `6` is rolled and the AI has < 2 tokens on the board, force-spawn from base. Otherwise, evaluate spawning as a standard move against board-position alternatives.
+
+
+---
+### [2026-12-21 18:37 UTC] Smart AI bot heuristics for Ludo (capture priority, safe tiles, home run)
+
+Here are concise, actionable AI heuristics for 'Warrior Battle Ludo' on Android:
+
+*   **Prioritize Capturing Over Advancing:** Assign a high reward score to moves that capture opponent tokens. If a capture is available within 1-6 steps, the AI must take it 80% of the time, even if it delays home progress.
+*   **Safety-First Tile Weighting:** Evaluate destination tiles using a scoring matrix: Safe Stars/Globes (+50 pts), standard paths (+10 pts), and tiles vulnerable to enemy capture within 1-6 steps (-30 pts). Force the AI to prefer safe zones when no capture is available.
+*   **Risk Management for Lead Tokens:** Implement a "leader" threshold. If a token is past the halfway mark, increase its movement priority by +20% to push toward the home stretch, bypassing minor tactical plays unless a capture is guaranteed.
+*   **Tactical "Home Run" Efficiency:** When entering the home column, calculate exact dice requirements. Prioritize moving tokens that can home in fewer turns to clear board congestion and reduce the risk of late-game blocks.
+*   **Dynamic Difficulty Scaling (DDS):** Introduce a randomness factor (epsilon-greedy) based on player win-rate. At Easy difficulty, inject 30% suboptimal moves (ignoring captures); at Hard difficulty, execute the highest-scored heuristic move 95% of the time.
