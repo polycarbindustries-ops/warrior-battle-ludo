@@ -28,7 +28,7 @@ prompt = (
     f"Include 4-5 bullet points with concrete implementation ideas. Keep it short and clear."
 )
 
-url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={API_KEY}"
+url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key={API_KEY}"
 payload = json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode("utf-8")
 req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"}, method="POST")
 
