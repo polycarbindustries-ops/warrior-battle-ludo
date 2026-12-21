@@ -23,3 +23,14 @@ Here are concise, actionable AI heuristics for 'Warrior Battle Ludo' on Android:
 *   **Risk Management for Lead Tokens:** Implement a "leader" threshold. If a token is past the halfway mark, increase its movement priority by +20% to push toward the home stretch, bypassing minor tactical plays unless a capture is guaranteed.
 *   **Tactical "Home Run" Efficiency:** When entering the home column, calculate exact dice requirements. Prioritize moving tokens that can home in fewer turns to clear board congestion and reduce the risk of late-game blocks.
 *   **Dynamic Difficulty Scaling (DDS):** Introduce a randomness factor (epsilon-greedy) based on player win-rate. At Easy difficulty, inject 30% suboptimal moves (ignoring captures); at Hard difficulty, execute the highest-scored heuristic move 95% of the time.
+
+
+---
+### [2026-12-21 19:38 UTC] Fast 60 FPS board rendering and animation tips for Capacitor Android WebView
+
+Here are concise, practical tips for smooth 60 FPS rendering and animation in your Capacitor Android game:
+
+*   **Force Hardware Acceleration & Composite Layers:** Add `transform: translateZ(0)` or `will-change: transform, opacity` to moving game pieces and the board container to force GPU rasterization and avoid layout thrashing.
+*   **Use CSS/Web Animations over JS loops:** Prefer CSS transitions or the native Web Animations API for pawn movements and dice rolls; they run off the main thread in the WebView compositor.
+*   **Optimize DOM Nodes & Canvas Offloading:** Keep the static board as a single static image or `<canvas>` layer, and only animate lightweight DOM elements (the pawns) on top to minimize layout repaints.
+*   **Thrive on `requestAnimationFrame`:** If using
