@@ -45,6 +45,7 @@
       text-transform: uppercase;
       background: #dc2626;
       color: #fff;
+      box-shadow: 0 0 12px rgba(220, 38, 38, 0.6);
     }
     #board-wrap {
       width: min(94vw, 440px);
@@ -74,7 +75,7 @@
     .path-green  { background: #dcfce7; }
     .path-yellow { background: #fef3c7; }
     .path-blue   { background: #e0f2fe; }
-    .safe-cell::after { content: '★'; color: rgba(15, 23, 42, 0.45); font-size: 11px; }
+    .safe-cell::after { content: '★'; color: rgba(15, 23, 42, 0.55); font-size: 11px; }
     .center-shrine { background: conic-gradient(from 45deg, #dc2626 0 90deg, #16a34a 90deg 180deg, #f59e0b 180deg 270deg, #0ea5e9 270deg 360deg); }
     #tokens-layer { position: absolute; inset: 6px; pointer-events: none; }
     .warrior-token {
@@ -88,7 +89,7 @@
       z-index: 5;
     }
     .warrior-token img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 4px 4px rgba(0,0,0,0.55)); }
-    .warrior-token.movable { z-index: 12; filter: drop-shadow(0 0 8px #fff) brightness(1.15); }
+    .warrior-token.movable { z-index: 12; filter: drop-shadow(0 0 8px #fff) brightness(1.18); }
     #controls {
       width: 100%;
       max-width: 480px;
@@ -101,7 +102,7 @@
       justify-content: space-between;
       gap: 12px;
     }
-    #status-text { font-size: 13px; color: #e2e8f0; flex: 1; }
+    #status-text { font-size: 13px; color: #e2e8f0; flex: 1; line-height: 1.35; }
     #dice-btn {
       width: 66px;
       height: 66px;
@@ -112,7 +113,9 @@
       font-size: 28px;
       font-weight: 900;
       cursor: pointer;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.45);
     }
+    #dice-btn:active { transform: scale(0.92); }
     #finisher-toast {
       position: fixed;
       top: 50%;
@@ -138,165 +141,271 @@
     <div class="title">WARRIOR BATTLE LUDO</div>
     <div id="turn-badge" class="turn-badge">RED TURN</div>
   </header>
+
   <div id="board-wrap">
     <div id="board"></div>
     <div id="tokens-layer"></div>
   </div>
+
   <div id="controls">
     <div id="status-text">Tap the dice to begin the battle!</div>
-    <button id="dice-btn">🎲</button>
+    <button id="dice-btn" type="button">🎲</button>
   </div>
+
   <div id="finisher-toast">TITAN SLAM!</div>
-  <script type="module">
-    import { GameEngine } from './game-engine/game_logic.js';
-    import { IdleMotionController } from './game-engine/idle_motion.js';
-    const ASSETS = {
-      red:    { id: 'hammer_titan', img: 'assets/characters/hammer_titan.png', color: '#dc2626' },
-      green:  { id: 'blade_master', img: 'assets/characters/blade_master.png', color: '#16a34a' },
-      yellow: { id: 'fire_mage',    img: 'assets/characters/fire_mage.png',    color: '#f59e0b' },
-      blue:   { id: 'frost_knight', img: 'assets/characters/frost_knight.png', color: '#0ea5e9' }
-    };
-    const SAFE_TILES = [1, 9, 14, 22, 27, 35, 40, 48];
-    const TRACK_COORDS = [
-      [6,1],[6,2],[6,3],[6,4],[6,5],[5,6],[4,6],[3,6],[2,6],[1,6],[0,6],[0,7],[0,8],
-      [1,8],[2,8],[3,8],[4,8],[5,8],[6,9],[6,10],[6,11],[6,12],[6,13],[6,14],[7,14],[8,14],
-      [8,13],[8,12],[8,11],[8,10],[8,9],[9,8],[10,8],[11,8],[12,8],[13,8],[14,8],[14,7],[14,6],
-      [13,6],[12,6],[11,6],[10,6],[9,6],[8,5],[8,4],[8,3],[8,2],[8,1],[8,0],[7,0],[6,0]
-    ];
-    const BASE_COORDS = {
-      red:    [[2,2],[2,3],[3,2],[3,3]],
-      green:  [[2,11],[2,12],[3,11],[3,12]],
-      yellow: [[11,11],[11,12],[12,11],[12,12]],
-      blue:   [[11,2],[11,3],[12,2],[12,3]]
-    };
-    const HOME_COORDS = {
-      red:    [[7,1],[7,2],[7,3],[7,4],[7,5]],
-      green:  [[1,7],[2,7],[3,7],[4,7],[5,7]],
-      yellow: [[7,13],[7,12],[7,11],[7,10],[7,9]],
-      blue:   [[13,7],[12,7],[11,7],[10,7],[9,7]]
-    };
-    const engine = new GameEngine({ mode: 'offline' });
-    const idleCtrl = new IdleMotionController();
-    const tokenEls = new Map();
-    const boardEl = document.getElementById('board');
-    const tokensLayer = document.getElementById('tokens-layer');
-    const diceBtn = document.getElementById('dice-btn');
-    const statusText = document.getElementById('status-text');
-    const turnBadge = document.getElementById('turn-badge');
-    const finisherToast = document.getElementById('finisher-toast');
-    function buildBoard() {
-      boardEl.innerHTML = '';
-      for (let r = 0; r < 15; r++) {
-        for (let c = 0; c < 15; c++) {
-          const cell = document.createElement('div');
-          cell.className = 'cell';
-          if (r < 6 && c < 6) cell.classList.add('home-red');
-          else if (r < 6 && c > 8) cell.classList.add('home-green');
-          else if (r > 8 && c > 8) cell.classList.add('home-yellow');
-          else if (r > 8 && c < 6) cell.classList.add('home-blue');
-          else if (r >= 6 && r <= 8 && c >= 6 && c <= 8) cell.classList.add('center-shrine');
-          else if (r === 7 && c >= 1 && c <= 5) cell.classList.add('path-red');
-          else if (c === 7 && r >= 1 && r <= 5) cell.classList.add('path-green');
-          else if (r === 7 && c >= 9 && c <= 13) cell.classList.add('path-yellow');
-          else if (c === 7 && r >= 9 && r <= 13) cell.classList.add('path-blue');
-          const idx = TRACK_COORDS.findIndex(([tr, tc]) => tr === r && tc === c);
-          if (idx !== -1 && SAFE_TILES.includes(idx + 1)) cell.classList.add('safe-cell');
-          boardEl.appendChild(cell);
+
+  <script>
+    (function () {
+      const BOARD_TOTAL_TILES = 52;
+      const SAFE_TILES = [1, 9, 14, 22, 27, 35, 40, 48];
+      const START_TILES = { red: 1, green: 14, yellow: 27, blue: 40 };
+
+      const ASSETS = {
+        red:    { id: 'hammer_titan', img: 'assets/characters/hammer_titan.png', color: '#dc2626' },
+        green:  { id: 'blade_master', img: 'assets/characters/blade_master.png', color: '#16a34a' },
+        yellow: { id: 'fire_mage',    img: 'assets/characters/fire_mage.png',    color: '#f59e0b' },
+        blue:   { id: 'frost_knight', img: 'assets/characters/frost_knight.png', color: '#0ea5e9' }
+      };
+
+      const TRACK_COORDS = [
+        [6,1],[6,2],[6,3],[6,4],[6,5],[5,6],[4,6],[3,6],[2,6],[1,6],[0,6],[0,7],[0,8],
+        [1,8],[2,8],[3,8],[4,8],[5,8],[6,9],[6,10],[6,11],[6,12],[6,13],[6,14],[7,14],[8,14],
+        [8,13],[8,12],[8,11],[8,10],[8,9],[9,8],[10,8],[11,8],[12,8],[13,8],[14,8],[14,7],[14,6],
+        [13,6],[12,6],[11,6],[10,6],[9,6],[8,5],[8,4],[8,3],[8,2],[8,1],[8,0],[7,0],[6,0]
+      ];
+      const BASE_COORDS = {
+        red:    [[2,2],[2,3],[3,2],[3,3]],
+        green:  [[2,11],[2,12],[3,11],[3,12]],
+        yellow: [[11,11],[11,12],[12,11],[12,12]],
+        blue:   [[11,2],[11,3],[12,2],[12,3]]
+      };
+      const HOME_COORDS = {
+        red:    [[7,1],[7,2],[7,3],[7,4],[7,5]],
+        green:  [[1,7],[2,7],[3,7],[4,7],[5,7]],
+        yellow: [[7,13],[7,12],[7,11],[7,10],[7,9]],
+        blue:   [[13,7],[12,7],[11,7],[10,7],[9,7]]
+      };
+
+      // Inline Game Engine
+      const state = {
+        currentTurn: 'red',
+        diceValue: 0,
+        consecutiveSixes: 0,
+        turnHasRolled: false,
+        tokens: {}
+      };
+      ['red', 'green', 'yellow', 'blue'].forEach(team => {
+        state.tokens[team] = Array.from({ length: 4 }, (_, i) => ({
+          id: team + '_' + i, team, index: i, state: 'BASE', position: 0, tileId: -1
+        }));
+      });
+
+      // Inline Idle Motion Controller
+      const idleStates = new Map();
+      function registerIdle(id, warriorId) {
+        idleStates.set(id, { warriorId, offset: Math.random() * Math.PI * 2, speed: 1.5 + Math.random() * 0.5 });
+      }
+
+      const boardEl = document.getElementById('board');
+      const tokensLayer = document.getElementById('tokens-layer');
+      const diceBtn = document.getElementById('dice-btn');
+      const statusText = document.getElementById('status-text');
+      const turnBadge = document.getElementById('turn-badge');
+      const finisherToast = document.getElementById('finisher-toast');
+      const tokenEls = new Map();
+
+      function buildBoard() {
+        boardEl.innerHTML = '';
+        for (let r = 0; r < 15; r++) {
+          for (let c = 0; c < 15; c++) {
+            const cell = document.createElement('div');
+            cell.className = 'cell';
+            if (r < 6 && c < 6) cell.classList.add('home-red');
+            else if (r < 6 && c > 8) cell.classList.add('home-green');
+            else if (r > 8 && c > 8) cell.classList.add('home-yellow');
+            else if (r > 8 && c < 6) cell.classList.add('home-blue');
+            else if (r >= 6 && r <= 8 && c >= 6 && c <= 8) cell.classList.add('center-shrine');
+            else if (r === 7 && c >= 1 && c <= 5) cell.classList.add('path-red');
+            else if (c === 7 && r >= 1 && r <= 5) cell.classList.add('path-green');
+            else if (r === 7 && c >= 9 && c <= 13) cell.classList.add('path-yellow');
+            else if (c === 7 && r >= 9 && r <= 13) cell.classList.add('path-blue');
+            const idx = TRACK_COORDS.findIndex(([tr, tc]) => tr === r && tc === c);
+            if (idx !== -1 && SAFE_TILES.includes(idx + 1)) cell.classList.add('safe-cell');
+            boardEl.appendChild(cell);
+          }
         }
       }
-    }
-    function createTokens() {
-      for (const team of ['red', 'green', 'yellow', 'blue']) {
-        engine.state.tokens[team].forEach(token => {
-          const el = document.createElement('div');
-          el.className = 'warrior-token';
-          const img = document.createElement('img');
-          img.src = ASSETS[team].img;
-          img.alt = ASSETS[team].id;
-          el.appendChild(img);
-          el.addEventListener('click', () => handleTokenClick(token));
-          tokensLayer.appendChild(el);
-          tokenEls.set(token.id, el);
-          idleCtrl.registerToken(token.id, ASSETS[team].id);
+
+      function createTokens() {
+        ['red', 'green', 'yellow', 'blue'].forEach(team => {
+          state.tokens[team].forEach(token => {
+            const el = document.createElement('div');
+            el.className = 'warrior-token';
+            const img = document.createElement('img');
+            img.src = ASSETS[team].img;
+            img.alt = ASSETS[team].id;
+            el.appendChild(img);
+            el.addEventListener('click', () => handleTokenClick(token));
+            tokensLayer.appendChild(el);
+            tokenEls.set(token.id, el);
+            registerIdle(token.id, ASSETS[team].id);
+          });
         });
       }
-    }
-    function getTokenGridCoord(token) {
-      if (token.state === 'BASE') return BASE_COORDS[token.team][token.index];
-      if (token.state === 'VICTORY') return [7, 7];
-      if (token.state === 'HOME_STRETCH') return HOME_COORDS[token.team][Math.min(4, Math.max(0, token.position - 52))];
-      return TRACK_COORDS[(token.tileId - 1) % 52] || [7, 7];
-    }
-    function syncTokenPositions(movableIds = new Set()) {
-      for (const team of ['red', 'green', 'yellow', 'blue']) {
-        engine.state.tokens[team].forEach(token => {
-          const el = tokenEls.get(token.id);
-          const [r, c] = getTokenGridCoord(token);
-          el.style.left = `${(c / 15) * 100 - 1.2}%`;
-          el.style.top = `${(r / 15) * 100 - 2.6}%`;
-          el.classList.toggle('movable', movableIds.has(token.id));
+
+      function getCoord(token) {
+        if (token.state === 'BASE') return BASE_COORDS[token.team][token.index];
+        if (token.state === 'VICTORY') return [7, 7];
+        if (token.state === 'HOME_STRETCH') return HOME_COORDS[token.team][Math.min(4, Math.max(0, token.position - 52))];
+        return TRACK_COORDS[(token.tileId - 1) % 52] || [7, 7];
+      }
+
+      function syncPositions(movableIds = new Set()) {
+        ['red', 'green', 'yellow', 'blue'].forEach(team => {
+          state.tokens[team].forEach(token => {
+            const el = tokenEls.get(token.id);
+            const [r, c] = getCoord(token);
+            el.style.left = ((c / 15) * 100 - 1.2) + '%';
+            el.style.top = ((r / 15) * 100 - 2.6) + '%';
+            el.classList.toggle('movable', movableIds.has(token.id));
+          });
         });
       }
-    }
-    function showToast(text) {
-      finisherToast.textContent = text;
-      finisherToast.classList.add('show');
-      setTimeout(() => finisherToast.classList.remove('show'), 1400);
-    }
-    function updateHeader() {
-      const team = engine.state.currentTurn;
-      turnBadge.textContent = `${team.toUpperCase()} TURN`;
-      turnBadge.style.background = ASSETS[team].color;
-    }
-    let currentMovable = new Set();
-    let isAnimating = false;
-    function handleDiceRoll() {
-      if (isAnimating || engine.state.turnHasRolled) return;
-      const res = engine.rollDice();
-      if (!res) return;
-      diceBtn.textContent = String(res.value);
-      if (res.penalized) { statusText.textContent = 'Three 6s! Turn skipped.'; updateHeader(); return; }
-      const movable = engine.getMovableTokens(engine.state.currentTurn, res.value);
-      if (movable.length === 0) {
-        statusText.textContent = `Rolled ${res.value} — no valid moves.`;
-        setTimeout(() => { engine.nextTurn(); updateHeader(); syncTokenPositions(); diceBtn.textContent = '🎲'; }, 750);
-        return;
+
+      function updateHeader() {
+        const team = state.currentTurn;
+        turnBadge.textContent = team.toUpperCase() + ' TURN';
+        turnBadge.style.background = ASSETS[team].color;
+        turnBadge.style.boxShadow = '0 0 12px ' + ASSETS[team].color;
       }
-      currentMovable = new Set(movable.map(t => t.id));
-      statusText.textContent = `Rolled ${res.value}! Tap a glowing warrior.`;
-      syncTokenPositions(currentMovable);
-    }
-    function handleTokenClick(token) {
-      if (isAnimating || !currentMovable.has(token.id)) return;
-      isAnimating = true;
-      currentMovable.clear();
-      syncTokenPositions();
-      const steps = token.state === 'BASE' ? 1 : engine.state.diceValue;
-      engine.moveToken(token, steps, () => syncTokenPositions(), (evt) => {
-        if (evt.type === 'COMBAT_KILL') {
-          showToast(evt.finisherType.replace('_', ' ') + '!');
-          statusText.textContent = `${evt.attacker.team.toUpperCase()} captured ${evt.victim.team.toUpperCase()}!`;
-          engine.state.turnHasRolled = false;
-        } else if (evt.type === 'TEAM_VICTORY') showToast(`${evt.team.toUpperCase()} WINS!`);
-        isAnimating = false;
-        syncTokenPositions();
+
+      function nextTurn() {
+        const order = ['red', 'green', 'yellow', 'blue'];
+        state.currentTurn = order[(order.indexOf(state.currentTurn) + 1) % 4];
+        state.turnHasRolled = false;
+        state.diceValue = 0;
+        diceBtn.textContent = '🎲';
         updateHeader();
-        if (!engine.state.turnHasRolled) diceBtn.textContent = '🎲';
-      });
-    }
-    function animateIdle(now) {
-      for (const [tokenId, el] of tokenEls.entries()) {
-        const tf = idleCtrl.getTransform(tokenId, now);
-        el.style.transform = `translateY(${tf.yOffset}px) scale(${tf.scaleX}, ${tf.scaleY}) rotate(${tf.rotZ}rad)`;
       }
+
+      function showToast(text) {
+        finisherToast.textContent = text;
+        finisherToast.classList.add('show');
+        setTimeout(() => finisherToast.classList.remove('show'), 1300);
+      }
+
+      let currentMovable = new Set();
+      let isAnimating = false;
+
+      function handleDiceRoll() {
+        if (isAnimating || state.turnHasRolled) return;
+        const val = Math.floor(Math.random() * 6) + 1;
+        state.diceValue = val;
+        state.turnHasRolled = true;
+        diceBtn.textContent = String(val);
+
+        if (val === 6) {
+          state.consecutiveSixes++;
+          if (state.consecutiveSixes === 3) {
+            state.consecutiveSixes = 0;
+            statusText.textContent = 'Three 6s! Turn skipped.';
+            setTimeout(nextTurn, 700);
+            return;
+          }
+        } else {
+          state.consecutiveSixes = 0;
+        }
+
+        const movable = state.tokens[state.currentTurn].filter(t =>
+          (t.state === 'BASE' && val === 6) ||
+          ((t.state === 'TRACK' || t.state === 'HOME_STRETCH') && t.position + val <= 57)
+        );
+
+        if (movable.length === 0) {
+          statusText.textContent = 'Rolled ' + val + ' — no moves. Next turn!';
+          setTimeout(nextTurn, 750);
+          return;
+        }
+
+        currentMovable = new Set(movable.map(t => t.id));
+        statusText.textContent = 'Rolled ' + val + '! Tap a glowing warrior.';
+        syncPositions(currentMovable);
+      }
+
+      function handleTokenClick(token) {
+        if (isAnimating || !currentMovable.has(token.id)) return;
+        isAnimating = true;
+        currentMovable.clear();
+        syncPositions();
+
+        const steps = token.state === 'BASE' ? 1 : state.diceValue;
+        let done = 0;
+        const timer = setInterval(() => {
+          if (done < steps) {
+            done++;
+            if (token.state === 'BASE') {
+              token.state = 'TRACK';
+              token.position = 1;
+              token.tileId = START_TILES[token.team];
+            } else {
+              token.position++;
+              if (token.position <= 51) {
+                token.tileId = ((START_TILES[token.team] - 1 + (token.position - 1)) % BOARD_TOTAL_TILES) + 1;
+              } else if (token.position < 57) {
+                token.state = 'HOME_STRETCH';
+              } else {
+                token.state = 'VICTORY';
+              }
+            }
+            syncPositions();
+          } else {
+            clearInterval(timer);
+            let killed = false;
+            if (token.state === 'TRACK' && !SAFE_TILES.includes(token.tileId)) {
+              ['red', 'green', 'yellow', 'blue'].forEach(enemyTeam => {
+                if (enemyTeam === token.team) return;
+                const victim = state.tokens[enemyTeam].find(e => e.state === 'TRACK' && e.tileId === token.tileId);
+                if (victim) {
+                  victim.state = 'BASE'; victim.position = 0; victim.tileId = -1;
+                  killed = true;
+                  const fNames = { red: 'TITAN SLAM!', green: 'CROSS SLASH!', yellow: 'INFERNO BLAST!', blue: 'FREEZE SHATTER!' };
+                  showToast(fNames[token.team]);
+                  statusText.textContent = token.team.toUpperCase() + ' captured ' + enemyTeam.toUpperCase() + '! Roll again.';
+                }
+              });
+            }
+            isAnimating = false;
+            syncPositions();
+            if (state.diceValue === 6 || killed) {
+              state.turnHasRolled = false;
+              diceBtn.textContent = '🎲';
+            } else {
+              nextTurn();
+              statusText.textContent = state.currentTurn.toUpperCase() + ' turn — tap the dice!';
+            }
+          }
+        }, 250);
+      }
+
+      function animateIdle(now) {
+        tokenEls.forEach((el, id) => {
+          const s = idleStates.get(id);
+          const t = (now / 1000) * s.speed + s.offset;
+          const y = Math.sin(t) * (s.warriorId === 'fire_mage' ? 4 : 1.5);
+          const sy = 1 + Math.sin(t) * 0.025;
+          const rz = Math.sin(t * 0.6) * 0.025;
+          el.style.transform = `translateY(${y.toFixed(2)}px) scaleY(${sy.toFixed(4)}) rotate(${rz.toFixed(4)}rad)`;
+        });
+        requestAnimationFrame(animateIdle);
+      }
+
+      diceBtn.addEventListener('click', handleDiceRoll);
+      buildBoard();
+      createTokens();
+      syncPositions();
+      updateHeader();
       requestAnimationFrame(animateIdle);
-    }
-    diceBtn.addEventListener('click', handleDiceRoll);
-    buildBoard();
-    createTokens();
-    syncTokenPositions();
-    updateHeader();
-    requestAnimationFrame(animateIdle);
+    })();
   </script>
 </body>
 </html>
