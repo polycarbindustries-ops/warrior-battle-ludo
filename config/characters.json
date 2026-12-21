@@ -1,0 +1,105 @@
+{
+  "version": "1.0.0",
+  "warriors": [
+    {
+      "id": "hammer_titan",
+      "team": "red",
+      "name": "Hammer Titan",
+      "role": "Heavy Brawler",
+      "asset": "assets/characters/hammer_titan.png",
+      "colors": {
+        "primary": "#DC2626",
+        "accent": "#7F1D1D",
+        "glow": "#FF4500"
+      },
+      "movement": {
+        "walkStyle": "heavy_stomp",
+        "stepDurationMs": 320,
+        "dustParticle": true
+      },
+      "finisher": {
+        "id": "titan_slam",
+        "name": "Titan Slam",
+        "durationMs": 1100,
+        "cameraZoom": 1.45,
+        "screenShake": 0.85,
+        "sfx": "hammer_slam_boom"
+      }
+    },
+    {
+      "id": "blade_master",
+      "team": "green",
+      "name": "Blade Master",
+      "role": "Agile Assassin",
+      "asset": "assets/characters/blade_master.png",
+      "colors": {
+        "primary": "#16A34A",
+        "accent": "#14532D",
+        "glow": "#00FF88"
+      },
+      "movement": {
+        "walkStyle": "agile_dash",
+        "stepDurationMs": 220,
+        "trailParticle": true
+      },
+      "finisher": {
+        "id": "cross_slash",
+        "name": "Cross Slash",
+        "durationMs": 850,
+        "cameraZoom": 1.4,
+        "screenShake": 0.45,
+        "sfx": "katana_cross_slash"
+      }
+    },
+    {
+      "id": "fire_mage",
+      "team": "yellow",
+      "name": "Fire Mage",
+      "role": "Blazing Pyromancer",
+      "asset": "assets/characters/fire_mage.png",
+      "colors": {
+        "primary": "#F59E0B",
+        "accent": "#B45309",
+        "glow": "#FFAA00"
+      },
+      "movement": {
+        "walkStyle": "hover_glide",
+        "stepDurationMs": 270,
+        "emberParticle": true
+      },
+      "finisher": {
+        "id": "inferno_blast",
+        "name": "Inferno Blast",
+        "durationMs": 1000,
+        "cameraZoom": 1.38,
+        "screenShake": 0.65,
+        "sfx": "fireball_explosion"
+      }
+    },
+    {
+      "id": "frost_knight",
+      "team": "blue",
+      "name": "Frost Knight",
+      "role": "Crystalline Paladin",
+      "asset": "assets/characters/frost_knight.png",
+      "colors": {
+        "primary": "#0EA5E9",
+        "accent": "#0C4A6E",
+        "glow": "#38BDF8"
+      },
+      "movement": {
+        "walkStyle": "crystalline_march",
+        "stepDurationMs": 290,
+        "frostParticle": true
+      },
+      "finisher": {
+        "id": "freeze_shatter",
+        "name": "Freeze & Shatter",
+        "durationMs": 1200,
+        "cameraZoom": 1.42,
+        "screenShake": 0.55,
+        "sfx": "ice_freeze_shatter"
+      }
+    }
+  ]
+}
