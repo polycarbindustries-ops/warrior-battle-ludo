@@ -58,3 +58,15 @@ Here are concise, actionable notes for your HTML5/Capacitor Android game:
 *   **Leverage `onDisconnect()` Handlers:** The moment a player joins a room, set up a Firebase `onDisconnect().update({ status: 'disconnected', lastActive: ServerValue.TIMESTAMP })` trigger so the database automatically flags dropped connections without waiting for timeouts.
 *   **Design a 30-Second Grace Period State:** When a player drops, change their room status to `reconnecting` and start a 30-second countdown in the database. AI takes over if they don't return; if they reconnect, seamlessly push the latest board state via snapshot.
 *   **Handle Mobile Lifecycle Events:** Capacitor apps frequently lose focus or sleep in Android background states. Listen to `document.addEventListener('pause')` to pause socket traffic gracefully, and `'resume'` to immediately force a Firebase connection sync and state validation.
+
+
+---
+### [2026-12-21 22:30 UTC] Power-up tile balancing (Dash, Swap, Shield, Double Roll) in battle Ludo
+
+Here are concise, practical balancing notes for 'Warrior Battle Ludo' power-up tiles:
+
+*   **Dash Tile (+3 Steps + Extra Turn):** Cap usage to once per full board circuit and prevent it from triggering an immediate win entry. This stops runaway momentum while keeping the high-risk, high-reward rush feel.
+*   **Swap Tile (Position Exchange):** Restrict targeting to enemies *ahead* of you who are outside their safe zone. This prevents griefing players who just left base while still rewarding strategic positioning.
+*   **Shield Tile (1-Turn Invulnerability):** Make the shield absorb one hostile landing or attack, then shatter immediately. Do not allow stacking multiple shields on a single token to prevent invincible turtle strategies.
+*   **Double Roll (Bonus Turn):** If the player rolls doubles *and* lands on this tile, cap the max consecutive bonus turns at two. This eliminates infinite-loop RNG frustration for opponents.
+*   **Capacitor Performance & UX:** Execute all tile landing animations and state updates under 300ms in JavaScript. Queue particle effects via CSS rather than heavy DOM manipulation to ensure steady 60fps on low-end Android devices.
