@@ -34,3 +34,15 @@ Here are concise, practical tips for smooth 60 FPS rendering and animation in yo
 *   **Use CSS/Web Animations over JS loops:** Prefer CSS transitions or the native Web Animations API for pawn movements and dice rolls; they run off the main thread in the WebView compositor.
 *   **Optimize DOM Nodes & Canvas Offloading:** Keep the static board as a single static image or `<canvas>` layer, and only animate lightweight DOM elements (the pawns) on top to minimize layout repaints.
 *   **Thrive on `requestAnimationFrame`:** If using
+
+
+---
+### [2026-12-21 20:30 UTC] Fair rewarded ads and coin economy design for casual board games
+
+Here are concise, actionable notes for designing a fair rewarded ad and coin economy for *Warrior Battle Ludo*:
+
+*   **Cap Daily Rewarded Ads (Cap at 3–5/day):** Limit players to 3 to 5 rewarded ads per day for currency (e.g., 500 gold per ad). This prevents economic hyperinflation, preserves your eCPM value, and stops grind burnout.
+*   **Tie Ads to Core Gameplay Losses:** Offer a fair "Second Chance" or "Revive" via rewarded ad only when a player loses a high-stakes match by a narrow margin. This makes the ad feel like utility, not extortion.
+*   **Balance Match Entry Fees and Payouts:** Set standard match entry fees low (e.g., 100 gold) with a 1.8x winner payout. Ensure free-to-play players can always afford basic matches through daily login bonuses (e.g., 200 gold) without being forced to watch ads.
+*   **Incentivize Combat/Progression, Not Just Currency:** Since it’s *Warrior Battle* Ludo, use soft currency primarily for upgrading cosmetic warrior skins, custom dice, and board themes rather than core gameplay advantages, preventing a "pay-to-win" perception.
+*   **Capacitor-Specific Implementation Note:** Preload your ad plugins (like AdMob) during the splash screen and handle offline states gracefully in JavaScript so the game doesn’t freeze or soft-lock when a player has poor mobile connectivity.
