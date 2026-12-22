@@ -419,7 +419,7 @@
   .token {
     position: absolute; width: 11%; height: 11%; transform: translate3d(-50%, -78%, 0);
     transform-origin: 50% 85%; pointer-events: auto; display: flex; align-items: flex-end;
-    justify-content: center; cursor: pointer; transition: left 0.2s linear, top 0.2s linear;
+    justify-content: center; cursor: pointer; transition: left 0.16s linear, top 0.16s linear;
     will-change: transform, left, top;
   }
   .board-wrap.iso-3d .token { transform: translate3d(-50%, -86%, 18px) rotateX(-18deg); }
@@ -444,12 +444,12 @@
   @keyframes mageFireGlide { 0%, 100% { transform: translateY(-5px) scale(1.04); } 50% { transform: translateY(-14px) scale(1.1); } }
 
   .token.returning-home {
-    transition: left 0.48s cubic-bezier(0.55, 0.08, 0.68, 0.53), top 0.48s cubic-bezier(0.55, 0.08, 0.68, 0.53) !important;
+    transition: left 0.42s cubic-bezier(0.55, 0.08, 0.68, 0.53), top 0.42s cubic-bezier(0.55, 0.08, 0.68, 0.53) !important;
     z-index: 65 !important;
   }
   .token.returning-home .warrior-img {
     filter: brightness(1.8) drop-shadow(0 0 12px #ef4444) !important;
-    animation: returnSpinFX 0.48s ease-in-out !important;
+    animation: returnSpinFX 0.42s ease-in-out !important;
   }
   @keyframes returnSpinFX {
     0%   { transform: scale(1.25) rotate(0deg); opacity: 1; }
@@ -485,11 +485,11 @@
   .dock-sub { font-size: 10px; color: #94a3b8; margin-top: 2px; }
 
   .dice-stage { width: 64px; height: 64px; perspective: 420px; display: flex; align-items: center; justify-content: center; position: relative; cursor: pointer; }
-  .dice-glow { position: absolute; inset: -6px; border-radius: 20px; background: radial-gradient(circle, rgba(251,191,36,0.55) 0%, transparent 72%); opacity: 0; transform: scale(0.8); transition: opacity 0.2s ease, transform 0.25s ease; pointer-events: none; }
+  .dice-glow { position: absolute; inset: -6px; border-radius: 20px; background: radial-gradient(circle, rgba(251,191,36,0.55) 0%, transparent 72%); opacity: 0; transform: scale(0.8); transition: opacity 0.16s ease, transform 0.2s ease; pointer-events: none; }
   .dice-stage.active-fx .dice-glow { opacity: 1; transform: scale(1.18); }
 
-  .cube3d { width: 50px; height: 50px; position: relative; transform-style: preserve-3d; transform: rotateX(-20deg) rotateY(25deg); transition: transform 0.62s cubic-bezier(0.22, 1.35, 0.36, 1); will-change: transform; }
-  .cube3d.tumbling { transition: none; animation: diceTumble3D 0.48s linear infinite; }
+  .cube3d { width: 50px; height: 50px; position: relative; transform-style: preserve-3d; transform: rotateX(-20deg) rotateY(25deg); transition: transform 0.28s cubic-bezier(0.22, 1.35, 0.36, 1); will-change: transform; }
+  .cube3d.tumbling { transition: none; animation: diceTumble3D 0.28s linear infinite; }
   @keyframes diceTumble3D {
     0%   { transform: translateZ(18px) rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
     25%  { transform: translateZ(26px) rotateX(180deg) rotateY(90deg) rotateZ(45deg); }
@@ -512,7 +512,7 @@
   .f5 { transform: rotateY(-90deg) translateZ(25px); }
   .f3 { transform: rotateX(90deg) translateZ(25px); }
   .f4 { transform: rotateX(-90deg) translateZ(25px); }
-  .dice-spark { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #fde047; pointer-events: none; animation: diceSpark 0.45s ease-out forwards; }
+  .dice-spark { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #fde047; pointer-events: none; animation: diceSpark 0.4s ease-out forwards; }
   @keyframes diceSpark { 0% { transform: translate(0,0) scale(1); opacity: 1; } 100% { transform: translate(var(--sx), var(--sy)) scale(0.1); opacity: 0; } }
 
   .undo-btn { background: #dc2626; color: #fff; border: 1px solid #fecaca; border-radius: 999px; padding: 5px 10px; font-size: 11px; font-weight: 900; cursor: pointer; }
@@ -926,7 +926,7 @@ function toggleMusic() {
 function haptic(ms = 18) { if (hapticsEnabled && navigator.vibrate) try { navigator.vibrate(ms); } catch(e){} }
 function playTone(freq=520, dur=0.08, type='triangle', vol=0.08) {
   if (!soundEnabled || masterVolume <= 0.01) return;
-  if (window.WarriorAudio) return; // Handled by WarriorAudio
+  if (window.WarriorAudio) return;
   try {
     if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     const o = audioCtx.createOscillator(), g = audioCtx.createGain();
@@ -944,7 +944,7 @@ function playVictoryFanfare() {
 }
 
 function shakeBoard() { const w = document.getElementById('boardWrap'); w.classList.remove('shake'); void w.offsetWidth; w.classList.add('shake'); }
-function showFX(txt) { const el = document.getElementById('fxToast'); el.textContent = txt; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 1100); }
+function showFX(txt) { const el = document.getElementById('fxToast'); el.textContent = txt; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 1000); }
 
 function spawnParticles(topPct, leftPct, colorHex) {
   const layer = document.getElementById('particlesLayer');
@@ -978,7 +978,7 @@ function spawnDiceSparks() {
     const ang = (Math.PI * 2 * i) / 8, dist = 34 + Math.random() * 16;
     s.style.setProperty('--sx', `${Math.cos(ang)*dist}px`);
     s.style.setProperty('--sy', `${Math.sin(ang)*dist}px`);
-    stage.appendChild(s); setTimeout(() => s.remove(), 460);
+    stage.appendChild(s); setTimeout(() => s.remove(), 420);
   }
 }
 
@@ -1241,7 +1241,7 @@ function nextTurn(bonus = false) {
   else { bonusStreak = 0; turnIdx = (turnIdx + 1) % activeTurnOrder.length; }
   updateUI(`${NAMES[COLORS[currentPlayer()]]}'s turn`);
   renderTokens();
-  if (!isHumanTurn()) setTimeout(() => rollDice(true), 680);
+  if (!isHumanTurn()) setTimeout(() => rollDice(true), 420);
 }
 
 function rollDice(fromAI = false) {
@@ -1258,10 +1258,10 @@ function rollDice(fromAI = false) {
     spawnDiceSparks();
     if (diceValue === 6 && window.WarriorAudio) window.WarriorAudio.playDiceSix();
     haptic(25);
-    setTimeout(() => stage.classList.remove('active-fx'), 280);
+    setTimeout(() => stage.classList.remove('active-fx'), 220);
     const color = COLORS[currentPlayer()];
     const movable = getMovableTokens(color, diceValue);
-    if (movable.length === 0) { updateUI(`Rolled ${diceValue} — No moves`); setTimeout(() => nextTurn(false), 750); return; }
+    if (movable.length === 0) { updateUI(`Rolled ${diceValue} — No moves`); setTimeout(() => nextTurn(false), 480); return; }
     if (isHumanTurn()) {
       waitingForMove = true; isBusy = false;
       updateUI(`Rolled ${diceValue}! Tap a warrior`);
@@ -1270,15 +1270,15 @@ function rollDice(fromAI = false) {
       undoTimer = setTimeout(hideUndo, 1400);
     } else {
       updateUI(`${NAMES[color]} rolled ${diceValue}`);
-      setTimeout(() => moveToken(chooseBestAIMove(color, movable, diceValue)), 440);
+      setTimeout(() => moveToken(chooseBestAIMove(color, movable, diceValue)), 260);
     }
-  }, 500);
+  }, 280);
 }
 
 function animateCaptureReturn(enemyToken, attackerColor) {
   const el = document.querySelector(`.token[data-id="${enemyToken.id}"]`);
   const [baseTop, baseLeft] = BASE_SLOTS[enemyToken.color][enemyToken.idx];
-  triggerCameraZoomPulse(560);
+  triggerCameraZoomPulse(480);
   playHeroCaptureSFX(attackerColor);
   if (el) {
     el.classList.add('returning-home');
@@ -1337,14 +1337,14 @@ async function moveToken(t) {
       if (window.WarriorAudio) window.WarriorAudio.playStep(t.color);
       renderTokens();
       const el = document.querySelector(`.token[data-id="${t.id}"]`); if (el) el.classList.add('walking');
-      await new Promise(r => setTimeout(r, 175));
+      await new Promise(r => setTimeout(r, 150));
     }
   }
   let bonus = (diceValue === 6);
   if (t.pos >= 0 && t.pos <= 50 && !t.usedBoost && BOOST_INDICES.has((START_INDEX[t.color] + t.pos) % 52)) {
     t.usedBoost = true; showFX('⚡ DASH BOOST +3!');
     if (window.WarriorAudio) window.WarriorAudio.playSafeZone();
-    for (let b = 0; b < 3 && t.pos < 55; b++) { t.pos++; renderTokens(); await new Promise(r => setTimeout(r, 130)); }
+    for (let b = 0; b < 3 && t.pos < 55; b++) { t.pos++; renderTokens(); await new Promise(r => setTimeout(r, 120)); }
   }
   if (t.pos >= 0 && t.pos <= 50) {
     const myAbs = (START_INDEX[t.color] + t.pos) % 52;
@@ -1366,14 +1366,14 @@ async function moveToken(t) {
   if (t.pos === 56) {
     const [topPct, leftPct] = getCoords(t);
     spawnParticles(topPct, leftPct, COLOR_HEX[t.color]);
-    triggerCameraZoomPulse(650);
+    triggerCameraZoomPulse(600);
     showFX(`👑 ${NAMES[t.color]} HOME!`);
     bonus = true;
     if (window.WarriorAudio) window.WarriorAudio.playHomeEntry();
     if (gameVariant === 'quick' || tokens.filter(x => x.color === t.color && x.pos === 56).length === 4) { finishGame(t.color); return; }
   }
   renderTokens();
-  setTimeout(() => nextTurn(bonus), 500);
+  setTimeout(() => nextTurn(bonus), 350);
 }
 </script>
   <!-- ===== MODULAR GAME ENGINE & FIREBASE MODULES ===== -->
