@@ -574,7 +574,7 @@
     <div class="lobby-hero">
       <div class="hero-badge">⚔️ ULTRA 3D EDITION</div>
       <div class="hero-title">WARRIOR LUDO</div>
-      <div class="hero-sub">3D Dice • Weather • Music • Real PNG Warriors</div>
+      <div class="hero-sub">3D Dice • Weather • Music • Real 3D Warriors</div>
     </div>
 
     <div class="mode-grid">
@@ -856,19 +856,20 @@ function claimDailyBonus() {
   const today = new Date().toDateString();
   if (localStorage.getItem('wbl_daily') === today) { showFX('Already claimed today!'); return; }
   localStorage.setItem('wbl_daily', today); coins += 300; saveEconomy();
-  playTone(760, 0.2, 'triangle', 0.12); showFX('🎁 +300 COINS CLAIMED!');
+  if (window.WarriorAudio) window.WarriorAudio.playReward();
+  showFX('🎁 +300 COINS CLAIMED!');
 }
 function openSpin() {
   const rewards = [100, 200, 300, 500, 50];
   const won = rewards[Math.floor(Math.random() * rewards.length)];
-  coins += won; saveEconomy(); playTone(840, 0.18, 'triangle', 0.1);
+  coins += won; saveEconomy();
+  if (window.WarriorAudio) window.WarriorAudio.playReward();
   showFX(`🎡 LUCKY SPIN: +${won} COINS!`);
 }
 
 let audioCtx, soundEnabled = true, hapticsEnabled = true;
 let masterVolume = Number(localStorage.getItem('wbl_vol') ?? 70) / 100;
 let musicEnabled = localStorage.getItem('wbl_bgm') !== '0';
-let bgmTimer = null;
 
 let gameMode = 'ai', gameVariant = 'classic', boardTheme = 'light';
 let playerCount = 4, aiDifficulty = 'hard', entryFee = 0;
@@ -890,98 +891,56 @@ function pickFee(b) { entryFee = Number(b.dataset.fee); document.querySelectorAl
 function openQuit() { document.getElementById('quitModal').classList.remove('hidden'); }
 function closeQuit() { document.getElementById('quitModal').classList.add('hidden'); }
 function confirmQuit() { closeQuit(); document.getElementById('gameShell').classList.add('hidden'); document.getElementById('homeScreen').classList.remove('hidden'); }
-function toggleSound() { soundEnabled = !soundEnabled; const el = document.getElementById('sfxToggle'); el.textContent = soundEnabled ? '🔊 SFX: ON' : '🔇 SFX: OFF'; el.classList.toggle('active', soundEnabled); }
-function toggleHaptics() { hapticsEnabled = !hapticsEnabled; const el = document.getElementById('hapToggle'); el.textContent = hapticsEnabled ? '📳 Vibe: ON' : '📴 Vibe: OFF'; el.classList.toggle('active', hapticsEnabled); }
 
-function ensureAudioCtx() {
-  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-  if (audioCtx.state === 'suspended') audioCtx.resume();
-  return audioCtx;
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  const el = document.getElementById('sfxToggle');
+  el.textContent = soundEnabled ? '🔊 SFX: ON' : '🔇 SFX: OFF';
+  el.classList.toggle('active', soundEnabled);
+  if (window.WarriorAudio) window.WarriorAudio.setSfxVolume(soundEnabled ? masterVolume : 0);
 }
+function toggleHaptics() {
+  hapticsEnabled = !hapticsEnabled;
+  const el = document.getElementById('hapToggle');
+  el.textContent = hapticsEnabled ? '📳 Vibe: ON' : '📴 Vibe: OFF';
+  el.classList.toggle('active', hapticsEnabled);
+}
+
 function setMasterVolume(val) {
-  masterVolume = Number(val) / 100; localStorage.setItem('wbl_vol', val);
+  masterVolume = Number(val) / 100;
+  localStorage.setItem('wbl_vol', val);
   const vv = document.getElementById('volVal'); if (vv) vv.textContent = `${val}%`;
+  if (window.WarriorAudio) {
+    window.WarriorAudio.setMusicVolume(musicEnabled ? masterVolume * 0.5 : 0);
+    window.WarriorAudio.setSfxVolume(soundEnabled ? masterVolume : 0);
+  }
 }
 function toggleMusic() {
-  musicEnabled = !musicEnabled; localStorage.setItem('wbl_bgm', musicEnabled ? '1' : '0');
+  musicEnabled = !musicEnabled;
+  localStorage.setItem('wbl_bgm', musicEnabled ? '1' : '0');
   const bm = document.getElementById('bgmToggle');
   if (bm) { bm.textContent = musicEnabled ? '🎵 Music: ON' : '🔇 Music: OFF'; bm.classList.toggle('active', musicEnabled); }
-  if (musicEnabled) startFantasyBGM(); else stopFantasyBGM();
+  if (window.WarriorAudio) window.WarriorAudio.setMusicVolume(musicEnabled ? masterVolume * 0.5 : 0);
 }
-const BGM_CHORDS = [[220,261.63,329.63],[174.61,220,261.63],[196,246.94,293.66],[164.81,196,246.94]];
-let chordStep = 0;
-function startFantasyBGM() {
-  if (!musicEnabled || bgmTimer) return;
-  bgmTimer = setInterval(() => {
-    if (!musicEnabled || masterVolume <= 0.01) return;
-    try {
-      const ctx = ensureAudioCtx(); const chord = BGM_CHORDS[chordStep++ % BGM_CHORDS.length];
-      chord.forEach((f, i) => {
-        const o = ctx.createOscillator(), g = ctx.createGain();
-        o.type = 'sine'; o.frequency.setValueAtTime(f, ctx.currentTime + i * 0.18);
-        g.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.18);
-        g.gain.linearRampToValueAtTime(0.028 * masterVolume, ctx.currentTime + i * 0.18 + 0.35);
-        g.gain.exponentialRampToValueAtTime(0.0008, ctx.currentTime + i * 0.18 + 2.4);
-        o.connect(g); g.connect(ctx.destination); o.start(ctx.currentTime + i * 0.18); o.stop(ctx.currentTime + i * 0.18 + 2.5);
-      });
-    } catch(e){}
-  }, 2800);
-}
-function stopFantasyBGM() { clearInterval(bgmTimer); bgmTimer = null; }
-document.addEventListener('pointerdown', () => { if (musicEnabled && !bgmTimer) startFantasyBGM(); }, { once: true });
 
 function haptic(ms = 18) { if (hapticsEnabled && navigator.vibrate) try { navigator.vibrate(ms); } catch(e){} }
 function playTone(freq=520, dur=0.08, type='triangle', vol=0.08) {
   if (!soundEnabled || masterVolume <= 0.01) return;
+  if (window.WarriorAudio) return; // Handled by WarriorAudio
   try {
-    const ctx = ensureAudioCtx(), o = ctx.createOscillator(), g = ctx.createGain();
-    o.type = type; o.frequency.setValueAtTime(freq, ctx.currentTime);
-    g.gain.setValueAtTime(vol * masterVolume, ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
-    o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + dur);
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = type; o.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    g.gain.setValueAtTime(vol * masterVolume, audioCtx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + dur);
   } catch(e){}
 }
 function playHeroCaptureSFX(color) {
-  if (!soundEnabled || masterVolume <= 0.01) return;
-  try {
-    const ctx = ensureAudioCtx(), now = ctx.currentTime, v = masterVolume;
-    if (color === 'red') {
-      const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'triangle';
-      o.frequency.setValueAtTime(140, now); o.frequency.exponentialRampToValueAtTime(38, now + 0.28);
-      g.gain.setValueAtTime(0.28 * v, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
-      o.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + 0.33);
-    } else if (color === 'green') {
-      const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sawtooth';
-      o.frequency.setValueAtTime(1400, now); o.frequency.exponentialRampToValueAtTime(280, now + 0.14);
-      g.gain.setValueAtTime(0.14 * v, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
-      o.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + 0.17);
-    } else if (color === 'yellow') {
-      const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sawtooth';
-      o.frequency.setValueAtTime(240, now); o.frequency.exponentialRampToValueAtTime(65, now + 0.3);
-      g.gain.setValueAtTime(0.18 * v, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
-      o.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + 0.33);
-    } else {
-      [1600, 1280, 980].forEach((f, i) => {
-        const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine';
-        o.frequency.setValueAtTime(f, now + i * 0.04); g.gain.setValueAtTime(0.12 * v, now + i * 0.04);
-        g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.04 + 0.14);
-        o.connect(g); g.connect(ctx.destination); o.start(now + i * 0.04); o.stop(now + i * 0.04 + 0.15);
-      });
-    }
-    haptic([30, 20, 45]);
-  } catch(e){}
+  if (window.WarriorAudio) window.WarriorAudio.playWarriorAttack(color);
+  haptic([30, 20, 45]);
 }
 function playVictoryFanfare() {
-  if (!soundEnabled || masterVolume <= 0.01) return;
-  try {
-    const ctx = ensureAudioCtx();
-    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
-      const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'triangle';
-      o.frequency.setValueAtTime(f, ctx.currentTime + i * 0.12);
-      g.gain.setValueAtTime(0.14 * masterVolume, ctx.currentTime + i * 0.12);
-      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.12 + 0.4);
-      o.connect(g); g.connect(ctx.destination); o.start(ctx.currentTime + i * 0.12); o.stop(ctx.currentTime + i * 0.12 + 0.42);
-    });
-  } catch(e){}
+  if (window.WarriorAudio) window.WarriorAudio.playVictory();
 }
 
 function shakeBoard() { const w = document.getElementById('boardWrap'); w.classList.remove('shake'); void w.offsetWidth; w.classList.add('shake'); }
@@ -1008,6 +967,9 @@ function triggerElementalCaptureFX(topPct, leftPct, color) {
   ring.style.top = topPct + '%'; ring.style.left = leftPct + '%';
   layer.appendChild(ring); setTimeout(() => ring.remove(), 460);
   shakeBoard(); spawnParticles(topPct, leftPct, COLOR_HEX[color]);
+  if (window.WarriorManager3D) {
+    window.WarriorManager3D.triggerCapture(color, leftPct, topPct);
+  }
 }
 function spawnDiceSparks() {
   const stage = document.getElementById('diceStage');
@@ -1288,11 +1250,14 @@ function rollDice(fromAI = false) {
   isBusy = true; hideUndo();
   const stage = document.getElementById('diceStage'), cube = document.getElementById('cube3d');
   stage.classList.add('active-fx'); cube.classList.add('tumbling');
-  playTone(320, 0.05, 'square', 0.06); haptic(14);
+  if (window.WarriorAudio) window.WarriorAudio.playDiceRoll();
+  haptic(14);
   setTimeout(() => {
     diceValue = Math.floor(Math.random() * 6) + 1;
     cube.classList.remove('tumbling'); cube.style.transform = FACE_ROTATIONS[diceValue];
-    spawnDiceSparks(); playTone(560, 0.08, 'triangle', 0.09); haptic(25);
+    spawnDiceSparks();
+    if (diceValue === 6 && window.WarriorAudio) window.WarriorAudio.playDiceSix();
+    haptic(25);
     setTimeout(() => stage.classList.remove('active-fx'), 280);
     const color = COLORS[currentPlayer()];
     const movable = getMovableTokens(color, diceValue);
@@ -1362,17 +1327,23 @@ function exitFromVictory() { stopVictoryConfetti(); document.getElementById('vic
 async function moveToken(t) {
   if (isBusy && isHumanTurn()) return;
   hideUndo(); waitingForMove = false; isBusy = true; renderTokens();
-  if (t.pos === -1) { t.pos = 0; t.usedBoost = false; playTone(620, 0.11); renderTokens(); }
-  else {
+  if (t.pos === -1) {
+    t.pos = 0; t.usedBoost = false;
+    if (window.WarriorAudio) window.WarriorAudio.playStep(t.color);
+    renderTokens();
+  } else {
     for (let s = 0; s < diceValue; s++) {
-      t.pos++; playTone(420 + s * 42, 0.05); renderTokens();
+      t.pos++;
+      if (window.WarriorAudio) window.WarriorAudio.playStep(t.color);
+      renderTokens();
       const el = document.querySelector(`.token[data-id="${t.id}"]`); if (el) el.classList.add('walking');
       await new Promise(r => setTimeout(r, 175));
     }
   }
   let bonus = (diceValue === 6);
   if (t.pos >= 0 && t.pos <= 50 && !t.usedBoost && BOOST_INDICES.has((START_INDEX[t.color] + t.pos) % 52)) {
-    t.usedBoost = true; showFX('⚡ DASH BOOST +3!'); playTone(880, 0.14, 'sawtooth', 0.08);
+    t.usedBoost = true; showFX('⚡ DASH BOOST +3!');
+    if (window.WarriorAudio) window.WarriorAudio.playSafeZone();
     for (let b = 0; b < 3 && t.pos < 55; b++) { t.pos++; renderTokens(); await new Promise(r => setTimeout(r, 130)); }
   }
   if (t.pos >= 0 && t.pos <= 50) {
@@ -1388,6 +1359,8 @@ async function moveToken(t) {
           if (gameVariant === 'kill1') { finishGame(t.color); return; }
         }
       }
+    } else if (window.WarriorAudio) {
+      window.WarriorAudio.playSafeZone();
     }
   }
   if (t.pos === 56) {
@@ -1395,7 +1368,8 @@ async function moveToken(t) {
     spawnParticles(topPct, leftPct, COLOR_HEX[t.color]);
     triggerCameraZoomPulse(650);
     showFX(`👑 ${NAMES[t.color]} HOME!`);
-    bonus = true; playVictoryFanfare();
+    bonus = true;
+    if (window.WarriorAudio) window.WarriorAudio.playHomeEntry();
     if (gameVariant === 'quick' || tokens.filter(x => x.color === t.color && x.pos === 56).length === 4) { finishGame(t.color); return; }
   }
   renderTokens();
@@ -1420,7 +1394,7 @@ async function moveToken(t) {
 
 <script src="game-engine/game-engine/turnTimer.js"></script>
 <script src="game-engine/game-engine/boardPerspective.js"></script>
-  
+
 <script src="game-engine/game-engine/threeSceneManager.js"></script>
 <script src="game-engine/game-engine/warriorFactory3D.js"></script>
 <script src="game-engine/game-engine/warriorAnimController3D.js"></script>
@@ -1431,4 +1405,3 @@ async function moveToken(t) {
 <script src="game-engine/game-engine/lobbyUI.js"></script>
 </body>
 </html>
-
