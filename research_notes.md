@@ -297,3 +297,15 @@ Here are concise, actionable AI heuristics for *Warrior Battle Ludo*:
 * **Disable Touch Delays and Optimize Events:** Add `touch-action: manipulation` to your CSS to instantly strip the 300ms tap delay, and use `passive: true` on touch event listeners to keep scrolling and tapping buttery.
 * **Minimize DOM and Use Canvas for Particles:** Keep the Ludo board markup ultra-lean. For heavy effects like dice roll particles or win confetti, render to a lightweight HTML5 `<Canvas>` instead of managing DOM elements.
 * **Downscale Viewport and Hide Overscroll:** Set `<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">` and disable Android body overscroll glow (`overscroll-behavior: none`) to prevent layout thrashing and accidental zooming.
+
+
+---
+### [2026-12-22 20:35 UTC] Fair rewarded ads and coin economy design for casual board games
+
+Here are concise, practical, and actionable economy notes for **Warrior Battle Ludo**:
+
+*   **Cap Daily Ad Views:** Limit rewarded ads to 5 per day (e.g., 500 coins total) to protect your ad-LTV, prevent economic inflation, and maintain high eCPM.
+*   **Tie Ads to Core Gameplay Loops:** Offer ads *only* for failing forward—such as reviving a captured "warrior" piece once per match, granting a second dice roll, or doubling end-of-match win coins.
+*   **Balance Sink vs. Source:** Price consumable items (like custom dice skins or special battle boards) aggressively high (e.g., 5,000+ coins) so dedicated players always have a long-term progression goal.
+*   **Implement Anti-Cheat via Capacitor:** Validate all coin rewards server-side (or securely via encrypted local storage plugins) to prevent casual users from manipulating timestamps or local JSON save files.
+*   **Capacitor AdMob Integration Tip:** Preload rewarded ads using the `@capacitor-community/admob` plugin during the main menu loading screen so players never experience a blank screen or lag when clicking "Watch Ad."
