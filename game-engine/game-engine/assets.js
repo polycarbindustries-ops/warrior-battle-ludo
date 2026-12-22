@@ -1,18 +1,17 @@
 /**
  * Warrior Battle Ludo — Centralized Asset Manager + 4D Live Animation FX
- * Auto-heals broken images (red/green/blue/yellow & Royal Crown) and adds
- * 3D floating/breathing/glowing animations on Web & Android WebView.
+ * Mapped directly to exact filenames inside assets/characters/
  */
 (function (global) {
   const ASSET_PATHS = {
     warriors: {
-      red: 'assets/characters/red-warrior.png',
+      red: 'assets/characters/1797933873519.png',
       green: 'assets/characters/green-warrior.png',
       yellow: 'assets/characters/yellow-warrior.png',
       blue: 'assets/characters/blue-warrior.png'
     },
     crowns: {
-      golden: 'assets/crowns/golden-crown.png'
+      golden: 'assets/characters/golden-crown.png'
     }
   };
 
