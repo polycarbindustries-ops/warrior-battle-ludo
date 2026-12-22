@@ -82,3 +82,15 @@ Here are concise, actionable short-form video hooks for **Warrior Battle Ludo**:
 *   **The "Impossible Odds" Comeback:** Open with the health bar flashing red and the opponent about to win. Text: *"Down to my last HP... watch this insane 6-roll clutch."* Fast-forward through the tense dice roll and dramatic win screen.
 *   **The "Mechanic Flex" Hook:** Highlight a unique gameplay feature immediately. Text: *"Ludo is cool, but can you use special powers to assassinate your opponent's tokens?"* Show a character ability or battle mechanic in action within the first 2 seconds to stop the scroll.
 *   **The "Challenge/Call to Action" Hook:** Directly address the viewer: *"I bet you can't beat me in Warrior Battle Ludo."* Show a fast-paced clip of a tricky board state, then end the video with: *"Download free on Android and prove me wrong."*
+
+
+---
+### [2026-12-22 01:54 UTC] Best sound effects, haptics, and dice physics juice for mobile Ludo games
+
+Here are concise, practical notes for polishing 'Warrior Battle Ludo' on Android:
+
+*   **Tactile Dice Haptics:** Trigger a subtle `light` haptic tick on every board collision during the roll, culminating in a sharp `medium` buzz the moment the dice settles to anchor the physical result.
+*   **Layered Audio Design:** Pair wood-on-wood clacks for the physical roll with a sharp medieval sword-slash or metal-clink SFX the exact millisecond a token captures an opponent to maximize combat satisfaction.
+*   **Anticipation Bounce Physics:** Implement a micro-stretch-and-squash CSS/Canvas scale animation on the final two bounces of the dice to create weight before it reveals the number.
+*   **Momentum Token Sliding:** Use ease-out physics for moving tokens so they accelerate smoothly and snap into the destination tile with a tiny screen shake or dust-particle burst for impact weight.
+*   **Audio/Haptic Throttling:** Ensure rapid-fire actions (like spamming taps or multiple captures) cut off previous audio samples and debounce haptics via Capacitor to prevent Android audio stuttering and battery drain.
