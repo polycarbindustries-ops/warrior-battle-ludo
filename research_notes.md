@@ -154,3 +154,15 @@ Here are concise, actionable balancing notes for **Warrior Battle Ludo**:
 *   **Shield Tile (Immunity for 1 Turn):** Limit the shield to absorbing *one* attack/capture only, rather than total invulnerability across a full round, keeping the counter-play window open.
 *   **Double Roll (Bonus Turn):** Prevent infinite chaining by strictly limiting consecutive extra turns to a maximum of 2 per player turn. 
 *   **Capacitor Performance & UX:** Execute tile logic locally via lightweight JS state management before syncing to avoid mobile input lag, and use distinct, high-contrast particle effects so players immediately recognize which tile activated on small screens.
+
+
+---
+### [2026-12-22 07:57 UTC] Viral short-form video hooks (Reels/YouTube Shorts) for showcasing Warrior Battle Ludo
+
+Here are concise, actionable viral video hooks for **Warrior Battle Ludo**:
+
+*   **The "Betrayal" Hook:** Start a video mid-game with text: *"How to ruin a 5-year friendship in 3 seconds."* Show a dramatic capture of your opponent's highest-level warrior right before the home stretch, followed by an over-the-top sound effect and player rage.
+*   **The "Unexpected Feature" Hook:** Hook viewers by showing Ludo mechanics they’ve never seen. Text: *"Ludo just got violent."* Quickly demo a special warrior ability, combat clash, or boss-style board element unique to your game within the first 3 seconds.
+*   **The 3-Second Comeback:** Open with a desperate board state (all your pieces trapped at base) with the text: *"I was down 99 to 1..."* Fast-cut through a lucky double-six roll and a ruthless multi-capture streak to win. 
+*   **The ASMR / Satisfying Roll:** Lean into trending brain-scratch content. Close-up vertical shot of virtual dice rolling with crisp, high-amplification sound effects (clicks, clacks, sword slashes on capture), paired with text: *"The most satisfying board game sound effect doesn't ex—"*
+*   **The "Real Life vs. Game" Skit:** Split-screen or quick cut: A friend physically arguing over a board game, cutting instantly to frantic mobile tapping in *Warrior Battle Ludo* with the caption: *"When you can't play board games offline anymore because someone flips the table."*
