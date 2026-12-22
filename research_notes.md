@@ -118,3 +118,15 @@ Here are concise, actionable notes for achieving 60 FPS in your Capacitor Androi
 *   **Use CSS/JS Animation Sparingly:** Prefer CSS transitions or Web Animations API over heavy requestAnimationFrame loops for smooth movement; avoid layout-triggering properties like `top`, `left`, `width`, or `height`.
 *   **Optimize WebView Settings:** In your Capacitor `MainActivity.java`, enable hardware acceleration and disable overscroll/zooming to reduce touch-latency and unnecessary render passes.
 *   **Downscale the Canvas/DOM Resolution:** If rendering via HTML5 Canvas, lock the internal rendering resolution to match common device CSS pixels rather than high-DPI device pixels to drastically lighten the GPU load on low-end Android chips.
+
+
+---
+### [2026-12-22 04:42 UTC] Fair rewarded ads and coin economy design for casual board games
+
+Here are concise, actionable notes for designing a fair rewarded ad and coin economy for *Warrior Battle Ludo*:
+
+*   **Cap Daily Ad Rewards:** Limit players to 3–5 rewarded ads per day for currency (e.g., 500 gold each). This prevents economy inflation, protects your eCPM, and maintains value for future IAPs.
+*   **Tie Ads to Core Gameplay Loops:** Offer ads *only* when the player actually needs help to maintain flow—such as a "Continue Game" after a close loss, rolling a guaranteed '6' once per match, or doubling end-of-match win coins.
+*   **Balance Sink vs. Faucet:** Ensure gold has meaningful sinks (e.g., buying custom warrior skins, dice trails, or entry fees for high-stakes Ludo boards) so the currency players grind through ads actually has tangible utility.
+*   **Implement a Fail-Safe Fallback (Capacitor):** Use the official `@capacitor-community/admob` plugin with a robust error listener. If the ad network fails to fill, instantly grant a small fallback reward (e.g., 50 free coins) or a prompt to try again later to prevent player frustration.
+*   **Protect the Board Game Pacing:** Never force interstitial ads mid-match, as Ludo relies on steady tactical pacing. Reserve interstitials strictly for the transition screen *between* completed matches, with a strict 90-second cooldown timer.
