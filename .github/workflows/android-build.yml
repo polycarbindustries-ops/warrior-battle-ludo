@@ -20,6 +20,9 @@ jobs:
       with:
         node-version: '22'
 
+    - name: Run Automated Engine & AI Tests
+      run: node scripts/test_engine.js
+
     - name: Install Dependencies
       run: |
         npm init -y
