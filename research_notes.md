@@ -188,3 +188,15 @@ Here are concise, actionable notes for *Warrior Battle Ludo* to adopt and improv
 *   **Interactive Lobby Minigames (Idle Retention):** 
     *   *Ludo King:* Static menus while matchmaking.
     *   *WBL Better:* Let players tap/upgrade a dummy enemy in the matchmaking lobby to earn minor gold, keeping thumbs engaged and reducing perceived queue drop-off times.
+
+
+---
+### [2026-12-22 09:42 UTC] Best sound effects, haptics, and dice physics juice for mobile Ludo games
+
+Here are concise, actionable audio, haptic, and physics "juice" notes for **Warrior Battle Ludo**:
+
+*   **Tactile Dice & Physics Juice:** Implement spring-mass physics with random angular velocity for the dice cup release. Trigger a brief screen shake and a heavy haptic thump the exact millisecond the dice face settles on the board to sell the physical weight.
+*   **Layered Audio Feedback:** Pair every action with dynamic sound effects—a sharp wood-clack for capturing a piece, a rolling rattle for the dice, and an escalating fanfare when moving into the "home" lane to reward progression.
+*   **Progressive Haptics (Capacitor Haptics API):** Use light ticks (`impact({ style: 'light' })`) during rapid dice rolls, a medium pulse when tapping a movable token, and a heavy vibration (`impact({ style: 'heavy' })`) or success notification pattern upon capturing an opponent.
+*   **Combat Impact Transitions:** For *Warrior Battle* theme integration, add a sharp "sword clash" or "shield heavy hit" sound effect mixed with a double-pulse haptic beat the moment a token is sent back to base. 
+*   **Audio/Haptic Toggle Persistence
