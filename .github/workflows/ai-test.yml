@@ -1,6 +1,8 @@
 name: Warrior Ludo — Hourly AI Testing Lab
 
 on:
+  push:
+    branches: [ main ]
   schedule:
     - cron: '0 * * * *' # Runs every hour (UTC)
   workflow_dispatch:     # Allows manual trigger from Actions tab
