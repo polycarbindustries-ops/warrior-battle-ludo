@@ -321,3 +321,13 @@ Here are concise, practical notes for 'Warrior Battle Ludo' using Firebase Realt
 *   **Capacitor Lifecycle Reconnect:** Listen to Capacitor's `AppState` plugin. When the app resumes from the background (`isActive`), immediately fetch the latest `/rooms/{roomId}` snapshot and re-establish the Realtime DB socket listener to sync missed turns.
 *   **Idempotent Actions & Turn Timers:** Store a `turnExpiryTimestamp` in the room node. If a player disconnects and the timer expires, auto-skip their turn via client-side check or Cloud Function to prevent game stalls. Use unique action IDs to prevent double-moves on reconnect.
 *   **Local UI Optimizations:** Cache the last known room state locally using `Capacitor Preferences` or IndexedDB. Show an instant "Reconnecting..." overlay while re-syncing Firebase listeners so the UI doesn't stutter or flash blank on mobile network switches (WiFi to 4G).
+
+
+---
+### [2026-12-22 22:31 UTC] Power-up tile balancing (Dash, Swap, Shield, Double Roll) in battle Ludo
+
+Here are concise, actionable balancing notes for *Warrior Battle Ludo*:
+
+*   **Implement "Risk vs. Reward" Spawning:** Restrict high-value power-ups (Swap, Double Roll) to high-traffic, middle-lane tiles. Place defensive power-ups (Shield) safely near spawn zones to help trailing players catch up.
+*   **Cap Shield Duration:** Limit the Shield to absorb *one* hit or last for a maximum of 1 full turn cycle. Prevent permanent stacking so defensive turtles cannot lock down the board indefinitely.
+*   **Balance Swap
