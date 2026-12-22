@@ -200,3 +200,9 @@ Here are concise, actionable audio, haptic, and physics "juice" notes for **Warr
 *   **Progressive Haptics (Capacitor Haptics API):** Use light ticks (`impact({ style: 'light' })`) during rapid dice rolls, a medium pulse when tapping a movable token, and a heavy vibration (`impact({ style: 'heavy' })`) or success notification pattern upon capturing an opponent.
 *   **Combat Impact Transitions:** For *Warrior Battle* theme integration, add a sharp "sword clash" or "shield heavy hit" sound effect mixed with a double-pulse haptic beat the moment a token is sent back to base. 
 *   **Audio/Haptic Toggle Persistence
+
+
+---
+### [2026-12-22 10:40 UTC] Smart AI bot heuristics for Ludo (capture priority, safe tiles, home run)
+
+Here are concise
