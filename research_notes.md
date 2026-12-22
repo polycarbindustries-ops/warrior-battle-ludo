@@ -269,3 +269,9 @@ Here are concise, actionable UI/UX retention hooks inspired by Ludo King, tailor
 *   **Live Event Battle Passes:** Introduce short, 7-day thematic seasons (e.g., "Samurai vs. Knight"). Offer a free and premium reward track driven by match wins, giving players continuous short-term goals to keep them returning.
 *   **Urgent Turn Timers & Haptic Feedback:** Keep match momentum high by implementing strict, visible 10-second turn timers with a pulsing red UI. Trigger subtle Android haptic feedback (via Capacitor) on your turn and during captures to boost physical engagement and prevent drop-offs.
 *   **In-Game Quick-Chat & Battle Taunts:** Replace boring text chat with animated warrior emotes and voiced taunts. Allow players to spam these during critical moments (like capturing a piece) to drive social emotional engagement and rematch rates.
+
+
+---
+### [2026-12-22 17:36 UTC] Best sound effects, haptics, and dice physics juice for mobile Ludo games
+
+Here are concise, actionable
