@@ -1,0 +1,35 @@
+name: Warrior Ludo — Hourly AI Testing Lab
+
+on:
+  schedule:
+    - cron: '0 * * * *' # Runs every hour (UTC)
+  workflow_dispatch:     # Allows manual trigger from Actions tab
+
+jobs:
+  playwright-qa:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Playwright & Chromium
+        run: |
+          npm init -y
+          npm install -D @playwright/test
+          npx playwright install --with-deps chromium
+
+      - name: Run Automated Gameplay Tests
+        run: npx playwright test tests/ludo.spec.js
+
+      - name: Upload Test Screenshots & Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ludo-qa-artifacts
+          path: test-results/
+          retention-days: 7
