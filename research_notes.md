@@ -206,3 +206,15 @@ Here are concise, actionable audio, haptic, and physics "juice" notes for **Warr
 ### [2026-12-22 10:40 UTC] Smart AI bot heuristics for Ludo (capture priority, safe tiles, home run)
 
 Here are concise
+
+
+---
+### [2026-12-22 11:35 UTC] Fast 60 FPS board rendering and animation tips for Capacitor Android WebView
+
+Here are concise, actionable notes for achieving 60 FPS in your Capacitor Android game:
+
+*   **Force GPU Acceleration:** Apply `transform: translateZ(0)` or `will-change: transform, opacity` exclusively to moving game pieces and dice. This promotes layers to the GPU and prevents heavy whole-board repaints during animations.
+*   **Isolate DOM Layers:** Separate your static elements (board background, grid) onto a background `<canvas>` or static CSS layer, and keep dynamic elements (rolling tokens, moving pieces) on a separate top-level layer to minimize composite passes.
+*   **Prefer CSS Transitions over JS Loops:** Use hardware-accelerated CSS keyframes or `requestAnimationFrame` for token movement instead of heavy JavaScript setIntervals. Keep layout-triggering properties (`width`, `height`, `top`, `left`) out of animation loops—only animate `transform` and `opacity`.
+*   **Optimize WebView Settings:** In your Capacitor `MainActivity.java`, ensure hardware acceleration is explicitly enabled for the WebView (`getWindow().setFlags(WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED, WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED);`).
+*   **Throttle Touch & Render Events:** Debounce touch listeners for token dragging and tie game loops to `requestAnimationFrame` to automatically sync with the Android device's native refresh rate (capping unnecessary renders when the tab is inactive).
