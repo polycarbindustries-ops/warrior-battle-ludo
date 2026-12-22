@@ -130,3 +130,15 @@ Here are concise, actionable notes for designing a fair rewarded ad and coin eco
 *   **Balance Sink vs. Faucet:** Ensure gold has meaningful sinks (e.g., buying custom warrior skins, dice trails, or entry fees for high-stakes Ludo boards) so the currency players grind through ads actually has tangible utility.
 *   **Implement a Fail-Safe Fallback (Capacitor):** Use the official `@capacitor-community/admob` plugin with a robust error listener. If the ad network fails to fill, instantly grant a small fallback reward (e.g., 50 free coins) or a prompt to try again later to prevent player frustration.
 *   **Protect the Board Game Pacing:** Never force interstitial ads mid-match, as Ludo relies on steady tactical pacing. Reserve interstitials strictly for the transition screen *between* completed matches, with a strict 90-second cooldown timer.
+
+
+---
+### [2026-12-22 05:41 UTC] Online multiplayer room sync and reconnect handling with Firebase Realtime DB
+
+Here are concise, practical notes for handling room sync and reconnects in *Warrior Battle Ludo* using Firebase Realtime DB (FRDB):
+
+*   **Implement Server-Authoritative State:** Store the canonical board state, active player turn, and dice rolls in FRDB (`/rooms/{roomId}/gameState`). Clients send *actions* (e.g., `movePawn`) via transactions; never trust local client calculations.
+*   **Use Firebase `.info/connected` for Presence:** Set up a `presence/{uid}` node with `onDisconnect().set(false)` when a player joins. If `false`, start a 30-second disconnect timer before forfeiting their turn or auto-moving their pawn.
+*   **Token-Based Session Reconnects:** Store a temporary auth token or secure UUID in Capacitor's `localStorage` on game launch. If the app suspends/resumes, the client reconnects to FRDB, reads `/rooms/{roomId}/players/{uid}`, and re-syncs state instantly without losing the seat.
+*   **Debounce Dice & Move Inputs:** Prevent double-tap race conditions in FRDB by appending actions to an array queue (`/rooms/{roomId}/actionQueue`) with a server timestamp, processed sequentially by a Cloud Function or the host client.
+*   **Handle Capacitor Lifecycle Events:** Listen to `appStateChange` via `@capacitor/app`. When the app goes to the background (`isActive: false`), pause heavy rendering, maintain the FRDB socket connection for ~10 seconds, and show a "Reconnecting..." overlay immediately upon foreground resume.
