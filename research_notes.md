@@ -309,3 +309,15 @@ Here are concise, practical, and actionable economy notes for **Warrior Battle L
 *   **Balance Sink vs. Source:** Price consumable items (like custom dice skins or special battle boards) aggressively high (e.g., 5,000+ coins) so dedicated players always have a long-term progression goal.
 *   **Implement Anti-Cheat via Capacitor:** Validate all coin rewards server-side (or securely via encrypted local storage plugins) to prevent casual users from manipulating timestamps or local JSON save files.
 *   **Capacitor AdMob Integration Tip:** Preload rewarded ads using the `@capacitor-community/admob` plugin during the main menu loading screen so players never experience a blank screen or lag when clicking "Watch Ad."
+
+
+---
+### [2026-12-22 21:27 UTC] Online multiplayer room sync and reconnect handling with Firebase Realtime DB
+
+Here are concise, practical notes for 'Warrior Battle Ludo' using Firebase Realtime DB for room sync and reconnect handling:
+
+*   **Heartbeat / Presence System:** Use `.info/connected` and `onDisconnect()` to write a `false` status to `/rooms/{roomId}/players/{uid}/isOnline` when the app closes or drops connection. Give players a 10-second grace period before declaring them disconnected.
+*   **State-Driven Game Loop:** Store the authoritative game state (turn, dice roll, pawn positions) in Firebase. Clients write *intents* (e.g., `/rooms/{id}/intent: {action: "roll", uid}`), and a lightweight Firebase Function (or host client) validates and updates the master state.
+*   **Capacitor Lifecycle Reconnect:** Listen to Capacitor's `AppState` plugin. When the app resumes from the background (`isActive`), immediately fetch the latest `/rooms/{roomId}` snapshot and re-establish the Realtime DB socket listener to sync missed turns.
+*   **Idempotent Actions & Turn Timers:** Store a `turnExpiryTimestamp` in the room node. If a player disconnects and the timer expires, auto-skip their turn via client-side check or Cloud Function to prevent game stalls. Use unique action IDs to prevent double-moves on reconnect.
+*   **Local UI Optimizations:** Cache the last known room state locally using `Capacitor Preferences` or IndexedDB. Show an instant "Reconnecting..." overlay while re-syncing Firebase listeners so the UI doesn't stutter or flash blank on mobile network switches (WiFi to 4G).
