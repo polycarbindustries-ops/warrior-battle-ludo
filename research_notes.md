@@ -275,3 +275,15 @@ Here are concise, actionable UI/UX retention hooks inspired by Ludo King, tailor
 ### [2026-12-22 17:36 UTC] Best sound effects, haptics, and dice physics juice for mobile Ludo games
 
 Here are concise, actionable
+
+
+---
+### [2026-12-22 18:38 UTC] Smart AI bot heuristics for Ludo (capture priority, safe tiles, home run)
+
+Here are concise, actionable AI heuristics for *Warrior Battle Ludo*:
+
+*   **Attack & Capture Priority (Greedy-Aggressive):** If an AI token can land on an opponent's exact tile within 1-6 steps, **always prioritize the capture**. This sends the enemy home, sets back their progress, and grants the AI a bonus turn to roll again.
+*   **Safe Tile Camping & Shielding:** Program the AI to prioritize moving tokens onto recognized Star/Globe safe zones. If multiple tokens can move, favor moving an exposed token into safety over advancing one that is already safe.
+*   **Home Run & Exact Count Optimization:** Once a token enters the final home column, calculate the exact dice roll needed to score. Prioritize moving the token closest to the home finish line to minimize the risk of it being trapped by bad RNG.
+*   **Risk vs. Reward Distance Scoring:** For non-capturing moves, score each potential move using a simple formula: `Score = (Distance Traveled) - (Exposure to Enemy Counter-Attack in next 6 tiles)`. Pick the highest-scoring move to avoid suicidal advances.
+*   **Jailbreak Strategy (Base Exits):** If the AI rolls a 6 and has tokens trapped in the base, deploy a new token *only if* the path is clear of an enemy threat within 6 tiles ahead; otherwise, prioritize moving an active token out of danger.
