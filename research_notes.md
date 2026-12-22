@@ -106,3 +106,15 @@ Here are concise, actionable AI heuristics for 'Warrior Battle Ludo' on Android:
 *   **Calculate "Home Stretch" Efficiency:** Once a token enters the colored home column, prioritize advancing the token closest to the finish. Avoid risky moves with home-stretch tokens since they cannot be captured anyway.
 *   **Prevent Board Stagnation (The "Spread" Rule):** Avoid clustering multiple AI tokens on the same tile where a single blockade isn't intended. If capturing isn't possible, favor moving the token that is furthest behind to maintain board presence and multiple attack vectors.
 *   **Risk-Reward Dice Probability Check:** Before making a move, have the AI check the distance of *all* surrounding enemy tokens. If moving a token leaves it in the "kill zone" (1 to 6 steps ahead of an enemy), calculate the exact probability of being captured and choose an alternative token if risk > 50%.
+
+
+---
+### [2026-12-22 03:42 UTC] Fast 60 FPS board rendering and animation tips for Capacitor Android WebView
+
+Here are concise, actionable notes for achieving 60 FPS in your Capacitor Android game:
+
+*   **Force GPU Acceleration:** Apply `transform: translateZ(0)` or `will-change: transform, opacity` on all moving elements (pawns, dice) to force hardware rendering and prevent CPU layout reflows.
+*   **Isolate DOM Layers:** Move frequently animated game pieces into their own fixed-size layers using CSS `position: absolute` so moving one piece doesn't trigger a repaint of the static board background.
+*   **Use CSS/JS Animation Sparingly:** Prefer CSS transitions or Web Animations API over heavy requestAnimationFrame loops for smooth movement; avoid layout-triggering properties like `top`, `left`, `width`, or `height`.
+*   **Optimize WebView Settings:** In your Capacitor `MainActivity.java`, enable hardware acceleration and disable overscroll/zooming to reduce touch-latency and unnecessary render passes.
+*   **Downscale the Canvas/DOM Resolution:** If rendering via HTML5 Canvas, lock the internal rendering resolution to match common device CSS pixels rather than high-DPI device pixels to drastically lighten the GPU load on low-end Android chips.
