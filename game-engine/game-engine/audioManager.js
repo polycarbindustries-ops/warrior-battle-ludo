@@ -1,11 +1,12 @@
 /**
- * Warrior Battle Ludo — Module 6: Premium AAA AudioManager (Web Audio API)
- * Zero-dependency procedural fantasy-adventure audio engine:
+ * Warrior Battle Ludo — Module 1: Premium AAA AudioManager (Web Audio API)
+ * Fixes Bug #3: Reliable background music pause/resume on Android WebView & Browser
  * - Seamless background music loops (lobby, gameplay, tournament, victory, defeat)
+ * - pauseMusic() / resumeMusicIfAllowed() with visibilitychange, pagehide, blur, focus
  * - Dice roll variations + landing + special Six chime
  * - 4 unique warrior identities (Red Hammer, Green Sword, Blue Ice, Yellow Fire)
  * - Event SFX (click, turn, safe zone, capture, home, reward, spin, win/loss)
- * - Independent Music / SFX / Ambient volumes, Mute toggle, Audio Ducking & Auto-Pause
+ * - Independent Music / SFX / Ambient volumes, Mute toggle, Audio Ducking
  */
 (function (global) {
   const STORAGE_KEY = 'wbl_audio_prefs_v1';
@@ -29,9 +30,11 @@
   let sfxGain = null;
   let ambientGain = null;
   let currentTrack = null;
+  let pausedTrack = null;
   let loopTimer = null;
   let stepIndex = 0;
   let unlocked = false;
+  let isAppHidden = false;
 
   function savePrefs() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs)); } catch (e) {}
@@ -53,10 +56,10 @@
       ambientGain.connect(masterGain);
       masterGain.connect(ctx.destination);
 
-      global.audioCtx = ctx; // Sync with turnTimer.js background auto-pause
+      global.audioCtx = ctx;
       applyVolumes();
     }
-    if (ctx.state === 'suspended' && !document.hidden) {
+    if (ctx.state === 'suspended' && !isAppHidden && !document.hidden && !prefs.muted) {
       ctx.resume().catch(() => {});
     }
     return ctx;
@@ -71,9 +74,8 @@
     ambientGain.gain.setTargetAtTime(prefs.ambientVol, now, 0.05);
   }
 
-  // Soft audio ducking so important SFX stand out clearly
   function duckMusic(duration = 0.55) {
-    if (!ctx || !musicGain || prefs.muted) return;
+    if (!ctx || !musicGain || prefs.muted || isAppHidden) return;
     const now = ctx.currentTime;
     const target = Math.max(0.08, prefs.musicVol * 0.35);
     musicGain.gain.cancelScheduledValues(now);
@@ -82,6 +84,7 @@
   }
 
   function playTone({ freq = 440, type = 'triangle', start = 0, dur = 0.18, vol = 0.25, dest = sfxGain, slideTo = null }) {
+    if (isAppHidden || document.hidden || prefs.muted) return;
     const c = ensureContext();
     if (!c || !dest) return;
     const t0 = c.currentTime + start;
@@ -100,6 +103,7 @@
   }
 
   function playNoise({ dur = 0.12, vol = 0.18, filterFreq = 900, filterType = 'bandpass', start = 0 }) {
+    if (isAppHidden || document.hidden || prefs.muted) return;
     const c = ensureContext();
     if (!c || !sfxGain) return;
     const t0 = c.currentTime + start;
@@ -146,9 +150,14 @@
   };
 
   function startMusic(trackName = 'lobby') {
+    if (isAppHidden || document.hidden) {
+      pausedTrack = trackName;
+      return;
+    }
     if (currentTrack === trackName && loopTimer) return;
     stopMusic();
     currentTrack = trackName;
+    pausedTrack = trackName;
 
     if (trackName === 'victory') {
       playVictory();
@@ -163,7 +172,7 @@
     stepIndex = 0;
 
     loopTimer = setInterval(() => {
-      if (!ctx || ctx.state !== 'running' || prefs.muted || document.hidden) return;
+      if (!ctx || ctx.state !== 'running' || prefs.muted || isAppHidden || document.hidden) return;
       const m = track.melody[stepIndex % track.melody.length];
       const b = track.bass[stepIndex % track.bass.length];
       if (m > 0) {
@@ -184,6 +193,29 @@
     currentTrack = null;
   }
 
+  function pauseMusic() {
+    isAppHidden = true;
+    if (currentTrack) pausedTrack = currentTrack;
+    if (loopTimer) {
+      clearInterval(loopTimer);
+      loopTimer = null;
+    }
+    if (ctx && ctx.state === 'running') {
+      ctx.suspend().catch(() => {});
+    }
+  }
+
+  function resumeMusicIfAllowed() {
+    isAppHidden = false;
+    if (prefs.muted || document.hidden) return;
+    if (ctx && ctx.state === 'suspended') {
+      ctx.resume().catch(() => {});
+    }
+    if (unlocked && !loopTimer && pausedTrack && pausedTrack !== 'victory' && pausedTrack !== 'defeat') {
+      startMusic(pausedTrack);
+    }
+  }
+
   // ===== 2. DICE AUDIO (WITH SUBTLE VARIATIONS) =====
   function playDiceRoll() {
     ensureContext();
@@ -191,14 +223,12 @@
     for (let i = 0; i < 4; i++) {
       playNoise({ dur: 0.055, vol: 0.22, filterFreq: (1000 + i * 240) * jitter, start: i * 0.065 });
     }
-    // Landing thud
-    playTone({ freq: 180 * jitter, slideTo: 75, type: 'sine', dur: 0.12, vol: 0.35, start: 0.28 });
+    playTone({ freq: 180 * jitter, slideTo: 75, type: 'sine', dur: 0.12, vol: 0.35, start: 0.26 });
   }
 
   function playDiceSix() {
     duckMusic(0.7);
-    const notes = [523.25, 659.25, 783.99, 1046.5];
-    notes.forEach((n, i) => {
+    [523.25, 659.25, 783.99, 1046.5].forEach((n, i) => {
       playTone({ freq: n, type: 'triangle', start: i * 0.075, dur: 0.24, vol: 0.32 });
     });
   }
@@ -213,23 +243,19 @@
     duckMusic(0.6);
     const c = (color || 'red').toLowerCase();
     if (c === 'red') {
-      // Heavy Hammer swing + deep impact
       playNoise({ dur: 0.12, vol: 0.2, filterFreq: 420, filterType: 'lowpass' });
       playTone({ freq: 150, slideTo: 48, type: 'triangle', start: 0.08, dur: 0.32, vol: 0.48 });
       playNoise({ dur: 0.22, vol: 0.28, filterFreq: 280, filterType: 'lowpass', start: 0.09 });
     } else if (c === 'green') {
-      // Sword whoosh + metallic clash
       playNoise({ dur: 0.16, vol: 0.24, filterFreq: 2400, filterType: 'bandpass' });
       playTone({ freq: 1480, slideTo: 820, type: 'sawtooth', start: 0.09, dur: 0.18, vol: 0.14 });
       playTone({ freq: 2150, type: 'triangle', start: 0.1, dur: 0.22, vol: 0.16 });
     } else if (c === 'blue') {
-      // Ice freeze + crystal sparkle
       playNoise({ dur: 0.24, vol: 0.18, filterFreq: 3600, filterType: 'highpass' });
       [1318, 1760, 2093, 2637].forEach((f, i) => {
         playTone({ freq: f, type: 'sine', start: i * 0.055, dur: 0.25, vol: 0.18 });
       });
     } else {
-      // Fire whoosh + flame burst
       playNoise({ dur: 0.3, vol: 0.3, filterFreq: 680, filterType: 'bandpass' });
       playTone({ freq: 220, slideTo: 90, type: 'sawtooth', start: 0.04, dur: 0.26, vol: 0.18 });
       playNoise({ dur: 0.18, vol: 0.22, filterFreq: 1350, filterType: 'lowpass', start: 0.1 });
@@ -282,8 +308,13 @@
     });
   }
 
-  // ===== 5. CONTROLS & AUTO-UNLOCK =====
-  function setMuted(m) { prefs.muted = !!m; savePrefs(); }
+  // ===== 5. CONTROLS & LIFECYCLE EVENTS =====
+  function setMuted(m) {
+    prefs.muted = !!m;
+    savePrefs();
+    if (prefs.muted) pauseMusic();
+    else resumeMusicIfAllowed();
+  }
   function setMusicVolume(v) { prefs.musicVol = Math.max(0, Math.min(1, Number(v))); savePrefs(); }
   function setSfxVolume(v) { prefs.sfxVol = Math.max(0, Math.min(1, Number(v))); savePrefs(); }
   function setAmbientVolume(v) { prefs.ambientVol = Math.max(0, Math.min(1, Number(v))); savePrefs(); }
@@ -300,17 +331,22 @@
     if (e.target && e.target.closest('button, .btn, [role="button"]')) playClick();
   }, { passive: true });
 
+  // Strict Background Audio Lifecycle (Browser + Android WebView / Capacitor)
   document.addEventListener('visibilitychange', () => {
-    if (!ctx) return;
-    if (document.hidden) ctx.suspend().catch(() => {});
-    else if (!prefs.muted) ctx.resume().catch(() => {});
+    if (document.hidden) pauseMusic();
+    else resumeMusicIfAllowed();
+  });
+  global.addEventListener('pagehide', pauseMusic);
+  global.addEventListener('blur', pauseMusic);
+  global.addEventListener('focus', () => {
+    if (!document.hidden) resumeMusicIfAllowed();
   });
 
   // Auto-switch lobby vs gameplay music
   setInterval(() => {
-    if (!unlocked || !ctx || document.hidden) return;
-    const lobby = document.getElementById('wbl-lobby');
-    const inGame = lobby && lobby.classList.contains('wbl-hidden');
+    if (!unlocked || !ctx || isAppHidden || document.hidden || prefs.muted) return;
+    const gameShell = document.getElementById('gameShell');
+    const inGame = gameShell && !gameShell.classList.contains('hidden');
     const desired = inGame ? 'gameplay' : 'lobby';
     if (currentTrack !== desired && currentTrack !== 'victory' && currentTrack !== 'defeat') {
       startMusic(desired);
@@ -325,6 +361,8 @@
     setAmbientVolume,
     startMusic,
     stopMusic,
+    pauseMusic,
+    resumeMusicIfAllowed,
     playDiceRoll,
     playDiceSix,
     playStep,
