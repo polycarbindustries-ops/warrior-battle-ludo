@@ -230,3 +230,15 @@ Here are concise, practical implementation notes for your Android game:
 *   **Capacitor App Lifecycle Handling:** Listen to Capacitor's `AppState` plugin (`appStateChange`). When the app goes to the background (due to a phone call or brief switch), pause animations. If backgrounded for >30 seconds, gracefully exit/forfeit the room to prevent game stalls.
 *   **Optimized State Sync Structure:** Keep the game state flat in the DB (`/rooms/{roomId}/state`). Store the current turn, dice roll, and piece coordinates. Clients should write *intents* (e.g., "move piece 3"), and the host (or a Cloud Function) validates and updates the authoritative state.
 *   **Reconnection State Restoration:** On app startup or resume, check local storage for an active `roomId` and `playerId`. If found, instantly re-attach to the Firebase reference, fetch the latest `/state`, and redraw the board so the player picks up right where they left off.
+
+
+---
+### [2026-12-22 14:42 UTC] Power-up tile balancing (Dash, Swap, Shield, Double Roll) in battle Ludo
+
+Here are concise, actionable balancing notes for **Warrior Battle Ludo**:
+
+*   **Dash Tile (+3 Steps & Re-roll):** Cap usage to once per turn to prevent infinite chaining loops; grant a 50ms screen shake on trigger for tactile Android feedback.
+*   **Swap Tile (Position Exchange):** Restrict targeting to enemies *ahead* of you in the current lap to prevent griefing players who just spawned, keeping matches fast-paced.
+*   **Shield Tile (1-Turn Invulnerability):** Make the shield absorb exactly one hostile landing or ability hit, then shatter; do not allow stacking multiple shields on a single token.
+*   **Double Roll (Two Dice on Next Turn):** Add a distinct UI glow to the dice button so mobile players instantly recognize the buff is active before tapping.
+*   **Tile Spawn RNG (Capacitor/JS):** Hardcode spawn weights in your
