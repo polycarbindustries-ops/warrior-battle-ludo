@@ -1,157 +1,134 @@
 /**
- * Warrior Battle Ludo — 3D Upgrade Module 3: WarriorAnimController3D
- * State-based animation controller for 3D miniature warriors.
- * Prevents conflicting states and smoothly blends IDLE, WALKING, ATTACKING,
- * FROZEN, VICTORY, and DEFEAT poses.
+ * Warrior Battle Ludo — Module 3: 3D Warrior Animation Controller
+ * Fixes Bug #6: Natural walking cycle with visible leg/arm swing (no sliding)
+ * - Supports procedural articulated rigs (from warriorFactory3D.js)
+ * - Also supports THREE.AnimationMixer with smooth 0.2s cross-fade for future GLB/Mixamo clips
  */
 (function (global) {
-  const VALID_STATES = [
-    'IDLE',
-    'WALKING',
-    'RUNNING',
-    'ATTACKING',
-    'HIT_REACTION',
-    'FROZEN',
-    'VICTORY',
-    'DEFEAT',
-    'RETURNING_HOME'
-  ];
-
   function lerp(a, b, t) {
     return a + (b - a) * Math.min(1, Math.max(0, t));
   }
 
-  function setState(mesh, nextState, durationSec = 0) {
-    if (!mesh || !mesh.userData || !mesh.userData.rig) return;
-    const s = VALID_STATES.includes(nextState) ? nextState : 'IDLE';
-    mesh.userData.state = s;
-    mesh.userData.stateElapsed = 0;
-    mesh.userData.stateDuration = durationSec > 0 ? durationSec : 0;
+  /**
+   * Optional helper to attach a THREE.AnimationMixer when using GLB/Mixamo models
+   */
+  function attachMixer(warrior, idleClip, walkClip) {
+    if (!warrior || typeof THREE === 'undefined' || !idleClip || !walkClip) return null;
+    const mixer = new THREE.AnimationMixer(warrior);
+    const idle = mixer.clipAction(idleClip);
+    const walk = mixer.clipAction(walkClip);
+    idle.play();
+
+    warrior.userData.mixer = mixer;
+    warrior.userData.actions = { idle, walk };
+    warrior.userData.startWalking = function () {
+      idle.fadeOut(0.2);
+      walk.reset().fadeIn(0.2).play();
+    };
+    warrior.userData.stopWalking = function () {
+      walk.fadeOut(0.2);
+      idle.reset().fadeIn(0.2).play();
+    };
+    return mixer;
   }
 
-  function resetPose(rig, blend) {
-    rig.body.position.y = lerp(rig.body.position.y, 0.12, blend);
-    rig.body.rotation.x = lerp(rig.body.rotation.x, 0, blend);
-    rig.body.rotation.z = lerp(rig.body.rotation.z, 0, blend);
-    rig.leftLeg.rotation.x = lerp(rig.leftLeg.rotation.x, 0, blend);
-    rig.rightLeg.rotation.x = lerp(rig.rightLeg.rotation.x, 0, blend);
-    rig.leftArmPivot.rotation.x = lerp(rig.leftArmPivot.rotation.x, 0, blend);
-    rig.rightArmPivot.rotation.x = lerp(rig.rightArmPivot.rotation.x, 0, blend);
-    rig.rightArmPivot.rotation.z = lerp(rig.rightArmPivot.rotation.z, 0, blend);
-  }
+  function setState(warrior, state = 'idle') {
+    if (!warrior || !warrior.userData) return;
+    const prev = warrior.userData.animState;
+    if (prev === state) return;
+    warrior.userData.animState = state;
 
-  function updateWarrior(mesh, dt) {
-    if (!mesh || !mesh.userData || !mesh.userData.rig) return;
-    const rig = mesh.userData.rig;
-    const state = mesh.userData.state || 'IDLE';
-    const color = mesh.userData.color || 'red';
-
-    mesh.userData.animTime = (mesh.userData.animTime || 0) + dt;
-    mesh.userData.stateElapsed = (mesh.userData.stateElapsed || 0) + dt;
-
-    const t = mesh.userData.animTime;
-    const se = mesh.userData.stateElapsed;
-    const blend = Math.min(1, dt * 10);
-
-    // Auto-return to IDLE when timed state finishes
-    if (mesh.userData.stateDuration > 0 && se >= mesh.userData.stateDuration) {
-      mesh.userData.state = 'IDLE';
-      mesh.userData.stateDuration = 0;
-      mesh.userData.stateElapsed = 0;
+    // If GLB AnimationMixer actions are attached, use 0.2s cross-fade
+    if (state === 'walk' && typeof warrior.userData.startWalking === 'function') {
+      warrior.userData.startWalking();
+    } else if (state === 'idle' && typeof warrior.userData.stopWalking === 'function') {
+      warrior.userData.stopWalking();
     }
 
-    switch (state) {
-      case 'IDLE': {
-        const breath = Math.sin(t * 2.4) * 0.025;
-        rig.body.position.y = lerp(rig.body.position.y, 0.12 + breath, blend);
-        rig.body.rotation.x = lerp(rig.body.rotation.x, 0, blend);
-        rig.body.rotation.z = lerp(rig.body.rotation.z, 0, blend);
-        rig.leftLeg.rotation.x = lerp(rig.leftLeg.rotation.x, 0, blend);
-        rig.rightLeg.rotation.x = lerp(rig.rightLeg.rotation.x, 0, blend);
-        rig.leftArmPivot.rotation.x = lerp(rig.leftArmPivot.rotation.x, Math.sin(t * 2.4) * 0.08, blend);
-        rig.rightArmPivot.rotation.x = lerp(rig.rightArmPivot.rotation.x, -0.22 + Math.sin(t * 2.4) * 0.08, blend);
-        rig.rightArmPivot.rotation.z = lerp(rig.rightArmPivot.rotation.z, -0.1, blend);
-        break;
-      }
+    if (state === 'attack') {
+      warrior.userData.attackTimer = 0.42;
+    }
+    if (state === 'victory') {
+      warrior.userData.victoryTimer = 0;
+    }
+  }
 
-      case 'WALKING':
-      case 'RUNNING':
-      case 'RETURNING_HOME': {
-        const speed = state === 'RUNNING' ? 14 : 9.5;
-        const swing = state === 'RUNNING' ? 0.85 : 0.55;
-        const cycle = t * speed;
-        rig.leftLeg.rotation.x = Math.sin(cycle) * swing;
-        rig.rightLeg.rotation.x = -Math.sin(cycle) * swing;
-        rig.leftArmPivot.rotation.x = -Math.sin(cycle) * (swing * 0.8);
-        rig.rightArmPivot.rotation.x = Math.sin(cycle) * (swing * 0.45) - 0.25;
-        rig.body.position.y = 0.12 + Math.abs(Math.sin(cycle)) * 0.07;
-        rig.body.rotation.x = lerp(rig.body.rotation.x, 0.12, blend);
-        rig.body.rotation.z = Math.sin(cycle) * 0.05;
-        break;
-      }
+  function update(warrior, delta = 0.016) {
+    if (!warrior || !warrior.userData) return;
+    const dt = Math.min(delta, 0.05);
 
-      case 'ATTACKING': {
-        // Weapon-specific stylized strike
-        const p = Math.min(1, se / 0.55);
-        if (color === 'red') {
-          // Heavy Hammer overhead raise -> slam
-          const angle = p < 0.45 ? lerp(-0.3, -2.4, p / 0.45) : lerp(-2.4, 0.65, (p - 0.45) / 0.55);
-          rig.rightArmPivot.rotation.x = angle;
-          rig.body.rotation.x = p < 0.45 ? -0.15 : 0.28;
-        } else if (color === 'green') {
-          // Sword horizontal slash
-          rig.rightArmPivot.rotation.x = -0.8;
-          rig.rightArmPivot.rotation.z = lerp(-1.2, 1.1, p);
-          rig.body.rotation.x = 0.15;
-        } else if (color === 'blue') {
-          // Ice staff raise & pulse
-          rig.rightArmPivot.rotation.x = lerp(-0.3, -1.9, Math.sin(p * Math.PI));
-          rig.leftArmPivot.rotation.x = lerp(0, -1.1, Math.sin(p * Math.PI));
-          rig.body.position.y = 0.12 + Math.sin(p * Math.PI) * 0.08;
-        } else {
-          // Fire blade dramatic thrust
-          rig.rightArmPivot.rotation.x = lerp(-0.4, -1.6, Math.sin(p * Math.PI));
-          rig.body.position.y = 0.12 + Math.sin(p * Math.PI) * 0.1;
-          rig.body.rotation.x = Math.sin(p * Math.PI) * 0.2;
-        }
-        break;
-      }
+    // 1. Update GLB AnimationMixer if present
+    if (warrior.userData.mixer) {
+      warrior.userData.mixer.update(dt);
+    }
 
-      case 'FROZEN': {
-        // Brief frost shiver
-        rig.body.rotation.z = Math.sin(t * 40) * 0.05;
-        rig.rightArmPivot.rotation.x = -0.5;
-        rig.leftArmPivot.rotation.x = -0.5;
-        break;
-      }
+    // 2. Update procedural articulated rig (visible legs, arms, weapon, body)
+    const rig = warrior.userData.rig;
+    if (!rig) return;
 
-      case 'VICTORY': {
-        // Cheerful bounce & weapon salute
-        rig.body.position.y = 0.12 + Math.abs(Math.sin(t * 7.5)) * 0.22;
-        rig.rightArmPivot.rotation.x = -2.2 + Math.sin(t * 10) * 0.25;
-        rig.leftArmPivot.rotation.x = -1.8 - Math.sin(t * 10) * 0.25;
-        rig.body.rotation.z = Math.sin(t * 7.5) * 0.08;
-        break;
-      }
+    warrior.userData.animTime = (warrior.userData.animTime || 0) + dt;
+    const t = warrior.userData.animTime;
+    const state = warrior.userData.animState || 'idle';
+    const blend = 10 * dt; // Smooth ~0.2s transition feel
 
-      case 'DEFEAT':
-      case 'HIT_REACTION': {
-        // Harmless stylized knockback tilt
-        rig.body.rotation.x = lerp(rig.body.rotation.x, -0.45, blend);
-        rig.body.position.y = lerp(rig.body.position.y, 0.08, blend);
-        rig.leftArmPivot.rotation.x = lerp(rig.leftArmPivot.rotation.x, -0.9, blend);
-        rig.rightArmPivot.rotation.x = lerp(rig.rightArmPivot.rotation.x, -0.9, blend);
-        break;
-      }
+    const { bodyRig, leftLeg, rightLeg, leftArm, rightArm, weaponPivot } = rig;
 
-      default:
-        resetPose(rig, blend);
+    if (state === 'walk') {
+      // Natural brisk walking cycle with visible leg & arm swing
+      const cycle = t * 11.5;
+      const stride = 0.58; // ~33 deg leg swing
+
+      leftLeg.rotation.x = lerp(leftLeg.rotation.x, Math.sin(cycle) * stride, blend);
+      rightLeg.rotation.x = lerp(rightLeg.rotation.x, -Math.sin(cycle) * stride, blend);
+
+      leftArm.rotation.x = lerp(leftArm.rotation.x, -Math.sin(cycle) * 0.45, blend);
+      rightArm.rotation.x = lerp(rightArm.rotation.x, Math.sin(cycle) * 0.35 - 0.15, blend);
+
+      // Subtle vertical stride bob (feet stay grounded on contact)
+      bodyRig.position.y = lerp(bodyRig.position.y, Math.abs(Math.sin(cycle)) * 0.032, blend);
+      bodyRig.rotation.z = lerp(bodyRig.rotation.z, Math.sin(cycle) * 0.04, blend);
+      bodyRig.rotation.x = lerp(bodyRig.rotation.x, 0.08, blend); // Slight forward lean
+      weaponPivot.rotation.x = lerp(weaponPivot.rotation.x, 0, blend);
+    } else if (state === 'attack') {
+      warrior.userData.attackTimer = (warrior.userData.attackTimer || 0) - dt;
+      const p = 1 - Math.max(0, warrior.userData.attackTimer / 0.42);
+      const swing = Math.sin(p * Math.PI);
+
+      // Planted feet, strong right-arm weapon swing
+      leftLeg.rotation.x = lerp(leftLeg.rotation.x, -0.18, blend);
+      rightLeg.rotation.x = lerp(rightLeg.rotation.x, 0.18, blend);
+      rightArm.rotation.x = lerp(rightArm.rotation.x, -1.6 + swing * 2.1, blend * 1.4);
+      bodyRig.position.y = lerp(bodyRig.position.y, swing * 0.04, blend);
+      bodyRig.rotation.x = lerp(bodyRig.rotation.x, swing * 0.16, blend);
+
+      if (warrior.userData.attackTimer <= 0) {
+        setState(warrior, 'idle');
+      }
+    } else if (state === 'victory') {
+      const bounce = Math.abs(Math.sin(t * 7.5));
+      leftLeg.rotation.x = lerp(leftLeg.rotation.x, 0, blend);
+      rightLeg.rotation.x = lerp(rightLeg.rotation.x, 0, blend);
+      leftArm.rotation.x = lerp(leftArm.rotation.x, -2.2, blend);
+      rightArm.rotation.x = lerp(rightArm.rotation.x, -2.2, blend);
+      bodyRig.position.y = lerp(bodyRig.position.y, bounce * 0.12, blend);
+      bodyRig.rotation.z = lerp(bodyRig.rotation.z, Math.sin(t * 4) * 0.06, blend);
+    } else {
+      // Calm, grounded idle breathing in place (no sliding or jumping)
+      const breath = Math.sin(t * 2.4);
+      leftLeg.rotation.x = lerp(leftLeg.rotation.x, 0, blend);
+      rightLeg.rotation.x = lerp(rightLeg.rotation.x, 0, blend);
+      leftArm.rotation.x = lerp(leftArm.rotation.x, breath * 0.05, blend);
+      rightArm.rotation.x = lerp(rightArm.rotation.x, -0.18 + breath * 0.05, blend);
+      bodyRig.position.y = lerp(bodyRig.position.y, breath * 0.008, blend);
+      bodyRig.rotation.z = lerp(bodyRig.rotation.z, 0, blend);
+      bodyRig.rotation.x = lerp(bodyRig.rotation.x, 0, blend);
+      weaponPivot.rotation.x = lerp(weaponPivot.rotation.x, 0, blend);
     }
   }
 
   global.WarriorAnimController3D = {
-    VALID_STATES,
+    attachMixer,
     setState,
-    updateWarrior
+    update
   };
 })(typeof window !== 'undefined' ? window : globalThis);
