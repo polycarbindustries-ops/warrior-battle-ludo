@@ -1,9 +1,9 @@
 /**
- * Warrior Battle Ludo — Centralized Asset Manager & Auto-Healing Fallback
- * Fixes broken warrior images (red/green/blue/yellow) and "Royal Crown" on Web & Android WebView.
+ * Warrior Battle Ludo — Centralized Asset Manager + 4D Live Animation FX
+ * Auto-heals broken images (red/green/blue/yellow & Royal Crown) and adds
+ * 3D floating/breathing/glowing animations on Web & Android WebView.
  */
 (function (global) {
-  // Update these paths if your files inside assets/characters/ use different names
   const ASSET_PATHS = {
     warriors: {
       red: 'assets/characters/red-warrior.png',
@@ -20,6 +20,7 @@
     return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.trim());
   }
 
+  // Fallback SVGs (sirf tab dikhenge jab PNG file missing ya galat path par ho)
   const FALLBACKS = {
     red: svgToDataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
       <defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ff6b6b"/><stop offset="100%" stop-color="#b71c1c"/></linearGradient></defs>
@@ -58,6 +59,46 @@
       <circle cx="102" cy="20" r="5" fill="#22c55e" stroke="#fef9c3" stroke-width="1.5"/>
     </svg>`)
   };
+
+  // ===== 4D LIVE ANIMATION & DEPTH FX (3D + Motion + Glow) =====
+  function inject4DStyles() {
+    if (document.getElementById('wbl-4d-fx')) return;
+    const style = document.createElement('style');
+    style.id = 'wbl-4d-fx';
+    style.textContent = `
+      @keyframes wbl4DCrownFloat {
+        0%, 100% {
+          transform: perspective(600px) rotateY(-12deg) translateY(0px) scale(1);
+          filter: drop-shadow(0 6px 12px rgba(251, 191, 36, 0.75));
+        }
+        50% {
+          transform: perspective(600px) rotateY(12deg) translateY(-6px) scale(1.06);
+          filter: drop-shadow(0 12px 20px rgba(253, 224, 71, 0.95));
+        }
+      }
+      @keyframes wbl4DWarriorIdle {
+        0%, 100% {
+          transform: translateY(0px) scale(1);
+          filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.55));
+        }
+        50% {
+          transform: translateY(-3px) scale(1.04);
+          filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.75));
+        }
+      }
+      img[src*="crown"], #wbl-crown-img {
+        animation: wbl4DCrownFloat 3.2s ease-in-out infinite !important;
+        transform-style: preserve-3d;
+        will-change: transform, filter;
+      }
+      img[src*="warrior"], img[src*="characters/"] {
+        animation: wbl4DWarriorIdle 2.4s ease-in-out infinite;
+        transition: transform 0.2s ease, filter 0.2s ease;
+        will-change: transform;
+      }
+    `;
+    document.head.appendChild(style);
+  }
 
   function detectKey(img) {
     const info = ((img.getAttribute('alt') || '') + ' ' + (img.getAttribute('src') || '')).toLowerCase();
@@ -112,15 +153,18 @@
       };
       imgEl.src = src;
     },
-    healAllBrokenImages
+    healAllBrokenImages,
+    inject4DStyles
   };
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
+      inject4DStyles();
       healAllBrokenImages();
       startObserver();
     });
   } else {
+    inject4DStyles();
     healAllBrokenImages();
     startObserver();
   }
