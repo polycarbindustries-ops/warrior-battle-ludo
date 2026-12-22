@@ -287,3 +287,13 @@ Here are concise, actionable AI heuristics for *Warrior Battle Ludo*:
 *   **Home Run & Exact Count Optimization:** Once a token enters the final home column, calculate the exact dice roll needed to score. Prioritize moving the token closest to the home finish line to minimize the risk of it being trapped by bad RNG.
 *   **Risk vs. Reward Distance Scoring:** For non-capturing moves, score each potential move using a simple formula: `Score = (Distance Traveled) - (Exposure to Enemy Counter-Attack in next 6 tiles)`. Pick the highest-scoring move to avoid suicidal advances.
 *   **Jailbreak Strategy (Base Exits):** If the AI rolls a 6 and has tokens trapped in the base, deploy a new token *only if* the path is clear of an enemy threat within 6 tiles ahead; otherwise, prioritize moving an active token out of danger.
+
+
+---
+### [2026-12-22 19:43 UTC] Fast 60 FPS board rendering and animation tips for Capacitor Android WebView
+
+* **Force GPU Acceleration:** Apply `transform: translateZ(0)` or `will-change: transform` to the game board and moving tokens to promote them to dedicated composite layers and avoid CPU repainting.
+* **Leverage CSS Animations over JS:** Use CSS transitions/animations for token movements and dice rolls; the Android WebView's compositor thread handles CSS much smoother than JavaScript-driven `requestAnimationFrame` loops.
+* **Disable Touch Delays and Optimize Events:** Add `touch-action: manipulation` to your CSS to instantly strip the 300ms tap delay, and use `passive: true` on touch event listeners to keep scrolling and tapping buttery.
+* **Minimize DOM and Use Canvas for Particles:** Keep the Ludo board markup ultra-lean. For heavy effects like dice roll particles or win confetti, render to a lightweight HTML5 `<Canvas>` instead of managing DOM elements.
+* **Downscale Viewport and Hide Overscroll:** Set `<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">` and disable Android body overscroll glow (`overscroll-behavior: none`) to prevent layout thrashing and accidental zooming.
