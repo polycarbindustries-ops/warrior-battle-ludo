@@ -331,3 +331,15 @@ Here are concise, actionable balancing notes for *Warrior Battle Ludo*:
 *   **Implement "Risk vs. Reward" Spawning:** Restrict high-value power-ups (Swap, Double Roll) to high-traffic, middle-lane tiles. Place defensive power-ups (Shield) safely near spawn zones to help trailing players catch up.
 *   **Cap Shield Duration:** Limit the Shield to absorb *one* hit or last for a maximum of 1 full turn cycle. Prevent permanent stacking so defensive turtles cannot lock down the board indefinitely.
 *   **Balance Swap
+
+
+---
+### [2026-12-22 23:28 UTC] Viral short-form video hooks (Reels/YouTube Shorts) for showcasing Warrior Battle Ludo
+
+Here are concise, actionable viral video hooks for **Warrior Battle Ludo**:
+
+*   **The "Betrayal/Revenge" Hook:** Show a clip of a player getting their main piece knocked home on the final turn, text overlay: *"Friendship ended over a Ludo board."* Cut to the real-life angry reaction, then gameplay of you wiping out their entire army in retaliation.
+*   **The "Unfair Advantage" Clickbait:** Start with a screen recording of an overpowered combat mechanic or special warrior ability. Text overlay: *"Devs are going to ban this Ludo strategy."* Show a quick, satisfying 3-kill combo to prove the point.
+*   **The 3-Second Rage-Quit Challenge:** Film yourself or a friend playing on mobile in public. Someone rolls a 6, attacks, and screams/celebrates loudly. Caption: *"Never play Warrior Battle Ludo in the library."* (Triggers relatable gaming anxiety).
+*   **The ASMR "Satisfying Kill" Loop:** Mute the background music and boost the audio of the dice roll, the sword-clashing combat sound effect, and the explosion of the defeated piece. Loop the 3-second satisfying kill 3 times. Caption: *"Pure dopamine exists."*
+*   **The "Casual vs. Hardcore" Pivot:** Show someone casually playing classic Ludo looking bored. Transition with a "Wait, what?" sound effect into *Warrior Battle Ludo* where pieces are actively fighting with weapons. Text: *"Ludo if it was actually fun."*
