@@ -218,3 +218,15 @@ Here are concise, actionable notes for achieving 60 FPS in your Capacitor Androi
 *   **Prefer CSS Transitions over JS Loops:** Use hardware-accelerated CSS keyframes or `requestAnimationFrame` for token movement instead of heavy JavaScript setIntervals. Keep layout-triggering properties (`width`, `height`, `top`, `left`) out of animation loops—only animate `transform` and `opacity`.
 *   **Optimize WebView Settings:** In your Capacitor `MainActivity.java`, ensure hardware acceleration is explicitly enabled for the WebView (`getWindow().setFlags(WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED, WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED);`).
 *   **Throttle Touch & Render Events:** Debounce touch listeners for token dragging and tie game loops to `requestAnimationFrame` to automatically sync with the Android device's native refresh rate (capping unnecessary renders when the tab is inactive).
+
+
+---
+### [2026-12-22 13:53 UTC] Online multiplayer room sync and reconnect handling with Firebase Realtime DB
+
+Here are concise, practical implementation notes for your Android game:
+
+*   **Atomic Room Creation & Joining:** Use Firebase transactions or `runTransaction()` for room creation and player joining to prevent race conditions (e.g., two players claiming the last slot simultaneously). Assign each room a short, unique 4-character code.
+*   **Presence Detection via `info/connected`:** Leverage Firebase's built-in `.info/connected` and `onDisconnect()` triggers. When a player loses connection, automatically set their room status to `disconnecting` and start a 30-second countdown timer in the DB.
+*   **Capacitor App Lifecycle Handling:** Listen to Capacitor's `AppState` plugin (`appStateChange`). When the app goes to the background (due to a phone call or brief switch), pause animations. If backgrounded for >30 seconds, gracefully exit/forfeit the room to prevent game stalls.
+*   **Optimized State Sync Structure:** Keep the game state flat in the DB (`/rooms/{roomId}/state`). Store the current turn, dice roll, and piece coordinates. Clients should write *intents* (e.g., "move piece 3"), and the host (or a Cloud Function) validates and updates the authoritative state.
+*   **Reconnection State Restoration:** On app startup or resume, check local storage for an active `roomId` and `playerId`. If found, instantly re-attach to the Firebase reference, fetch the latest `/state`, and redraw the board so the player picks up right where they left off.
