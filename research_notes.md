@@ -242,3 +242,18 @@ Here are concise, actionable balancing notes for **Warrior Battle Ludo**:
 *   **Shield Tile (1-Turn Invulnerability):** Make the shield absorb exactly one hostile landing or ability hit, then shatter; do not allow stacking multiple shields on a single token.
 *   **Double Roll (Two Dice on Next Turn):** Add a distinct UI glow to the dice button so mobile players instantly recognize the buff is active before tapping.
 *   **Tile Spawn RNG (Capacitor/JS):** Hardcode spawn weights in your
+
+
+---
+### [2026-12-22 15:40 UTC] Viral short-form video hooks (Reels/YouTube Shorts) for showcasing Warrior Battle Ludo
+
+Here are 4 concise, actionable hooks for *Warrior Battle Ludo* shorts, optimized for high retention and shares:
+
+*   **The "Betrayal/Revenge" Hook:** Show a clip of a player landing on an opponent’s piece right at the finish line, followed by the opponent's dramatic real-life reaction (screaming/laughing). 
+    *   *Action:* Text overlay: *"Friendships ended over this move."* Focus on emotional highs and lows.
+*   **The "God-Roll" Comeback:** Start the video showing a losing board state (all your pieces trapped) and text saying: *"Need a 6 to survive..."* Cut quickly to rolling a 6, capturing the enemy, and winning.
+    *   *Action:* Use fast audio drops and screen shake on the dice roll to build suspense.
+*   **The "Casual vs. Warrior" Split Screen:** Show standard Ludo on one side and *Warrior Battle Ludo* combat/special mechanics on the other. 
+    *   *Action:* Text overlay: *"Normal Ludo is boring. Try Warrior Ludo."* Visually highlight the action elements within the first 2 seconds to stop the scroll.
+*   **The 3-Second Rage Quit:** Open mid-match with someone smashing a phone (or pretending to) after a devastating capture. 
+    *   *Action:* Quick caption: *"Never play this game with your best friend."* Prompt viewers in the comments to tag who they would destroy in this game.
