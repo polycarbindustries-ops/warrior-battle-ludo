@@ -94,3 +94,15 @@ Here are concise, practical notes for polishing 'Warrior Battle Ludo' on Android
 *   **Anticipation Bounce Physics:** Implement a micro-stretch-and-squash CSS/Canvas scale animation on the final two bounces of the dice to create weight before it reveals the number.
 *   **Momentum Token Sliding:** Use ease-out physics for moving tokens so they accelerate smoothly and snap into the destination tile with a tiny screen shake or dust-particle burst for impact weight.
 *   **Audio/Haptic Throttling:** Ensure rapid-fire actions (like spamming taps or multiple captures) cut off previous audio samples and debounce haptics via Capacitor to prevent Android audio stuttering and battery drain.
+
+
+---
+### [2026-12-22 02:44 UTC] Smart AI bot heuristics for Ludo (capture priority, safe tiles, home run)
+
+Here are concise, actionable AI heuristics for 'Warrior Battle Ludo' on Android:
+
+*   **Prioritize Capturing Over Advancing:** Assign a high heuristic weight (+50 points) to any move that captures an opponent's token, especially if it sends them back to base and grants the AI an extra turn (standard Ludo rule).
+*   **Evaluate Safe Tile Dominance:** Program the AI to favor moving tokens onto Star/Globe safe tiles (+20 points). If a vulnerable token is 1-6 squares away from an enemy, heavily penalize leaving it exposed unless a safe tile is reached.
+*   **Calculate "Home Stretch" Efficiency:** Once a token enters the colored home column, prioritize advancing the token closest to the finish. Avoid risky moves with home-stretch tokens since they cannot be captured anyway.
+*   **Prevent Board Stagnation (The "Spread" Rule):** Avoid clustering multiple AI tokens on the same tile where a single blockade isn't intended. If capturing isn't possible, favor moving the token that is furthest behind to maintain board presence and multiple attack vectors.
+*   **Risk-Reward Dice Probability Check:** Before making a move, have the AI check the distance of *all* surrounding enemy tokens. If moving a token leaves it in the "kill zone" (1 to 6 steps ahead of an enemy), calculate the exact probability of being captured and choose an alternative token if risk > 50%.
