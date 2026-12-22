@@ -1,9 +1,8 @@
 /**
- * Warrior Battle Ludo — Complete Interactive Lobby UI
- * Every button opens a real working screen/modal:
- * Online, Team Up, Friends, Tournament, Daily Bonus, Lucky Spin,
- * Free Rewards, Shop, Events, Inventory, Social, Leaderboard,
- * Profile, Messages, Settings + Back-to-Lobby & Android Exit Warning.
+ * Warrior Battle Ludo — Module 7: Final Wired Lobby UI
+ * Connects Modules 1–6 (Profile, Wallet, Inbox, Settings, Rewards, Spin,
+ * Shop, Inventory, Events, Leaderboard, Online, Team Up, Friends, Social, Tournament).
+ * Includes floating "← Lobby" button and Android Back Exit Confirmation modal.
  */
 (function (global) {
   let exitModalOpen = false;
@@ -11,30 +10,19 @@
 
   function getEcon() {
     if (global.LudoEconomy) return new global.LudoEconomy();
-    // Safe fallback if economy.js is not loaded
     const key = 'wbl_local_econ';
     const raw = JSON.parse(localStorage.getItem(key) || '{"coins":2700,"gems":150,"level":1}');
     return {
       data: raw,
       getSnapshot: () => ({ ...raw }),
-      save: () => localStorage.setItem(key, JSON.stringify(raw)),
-      claimDailyBonus: () => {
-        const today = new Date().toDateString();
-        if (raw.lastDaily === today) return { ok: false, error: 'Aaj ka Daily Bonus pehle hi claim ho chuka hai!' };
-        raw.lastDaily = today;
-        raw.coins = (raw.coins || 0) + 300;
-        localStorage.setItem(key, JSON.stringify(raw));
-        return { ok: true, reward: 300, day: 1 };
-      }
+      save: () => localStorage.setItem(key, JSON.stringify(raw))
     };
   }
 
-  function savePlayerName(name) {
-    localStorage.setItem('wbl_player_name', name);
-    document.querySelectorAll('.wbl-name').forEach(el => { el.textContent = name; });
-  }
-
   function getPlayerName() {
+    if (global.WarriorModule1 && typeof global.WarriorModule1.loadData === 'function') {
+      return global.WarriorModule1.loadData().username || 'Player 1';
+    }
     return localStorage.getItem('wbl_player_name') || 'Player 1';
   }
 
@@ -48,8 +36,8 @@
 
   function addCurrency(coins = 0, gems = 0) {
     const econ = getEcon();
-    econ.data.coins = (econ.data.coins || 0) + coins;
-    econ.data.gems = (econ.data.gems || 0) + gems;
+    econ.data.coins = Math.max(0, (econ.data.coins || 0) + coins);
+    econ.data.gems = Math.max(0, (econ.data.gems || 0) + gems);
     if (typeof econ.save === 'function') econ.save();
     else localStorage.setItem('wbl_local_econ', JSON.stringify(econ.data));
     refreshCurrencies();
@@ -87,15 +75,15 @@
       .wbl-pill {
         display: flex; align-items: center; gap: 3px; background: #081226;
         border: 1px solid rgba(251, 191, 36, 0.55); border-radius: 999px;
-        padding: 4px 8px; font-size: 11px; font-weight: 800; color: #fde68a;
+        padding: 4px 8px; font-size: 11px; font-weight: 800; color: #fde68a; cursor: pointer;
       }
       .wbl-icon-btn {
         background: #132854; border: 1px solid rgba(251, 191, 36, 0.4);
-        color: #fff; border-radius: 10px; padding: 5px 7px; font-size: 13px; cursor: pointer;
+        color: #fff; border-radius: 10px; padding: 5px 8px; font-size: 13px; cursor: pointer;
       }
 
       .wbl-brand { text-align: center; margin: 12px 0 10px; }
-      .wbl-brand-crown { width: 58px; height: 40px; object-fit: contain; filter: drop-shadow(0 4px 12px rgba(251, 191, 36, 0.75)); }
+      .wbl-brand-crown { width: 62px; height: 44px; object-fit: contain; filter: drop-shadow(0 4px 12px rgba(251, 191, 36, 0.75)); }
       .wbl-brand-title {
         font-size: 25px; font-weight: 900; letter-spacing: 1px; margin: 0;
         background: linear-gradient(180deg, #fff59d 0%, #fbbf24 60%, #d97706 100%);
@@ -148,7 +136,6 @@
       }
       .wbl-nav-item.active { color: #fde047; }
 
-      /* Floating Back-to-Lobby Button on Play Screen */
       #wbl-back-to-lobby {
         position: fixed; top: 12px; left: 12px; z-index: 9985;
         display: none; align-items: center; gap: 6px; padding: 8px 14px;
@@ -158,7 +145,6 @@
       }
       #wbl-back-to-lobby.visible { display: flex; }
 
-      /* Shared Feature Modal */
       #wbl-modal-overlay, #wbl-exit-modal {
         position: fixed; inset: 0; z-index: 10040; display: none;
         align-items: center; justify-content: center;
@@ -168,7 +154,7 @@
       #wbl-exit-modal { z-index: 10060; }
 
       .wbl-modal-box, .wbl-exit-box {
-        width: 100%; max-width: 340px; max-height: 82vh; overflow-y: auto;
+        width: 100%; max-width: 345px; max-height: 82vh; overflow-y: auto;
         background: linear-gradient(160deg, #162958, #091229);
         border: 2px solid #fbbf24; border-radius: 20px; padding: 18px;
         box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75); color: #fff;
@@ -243,6 +229,12 @@
     if (ov) ov.classList.remove('open');
   }
 
+  function setActiveNav(action) {
+    document.querySelectorAll('.wbl-nav-item').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('data-action') === action);
+    });
+  }
+
   function pushBackTrap() {
     try { history.pushState({ wblTrap: true }, '', location.href); } catch (e) {}
   }
@@ -256,6 +248,7 @@
     closeModal();
     closeExitModal();
     refreshCurrencies();
+    setActiveNav('home');
   }
 
   function enterBoard() {
@@ -294,229 +287,85 @@
 
   function handleBackPress() {
     const ov = document.getElementById('wbl-modal-overlay');
-    if (ov && ov.classList.contains('open')) {
-      closeModal();
-      pushBackTrap();
-      return;
-    }
-    if (exitModalOpen) {
-      closeExitModal();
-      pushBackTrap();
-      return;
-    }
-    if (!inLobby) {
-      openLobby();
-      pushBackTrap();
-      return;
-    }
+    if (ov && ov.classList.contains('open')) { closeModal(); pushBackTrap(); return; }
+    if (exitModalOpen) { closeExitModal(); pushBackTrap(); return; }
+    if (!inLobby) { openLobby(); pushBackTrap(); return; }
     openExitModal();
     pushBackTrap();
   }
 
   function handleAction(action) {
+    if (['home', 'events', 'tournament', 'inventory', 'social'].includes(action)) {
+      setActiveNav(action);
+    }
+
     switch (action) {
-      case 'home':
-        closeModal();
-        break;
-
+      case 'home': closeModal(); break;
       case 'computer':
-      case 'passplay':
-        enterBoard();
-        break;
+      case 'passplay': enterBoard(); break;
 
-      case 'online':
-        openModal('🌐 Online Multiplayer', `
-          <div class="wbl-row"><span>Classic 4-Player</span><strong>Entry: 100 🪙</strong></div>
-          <div class="wbl-row"><span>Quick 1-Kill Win</span><strong>Entry: 50 🪙</strong></div>
-          <p style="font-size:12px;color:#93c5fd;">Live matchmaking ke liye Firebase config connect hone par real players judenge. Abhi aap instant practice match khel sakte hain.</p>
-          <button class="wbl-action-btn blue" id="wbl-start-online">▶ START PRACTICE MATCH</button>
-        `);
-        document.getElementById('wbl-start-online').onclick = enterBoard;
+      // Module 1: Profile, Wallets, Inbox & Settings
+      case 'profile':
+        if (global.WarriorModule1) global.WarriorModule1.openProfileModal(openModal, showToast);
         break;
-
-      case 'teamup':
-        openModal('🤝 Team Up (2v2 Battle)', `
-          <p>Apne partner ke saath 2v2 Warrior Ludo khelein. Dono team members ke tokens jeetne par team winner banegi.</p>
-          <div class="wbl-row"><span>Team A</span><strong style="color:#f87171;">Red + Yellow</strong></div>
-          <div class="wbl-row"><span>Team B</span><strong style="color:#4ade80;">Green + Blue</strong></div>
-          <button class="wbl-action-btn green" id="wbl-start-team">▶ PLAY 2v2 MATCH</button>
-        `);
-        document.getElementById('wbl-start-team').onclick = enterBoard;
+      case 'wallet_coins':
+        if (global.WarriorModule1) global.WarriorModule1.openWalletModal('coins', openModal);
         break;
-
-      case 'friends': {
-        const code = Math.floor(100000 + Math.random() * 900000);
-        openModal('👥 Play with Friends', `
-          <div class="wbl-row"><span>Room Code</span><strong style="color:#fde047;letter-spacing:2px;">${code}</strong></div>
-          <button class="wbl-action-btn green" id="wbl-copy-room">📋 Copy Room Code</button>
-          <input class="wbl-input" id="wbl-join-code" placeholder="Friend ka 6-digit code daalein" maxlength="6"/>
-          <button class="wbl-action-btn blue" id="wbl-join-room">🚪 Join Room</button>
-        `);
-        document.getElementById('wbl-copy-room').onclick = () => {
-          navigator.clipboard?.writeText(String(code)).catch(() => {});
-          showToast(`Room code ${code} copied!`);
-        };
-        document.getElementById('wbl-join-room').onclick = () => {
-          const val = document.getElementById('wbl-join-code').value.trim();
-          if (val.length < 4) return showToast('Sahi room code daalein');
-          showToast(`Joining room ${val}...`);
-          enterBoard();
-        };
+      case 'wallet_gems':
+        if (global.WarriorModule1) global.WarriorModule1.openWalletModal('gems', openModal);
         break;
-      }
-
-      case 'tournament':
-        openModal('🏆 Battle Arena Tournament', `
-          <div class="wbl-row"><span>Daily Warrior Cup</span><strong style="color:#fde047;">Prize: 5,000 🪙</strong></div>
-          <div class="wbl-row"><span>Royal Crown League</span><strong style="color:#fde047;">Prize: 200 💎</strong></div>
-          <button class="wbl-action-btn" id="wbl-reg-tour">✅ Register Free</button>
-        `);
-        document.getElementById('wbl-reg-tour').onclick = () => {
-          showToast('Tournament registration confirmed!');
-          closeModal();
-        };
-        break;
-
-      case 'daily': {
-        const econ = getEcon();
-        const res = econ.claimDailyBonus();
-        if (res.ok) {
-          refreshCurrencies();
-          openModal('🎁 Daily Bonus Claimed!', `<p style="text-align:center;font-size:16px;">Badhai ho! Aapko <strong style="color:#fde047;">+${res.reward} 🪙 Coins</strong> mile hain.</p><button class="wbl-action-btn" onclick="document.getElementById('wbl-modal-overlay').classList.remove('open')">Awesome!</button>`);
-        } else {
-          openModal('🎁 Daily Bonus', `<p style="text-align:center;">${res.error}</p>`);
-        }
-        break;
-      }
-
-      case 'spin': {
-        openModal('🎡 Lucky Spin', `
-          <div class="wbl-spin-wheel" id="wbl-wheel">🎲</div>
-          <p id="wbl-spin-msg" style="text-align:center;font-weight:700;color:#fde68a;">Spin karke Coins ya Diamonds jeetein!</p>
-          <button class="wbl-action-btn" id="wbl-do-spin">🎯 SPIN NOW</button>
-        `);
-        let spinning = false;
-        document.getElementById('wbl-do-spin').onclick = () => {
-          if (spinning) return;
-          spinning = true;
-          const rewards = [
-            { label: '+100 Coins', c: 100, g: 0 },
-            { label: '+250 Coins', c: 250, g: 0 },
-            { label: '+10 Diamonds', c: 0, g: 10 },
-            { label: '+500 Coins', c: 500, g: 0 },
-            { label: '+25 Diamonds', c: 0, g: 25 }
-          ];
-          const pick = rewards[Math.floor(Math.random() * rewards.length)];
-          const wheel = document.getElementById('wbl-wheel');
-          wheel.style.transform = `rotate(${1080 + Math.floor(Math.random() * 360)}deg)`;
-          setTimeout(() => {
-            addCurrency(pick.c, pick.g);
-            document.getElementById('wbl-spin-msg').textContent = `🎉 You won ${pick.label}!`;
-            spinning = false;
-          }, 2250);
-        };
-        break;
-      }
-
-      case 'free':
-        openModal('✨ Free Rewards', `
-          <div class="wbl-row"><span>Welcome Gift</span><button class="wbl-icon-btn" id="wbl-claim-free">+200 🪙</button></div>
-          <div class="wbl-row"><span>Share with Friends</span><strong style="color:#fde047;">+50 💎</strong></div>
-        `);
-        document.getElementById('wbl-claim-free').onclick = () => {
-          if (localStorage.getItem('wbl_free_claimed')) return showToast('Already claimed!');
-          localStorage.setItem('wbl_free_claimed', '1');
-          addCurrency(200, 0);
-          showToast('+200 Coins added!');
-        };
-        break;
-
-      case 'shop':
-        openModal('🛒 Warrior Shop', `
-          <div class="wbl-row"><span>Royal Gold Dice</span><button class="wbl-icon-btn" data-buy="dice">500 🪙</button></div>
-          <div class="wbl-row"><span>Neon Arena Board</span><button class="wbl-icon-btn" data-buy="board">800 🪙</button></div>
-          <div class="wbl-row"><span>1,000 Coins Pack</span><button class="wbl-icon-btn" data-buy="coins">50 💎</button></div>
-        `);
-        document.querySelectorAll('[data-buy]').forEach(b => {
-          b.onclick = () => {
-            const type = b.getAttribute('data-buy');
-            const snap = getEcon().getSnapshot();
-            if (type === 'coins' && snap.gems >= 50) { addCurrency(1000, -50); showToast('+1000 Coins purchased!'); }
-            else if (type === 'dice' && snap.coins >= 500) { addCurrency(-500, 0); showToast('Royal Gold Dice unlocked!'); }
-            else if (type === 'board' && snap.coins >= 800) { addCurrency(-800, 0); showToast('Neon Arena Board unlocked!'); }
-            else showToast('Balance kam hai!');
-          };
-        });
-        break;
-
-      case 'events':
-        openModal('🎉 Live Events', `
-          <div class="wbl-row"><span>Weekend Battle Rush</span><strong style="color:#4ade80;">Active</strong></div>
-          <div class="wbl-row"><span>Double Coin Hour</span><strong style="color:#fde047;">2x Coins</strong></div>
-        `);
-        break;
-
-      case 'inventory':
-        openModal('🎒 Inventory', `
-          <div class="wbl-row"><span>Classic Warriors</span><strong style="color:#4ade80;">Equipped</strong></div>
-          <div class="wbl-row"><span>3D White Dice</span><strong style="color:#4ade80;">Equipped</strong></div>
-          <div class="wbl-row"><span>Royal Crown Badge</span><strong style="color:#fde047;">Owned</strong></div>
-        `);
-        break;
-
-      case 'social':
-        openModal('💬 Social & Chat', `
-          <p style="color:#93c5fd;">Global warrior club aur friends list yahan dikhegi.</p>
-          <div class="wbl-row"><span>No new friend requests</span><strong>0</strong></div>
-        `);
-        break;
-
-      case 'leaderboard':
-        openModal('📊 Leaderboard', `
-          <div class="wbl-row"><span>#1 ${getPlayerName()}</span><strong style="color:#fde047;">${getEcon().getSnapshot().coins} 🪙</strong></div>
-          <p style="font-size:12px;color:#93c5fd;">Online matches jeetkar global leaderboard par rank badhayein!</p>
-        `);
-        break;
-
-      case 'profile': {
-        const snap = getEcon().getSnapshot();
-        openModal('👤 Player Profile', `
-          <div class="wbl-row"><span>Coins</span><strong>${snap.coins} 🪙</strong></div>
-          <div class="wbl-row"><span>Diamonds</span><strong>${snap.gems} 💎</strong></div>
-          <label style="font-size:12px;color:#fde68a;">Username badlein:</label>
-          <input class="wbl-input" id="wbl-name-input" value="${getPlayerName()}"/>
-          <button class="wbl-action-btn green" id="wbl-save-name">💾 Save Name</button>
-        `);
-        document.getElementById('wbl-save-name').onclick = () => {
-          const v = document.getElementById('wbl-name-input').value.trim();
-          if (v) { savePlayerName(v); showToast('Name updated!'); closeModal(); }
-        };
-        break;
-      }
-
       case 'messages':
-        openModal('✉️ Messages & Notifications', `
-          <div class="wbl-row"><span>Welcome to Warrior Ludo!</span><strong style="color:#fde047;">New</strong></div>
-          <div class="wbl-row"><span>Daily Bonus ready to claim</span><strong>🎁</strong></div>
-        `);
+        if (global.WarriorModule1) global.WarriorModule1.openInboxModal(openModal, showToast);
+        break;
+      case 'settings':
+        if (global.WarriorModule1) global.WarriorModule1.openSettingsModal(openModal, showToast, enterBoard);
         break;
 
-      case 'settings': {
-        const sfx = localStorage.getItem('wbl_sfx') !== '0';
-        openModal('⚙️ Settings', `
-          <div class="wbl-row"><span>Sound Effects</span><button class="wbl-icon-btn" id="wbl-toggle-sfx">${sfx ? '🔊 ON' : '🔇 OFF'}</button></div>
-          <div class="wbl-row"><span>Music / BGM</span><button class="wbl-icon-btn" id="wbl-toggle-bgm">🎵 Toggle</button></div>
-          <button class="wbl-action-btn" id="wbl-open-board-set">🎮 Direct Game Board</button>
-        `);
-        document.getElementById('wbl-toggle-sfx').onclick = (ev) => {
-          const next = localStorage.getItem('wbl_sfx') === '0';
-          localStorage.setItem('wbl_sfx', next ? '1' : '0');
-          ev.target.textContent = next ? '🔊 ON' : '🔇 OFF';
-        };
-        document.getElementById('wbl-toggle-bgm').onclick = () => showToast('Music setting saved!');
-        document.getElementById('wbl-open-board-set').onclick = enterBoard;
+      // Module 2: Daily Bonus, Lucky Spin & Free Rewards
+      case 'daily':
+        if (global.WarriorModule2) global.WarriorModule2.openDailyBonusModal(openModal, showToast, addCurrency);
         break;
-      }
+      case 'spin':
+        if (global.WarriorModule2) global.WarriorModule2.openLuckySpinModal(openModal, showToast, addCurrency);
+        break;
+      case 'free':
+        if (global.WarriorModule2) global.WarriorModule2.openFreeRewardsModal(openModal, showToast, addCurrency);
+        break;
+
+      // Module 3: Shop & Inventory
+      case 'shop':
+        if (global.WarriorModule3) global.WarriorModule3.openShopModal(openModal, showToast, addCurrency);
+        break;
+      case 'inventory':
+        if (global.WarriorModule3) global.WarriorModule3.openInventoryModal(openModal, showToast);
+        break;
+
+      // Module 4: Events & Leaderboard
+      case 'events':
+        if (global.WarriorModule4) global.WarriorModule4.openEventsModal(openModal, showToast, addCurrency);
+        break;
+      case 'leaderboard':
+        if (global.WarriorModule4) global.WarriorModule4.openLeaderboardModal(openModal);
+        break;
+
+      // Module 5: Online, Team Up, Friends & Social
+      case 'online':
+        if (global.WarriorModule5) global.WarriorModule5.openOnlineModal(openModal, showToast, enterBoard);
+        break;
+      case 'teamup':
+        if (global.WarriorModule5) global.WarriorModule5.openTeamUpModal(openModal, showToast, enterBoard);
+        break;
+      case 'friends':
+        if (global.WarriorModule5) global.WarriorModule5.openFriendsModal(openModal, showToast, enterBoard);
+        break;
+      case 'social':
+        if (global.WarriorModule5) global.WarriorModule5.openSocialModal(openModal, showToast);
+        break;
+
+      // Module 6: Tournament / Arena
+      case 'tournament':
+        if (global.WarriorModule6) global.WarriorModule6.openTournamentModal(openModal, showToast, addCurrency, enterBoard);
+        break;
     }
   }
 
@@ -540,8 +389,8 @@
           </div>
         </div>
         <div class="wbl-currencies">
-          <div class="wbl-pill">💎 <span id="wbl-gems">${eco.gems}</span></div>
-          <div class="wbl-pill">🪙 <span id="wbl-coins">${eco.coins}</span></div>
+          <div class="wbl-pill" data-action="wallet_gems">💎 <span id="wbl-gems">${eco.gems}</span></div>
+          <div class="wbl-pill" data-action="wallet_coins">🪙 <span id="wbl-coins">${eco.coins}</span></div>
           <button class="wbl-icon-btn" data-action="messages" title="Messages">✉️</button>
           <button class="wbl-icon-btn" data-action="settings" title="Settings">⚙️</button>
         </div>
@@ -588,14 +437,12 @@
     `;
     document.body.appendChild(el);
 
-    // Floating Back-to-Lobby button
     const backBtn = document.createElement('button');
     backBtn.id = 'wbl-back-to-lobby';
     backBtn.innerHTML = '← Lobby';
     backBtn.addEventListener('click', openLobby);
     document.body.appendChild(backBtn);
 
-    // Shared Interactive Modal
     const modal = document.createElement('div');
     modal.id = 'wbl-modal-overlay';
     modal.innerHTML = `
@@ -611,7 +458,6 @@
     document.getElementById('wbl-modal-close').addEventListener('click', closeModal);
     modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
 
-    // Exit Confirmation Modal
     const exitModal = document.createElement('div');
     exitModal.id = 'wbl-exit-modal';
     exitModal.innerHTML = `
