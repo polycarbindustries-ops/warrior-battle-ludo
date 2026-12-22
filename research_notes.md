@@ -142,3 +142,15 @@ Here are concise, practical notes for handling room sync and reconnects in *Warr
 *   **Token-Based Session Reconnects:** Store a temporary auth token or secure UUID in Capacitor's `localStorage` on game launch. If the app suspends/resumes, the client reconnects to FRDB, reads `/rooms/{roomId}/players/{uid}`, and re-syncs state instantly without losing the seat.
 *   **Debounce Dice & Move Inputs:** Prevent double-tap race conditions in FRDB by appending actions to an array queue (`/rooms/{roomId}/actionQueue`) with a server timestamp, processed sequentially by a Cloud Function or the host client.
 *   **Handle Capacitor Lifecycle Events:** Listen to `appStateChange` via `@capacitor/app`. When the app goes to the background (`isActive: false`), pause heavy rendering, maintain the FRDB socket connection for ~10 seconds, and show a "Reconnecting..." overlay immediately upon foreground resume.
+
+
+---
+### [2026-12-22 06:50 UTC] Power-up tile balancing (Dash, Swap, Shield, Double Roll) in battle Ludo
+
+Here are concise, actionable balancing notes for **Warrior Battle Ludo**:
+
+*   **Dash Tile (+3 Steps & Re-roll):** Cap usage to 1 per turn and prevent it from triggering an instant win if it overshoots the home stretch. Force the extra steps to be strictly forward to prevent awkward backward bounces.
+*   **Swap Tile (Position Exchange):** Exclude tokens that are currently on "Safe Zones" or inside the Home stretch from being targeted to prevent frustrating stalemates.
+*   **Shield Tile (Immunity for 1 Turn):** Limit the shield to absorbing *one* attack/capture only, rather than total invulnerability across a full round, keeping the counter-play window open.
+*   **Double Roll (Bonus Turn):** Prevent infinite chaining by strictly limiting consecutive extra turns to a maximum of 2 per player turn. 
+*   **Capacitor Performance & UX:** Execute tile logic locally via lightweight JS state management before syncing to avoid mobile input lag, and use distinct, high-contrast particle effects so players immediately recognize which tile activated on small screens.
