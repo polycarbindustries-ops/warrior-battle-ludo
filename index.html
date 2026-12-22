@@ -26,32 +26,46 @@
     flex-direction: column;
     align-items: center;
     justify-content: space-between;
+    overflow: hidden;
   }
 
   /* Header */
   .topbar {
     width: 100%;
     max-width: 440px;
-    background: rgba(30,41,59,0.92);
+    background: rgba(30,41,59,0.94);
     border: 1px solid var(--border);
     border-radius: 14px;
-    padding: 10px 14px;
+    padding: 8px 12px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 8px;
     box-shadow: 0 8px 20px rgba(0,0,0,0.35);
   }
-  .title { font-weight: 800; font-size: 16px; letter-spacing: 0.5px; color: #fbbf24; }
-  .turn-pill {
-    padding: 5px 12px;
+  .title { font-weight: 800; font-size: 14px; letter-spacing: 0.4px; color: #fbbf24; white-space: nowrap; }
+  .header-actions { display: flex; align-items: center; gap: 6px; }
+  .chip-btn {
+    background: #0f172a;
+    color: #e2e8f0;
+    border: 1px solid #475569;
     border-radius: 999px;
-    font-size: 12px;
+    padding: 4px 9px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .chip-btn.hard { border-color: #ef4444; color: #fca5a5; }
+  .turn-pill {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.5px;
     background: var(--red);
     box-shadow: 0 0 12px rgba(229,57,53,0.6);
-    transition: all 0.25s ease;
+    transition: background 0.25s ease, box-shadow 0.25s ease;
   }
 
   /* Board Wrapper */
@@ -64,6 +78,18 @@
     border-radius: 18px;
     box-shadow: 0 14px 36px rgba(0,0,0,0.55);
     position: relative;
+    transform: translateZ(0);
+    will-change: transform;
+  }
+  .board-wrap.shake {
+    animation: boardShake 0.28s ease-in-out;
+  }
+  @keyframes boardShake {
+    0%, 100% { transform: translate3d(0,0,0); }
+    20% { transform: translate3d(-5px, 3px, 0); }
+    40% { transform: translate3d(5px, -3px, 0); }
+    60% { transform: translate3d(-4px, -2px, 0); }
+    80% { transform: translate3d(4px, 2px, 0); }
   }
 
   .board {
@@ -76,6 +102,7 @@
     grid-template-rows: repeat(15, 1fr);
     overflow: hidden;
     position: relative;
+    transform: translateZ(0);
   }
 
   .cell {
@@ -143,7 +170,7 @@
   .base.blue .pedestal { border-color: rgba(30,136,229,0.45); background: #dbeafe; }
   .base.yellow .pedestal { border-color: rgba(249,168,37,0.55); background: #fef9c3; }
 
-  /* Center Home Star (Classic 4 Triangles) */
+  /* Center Home Star */
   .home-center {
     position: absolute;
     top: 40%;
@@ -170,24 +197,28 @@
     filter: drop-shadow(0 2px 3px rgba(0,0,0,0.6));
   }
 
-  /* Token Layer */
-  .tokens-layer {
+  /* GPU-Accelerated Token & FX Layers */
+  .tokens-layer, .particles-layer {
     position: absolute;
     inset: 0;
     z-index: 10;
     pointer-events: none;
+    transform: translateZ(0);
   }
+  .particles-layer { z-index: 40; overflow: hidden; border-radius: 12px; }
+
   .token {
     position: absolute;
     width: 6.4%;
     height: 6.4%;
-    transform: translate(-50%, -50%);
-    transition: left 0.18s ease, top 0.18s ease, transform 0.15s ease;
+    transform: translate3d(-50%, -50%, 0);
+    transition: left 0.16s cubic-bezier(0.22, 1, 0.36, 1), top 0.16s cubic-bezier(0.22, 1, 0.36, 1), transform 0.15s ease;
     pointer-events: auto;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
+    will-change: transform, left, top;
   }
   .token-badge {
     width: 100%;
@@ -200,6 +231,7 @@
     border: 2px solid #fff;
     box-shadow: 0 4px 8px rgba(0,0,0,0.45);
     animation: idleBob 2.2s ease-in-out infinite;
+    will-change: transform;
   }
   .token.red .token-badge { background: linear-gradient(145deg, #ff5252, #b71c1c); }
   .token.green .token-badge { background: linear-gradient(145deg, #66bb6a, #1b5e20); }
@@ -209,16 +241,31 @@
   .token.movable { z-index: 30; }
   .token.movable .token-badge {
     box-shadow: 0 0 0 3px #fff, 0 0 14px 4px #fde047;
-    animation: pulseMove 0.7s infinite alternate;
+    animation: pulseMove 0.65s infinite alternate;
   }
 
   @keyframes idleBob {
-    0%, 100% { transform: translateY(0) scale(1); }
-    50% { transform: translateY(-2px) scale(1.03); }
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+    50% { transform: translate3d(0, -2px, 0) scale(1.03); }
   }
   @keyframes pulseMove {
     from { transform: scale(1.08); }
     to { transform: scale(1.24); }
+  }
+
+  /* Particle Burst */
+  .particle {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    pointer-events: none;
+    will-change: transform, opacity;
+    animation: popBurst 0.52s ease-out forwards;
+  }
+  @keyframes popBurst {
+    0% { transform: translate3d(0,0,0) scale(1); opacity: 1; }
+    100% { transform: translate3d(var(--dx), var(--dy), 0) scale(0.1); opacity: 0; }
   }
 
   /* Bottom Controls */
@@ -253,13 +300,23 @@
     justify-content: center;
     cursor: pointer;
     box-shadow: 0 6px 16px rgba(0,0,0,0.45);
+    transform: translateZ(0);
+    will-change: transform;
     transition: transform 0.12s ease;
   }
   .dice-btn:active { transform: scale(0.92); }
-  .dice-btn.rolling { animation: spinDice 0.35s linear infinite; }
+  .dice-btn.rolling { animation: spinDice 0.34s linear infinite; }
+  .dice-btn.settle { animation: bounceSettle 0.28s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
   @keyframes spinDice {
-    0% { transform: rotate(0deg) scale(1.05); }
-    100% { transform: rotate(360deg) scale(1.05); }
+    0% { transform: rotate(0deg) scale(1.06); }
+    50% { transform: rotate(180deg) scale(0.94); }
+    100% { transform: rotate(360deg) scale(1.06); }
+  }
+  @keyframes bounceSettle {
+    0% { transform: scale(1.22, 0.8); }
+    50% { transform: scale(0.9, 1.14); }
+    100% { transform: scale(1, 1); }
   }
 
   /* FX Toast */
@@ -267,8 +324,8 @@
     position: fixed;
     top: 50%;
     left: 50%;
-    transform: translate(-50%, -50%) scale(0.5);
-    background: rgba(15,23,42,0.92);
+    transform: translate3d(-50%, -50%, 0) scale(0.5);
+    background: rgba(15,23,42,0.94);
     border: 2px solid #fbbf24;
     color: #fff;
     padding: 12px 22px;
@@ -278,19 +335,24 @@
     z-index: 100;
     opacity: 0;
     pointer-events: none;
-    transition: all 0.25s ease;
+    will-change: transform, opacity;
+    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.22s ease;
   }
-  .fx-toast.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  .fx-toast.show { opacity: 1; transform: translate3d(-50%, -50%, 0) scale(1); }
 </style>
 </head>
 <body>
 
   <div class="topbar">
-    <div class="title">⚔️ WARRIOR BATTLE LUDO</div>
-    <div class="turn-pill" id="turnPill">RED TURN</div>
+    <div class="title">⚔️ WARRIOR LUDO</div>
+    <div class="header-actions">
+      <button class="chip-btn hard" id="diffBtn" onclick="toggleDifficulty()">AI: HARD</button>
+      <button class="chip-btn" id="soundBtn" onclick="toggleSound()">🔊</button>
+      <div class="turn-pill" id="turnPill">RED</div>
+    </div>
   </div>
 
-  <div class="board-wrap">
+  <div class="board-wrap" id="boardWrap">
     <div class="board" id="board">
       <div class="base red"><div class="base-inner"><div class="pedestal"></div><div class="pedestal"></div><div class="pedestal"></div><div class="pedestal"></div></div></div>
       <div class="base green"><div class="base-inner"><div class="pedestal"></div><div class="pedestal"></div><div class="pedestal"></div><div class="pedestal"></div></div></div>
@@ -299,12 +361,13 @@
       <div class="home-center"><span class="home-crown">👑</span></div>
     </div>
     <div class="tokens-layer" id="tokensLayer"></div>
+    <div class="particles-layer" id="particlesLayer"></div>
   </div>
 
   <div class="controls">
     <div class="status-box">
       <div class="status-msg" id="statusMsg">Tap dice to start! (1 or 6 unlocks warrior)</div>
-      <div class="sub-msg" id="subMsg">You: Red Hammer Titan • AI: Green, Yellow, Blue</div>
+      <div class="sub-msg" id="subMsg">You: Red Hammer • AI: Green, Yellow, Blue</div>
     </div>
     <button class="dice-btn" id="diceBtn" onclick="rollDice()">🎲</button>
   </div>
@@ -318,7 +381,6 @@ const NAMES = { red: 'RED', green: 'GREEN', yellow: 'YELLOW', blue: 'BLUE' };
 const COLOR_HEX = { red: '#e53935', green: '#2e7d32', yellow: '#f9a825', blue: '#1e88e5' };
 const DICE_FACES = ['','⚀','⚁','⚂','⚃','⚄','⚅'];
 
-// 52-cell main loop coordinates [row, col] (0-14)
 const MAIN_PATH = [
   [6,1],[6,2],[6,3],[6,4],[6,5],
   [5,6],[4,6],[3,6],[2,6],[1,6],[0,6],
@@ -344,7 +406,6 @@ const HOME_LANE = {
 const SAFE_INDICES = new Set([0, 8, 13, 21, 26, 34, 39, 47]);
 const BOOST_INDICES = new Set([4, 17, 30, 43]);
 
-// Exact center % of each base pedestal
 const BASE_SLOTS = {
   red: [[11.5, 11.5],[11.5, 28.5],[28.5, 11.5],[28.5, 28.5]],
   green: [[11.5, 71.5],[11.5, 88.5],[28.5, 71.5],[28.5, 88.5]],
@@ -353,42 +414,92 @@ const BASE_SLOTS = {
 };
 
 let audioCtx;
-function beep(freq=520, dur=0.08, type='triangle') {
+let soundEnabled = true;
+let aiDifficulty = 'hard'; // 'hard' | 'easy'
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  document.getElementById('soundBtn').textContent = soundEnabled ? '🔊' : '🔇';
+}
+function toggleDifficulty() {
+  aiDifficulty = aiDifficulty === 'hard' ? 'easy' : 'hard';
+  const btn = document.getElementById('diffBtn');
+  btn.textContent = aiDifficulty === 'hard' ? 'AI: HARD' : 'AI: EASY';
+  btn.classList.toggle('hard', aiDifficulty === 'hard');
+  showFX(aiDifficulty === 'hard' ? '⚔️ AI: HARD MODE' : '😊 AI: EASY MODE');
+}
+
+function haptic(ms = 18) {
+  try { if (navigator.vibrate) navigator.vibrate(ms); } catch(e){}
+}
+
+function playTone(freq=520, dur=0.08, type='triangle', vol=0.08) {
+  if (!soundEnabled) return;
   try {
     if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     const o = audioCtx.createOscillator();
     const g = audioCtx.createGain();
-    o.type = type; o.frequency.value = freq;
-    g.gain.value = 0.08;
+    o.type = type;
+    o.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    g.gain.setValueAtTime(vol, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
     o.connect(g); g.connect(audioCtx.destination);
     o.start(); o.stop(audioCtx.currentTime + dur);
   } catch(e){}
+}
+
+function playSlashSFX() {
+  if (!soundEnabled) return;
+  playTone(900, 0.06, 'sawtooth', 0.12);
+  setTimeout(() => playTone(210, 0.18, 'square', 0.10), 40);
+  haptic([30, 20, 40]);
+}
+
+function shakeBoard() {
+  const wrap = document.getElementById('boardWrap');
+  wrap.classList.remove('shake');
+  void wrap.offsetWidth;
+  wrap.classList.add('shake');
+}
+
+function spawnParticles(topPct, leftPct, colorHex) {
+  const layer = document.getElementById('particlesLayer');
+  for (let i = 0; i < 14; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const angle = (Math.PI * 2 * i) / 14;
+    const dist = 28 + Math.random() * 34;
+    p.style.left = leftPct + '%';
+    p.style.top = topPct + '%';
+    p.style.background = i % 2 === 0 ? '#fde047' : colorHex;
+    p.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+    p.style.setProperty('--dy', `${Math.sin(angle) * dist}px`);
+    layer.appendChild(p);
+    setTimeout(() => p.remove(), 550);
+  }
 }
 
 function showFX(txt) {
   const el = document.getElementById('fxToast');
   el.textContent = txt;
   el.classList.add('show');
-  setTimeout(() => el.classList.remove('show'), 1100);
+  setTimeout(() => el.classList.remove('show'), 1050);
 }
 
-// Build 15x15 grid cells
+// Build 15x15 grid
 const boardEl = document.getElementById('board');
 for (let r = 0; r < 15; r++) {
   for (let c = 0; c < 15; c++) {
     const cell = document.createElement('div');
     cell.className = 'cell';
-    // Highlight start squares
     if (r===6 && c===1) cell.classList.add('c-red');
     if (r===1 && c===8) cell.classList.add('c-green');
     if (r===8 && c===13) cell.classList.add('c-yellow');
     if (r===13 && c===6) cell.classList.add('c-blue');
-    // Home lanes
     if (r===7 && c>=1 && c<=5) cell.classList.add('c-red');
     if (c===7 && r>=1 && r<=5) cell.classList.add('c-green');
     if (r===7 && c>=9 && c<=13) cell.classList.add('c-yellow');
     if (c===7 && r>=9 && r<=13) cell.classList.add('c-blue');
-    // Stars & Boosts
     const mIdx = MAIN_PATH.findIndex(p => p[0]===r && p[1]===c);
     if (mIdx !== -1 && SAFE_INDICES.has(mIdx)) cell.classList.add('star');
     if (mIdx !== -1 && BOOST_INDICES.has(mIdx)) cell.classList.add('boost');
@@ -396,18 +507,18 @@ for (let r = 0; r < 15; r++) {
   }
 }
 
-// Game State: pos = -1 (base), 0..50 (main path steps), 51..56 (home lane, 56=WIN)
 let tokens = [];
 COLORS.forEach(color => {
   for (let i = 0; i < 4; i++) {
-    tokens.push({ id: `${color}-${i}`, color, idx: i, pos: -1 });
+    tokens.push({ id: `${color}-${i}`, color, idx: i, pos: -1, usedBoost: false });
   }
 });
 
-let currentPlayer = 0; // 0=red (human), 1=green, 2=yellow, 3=blue (AI)
+let currentPlayer = 0;
 let diceValue = 0;
 let waitingForMove = false;
 let isBusy = false;
+let bonusStreak = 0;
 
 const tokensLayer = document.getElementById('tokensLayer');
 function getCoords(t) {
@@ -425,7 +536,7 @@ function getCoords(t) {
 function renderTokens(movableIds = []) {
   tokensLayer.innerHTML = '';
   tokens.forEach(t => {
-    if (t.pos === 56) return; // finished
+    if (t.pos === 56) return;
     const [topPct, leftPct] = getCoords(t);
     const el = document.createElement('div');
     el.className = `token ${t.color}` + (movableIds.includes(t.id) ? ' movable' : '');
@@ -442,7 +553,7 @@ function renderTokens(movableIds = []) {
 function updateUI(msg) {
   const c = COLORS[currentPlayer];
   const pill = document.getElementById('turnPill');
-  pill.textContent = `${NAMES[c]} TURN`;
+  pill.textContent = NAMES[c];
   pill.style.background = COLOR_HEX[c];
   pill.style.boxShadow = `0 0 12px ${COLOR_HEX[c]}`;
   if (msg) document.getElementById('statusMsg').textContent = msg;
@@ -456,15 +567,99 @@ function getMovableTokens(color, roll) {
   });
 }
 
+// SMART AI SCORING ENGINE (from research_notes.md)
+function chooseBestAIMove(color, movable, roll) {
+  if (aiDifficulty === 'easy' && Math.random() < 0.30) {
+    return movable[Math.floor(Math.random() * movable.length)];
+  }
+  const activeOnBoard = tokens.filter(x => x.color === color && x.pos >= 0 && x.pos < 56).length;
+  if (roll === 6 && activeOnBoard < 2) {
+    const baseToken = movable.find(t => t.pos === -1);
+    if (baseToken) return baseToken;
+  }
+
+  let best = movable[0];
+  let bestScore = -9999;
+
+  for (const t of movable) {
+    let score = 0;
+    const targetPos = (t.pos === -1) ? 0 : t.pos + roll;
+
+    if (t.pos === -1) score += 25;
+    if (targetPos === 56) score += 120; // Win token priority
+    else if (targetPos >= 51) score += 40 + (targetPos - 50) * 10; // Home stretch push
+    else {
+      const targetAbs = (START_INDEX[color] + targetPos) % 52;
+      // Safe tile bonus
+      if (SAFE_INDICES.has(targetAbs)) score += 50;
+      else score += 10;
+
+      // Boost bonus
+      if (BOOST_INDICES.has(targetAbs) && !t.usedBoost) score += 28;
+
+      // Capture priority (+50 and 3x multiplier effect)
+      let captures = false;
+      if (!SAFE_INDICES.has(targetAbs)) {
+        for (const e of tokens) {
+          if (e.color !== color && e.pos >= 0 && e.pos <= 50) {
+            const eAbs = (START_INDEX[e.color] + e.pos) % 52;
+            if (eAbs === targetAbs) {
+              captures = true;
+              break;
+            }
+          }
+        }
+      }
+      if (captures) score = (score + 50) * 3;
+
+      // Blockade bonus (2 own tokens on same tile)
+      const allyCount = tokens.filter(a =>
+        a.id !== t.id && a.color === color && a.pos >= 0 && a.pos <= 50 &&
+        ((START_INDEX[color] + a.pos) % 52) === targetAbs
+      ).length;
+      if (allyCount >= 1) score += 100;
+
+      // Kill zone penalty (enemy 1-6 steps behind)
+      if (!SAFE_INDICES.has(targetAbs)) {
+        for (const e of tokens) {
+          if (e.color !== color && e.pos >= 0 && e.pos <= 50) {
+            const eAbs = (START_INDEX[e.color] + e.pos) % 52;
+            const dist = (targetAbs - eAbs + 52) % 52;
+            if (dist >= 1 && dist <= 6) {
+              score -= 30;
+              break;
+            }
+          }
+        }
+      }
+
+      // Leader push after halfway mark
+      if (t.pos > 26) score += targetPos * 0.2;
+      else score += targetPos * 0.1;
+    }
+
+    if (score > bestScore) {
+      bestScore = score;
+      best = t;
+    }
+  }
+  return best;
+}
+
 function nextTurn(bonus = false) {
   waitingForMove = false;
   isBusy = false;
-  if (!bonus) currentPlayer = (currentPlayer + 1) % 4;
+  if (bonus && bonusStreak < 2) {
+    bonusStreak++;
+  } else {
+    bonusStreak = 0;
+    currentPlayer = (currentPlayer + 1) % 4;
+  }
   const c = COLORS[currentPlayer];
-  updateUI(bonus ? `${NAMES[c]} rolled 6! Bonus turn!` : `${NAMES[c]}'s turn — tap dice!`);
+  updateUI(bonus && bonusStreak > 0 ? `${NAMES[c]} gets a BONUS TURN!` : `${NAMES[c]}'s turn — tap dice!`);
   renderTokens();
   if (currentPlayer !== 0) {
-    setTimeout(() => rollDice(true), 700);
+    setTimeout(() => rollDice(true), 680);
   }
 }
 
@@ -473,19 +668,25 @@ function rollDice(fromAI = false) {
   if (currentPlayer !== 0 && !fromAI) return;
   isBusy = true;
   const btn = document.getElementById('diceBtn');
+  btn.classList.remove('settle');
   btn.classList.add('rolling');
-  beep(360, 0.08, 'square');
+  playTone(300, 0.06, 'square', 0.06);
+  haptic(14);
 
   setTimeout(() => {
     btn.classList.remove('rolling');
+    btn.classList.add('settle');
     diceValue = Math.floor(Math.random() * 6) + 1;
     btn.textContent = DICE_FACES[diceValue];
+    playTone(540, 0.08, 'triangle', 0.09);
+    haptic(25);
+
     const color = COLORS[currentPlayer];
     const movable = getMovableTokens(color, diceValue);
 
     if (movable.length === 0) {
       updateUI(`${NAMES[color]} rolled ${diceValue} — no moves!`);
-      setTimeout(() => nextTurn(false), 800);
+      setTimeout(() => nextTurn(false), 750);
       return;
     }
 
@@ -495,12 +696,11 @@ function rollDice(fromAI = false) {
       updateUI(`You rolled ${diceValue}! Tap a glowing warrior.`);
       renderTokens(movable.map(t => t.id));
     } else {
-      // Smart AI: prefer leaving base, capturing, or advancing farthest
-      let pick = movable.find(t => t.pos === -1) || movable[0];
+      const pick = chooseBestAIMove(color, movable, diceValue);
       updateUI(`${NAMES[color]} rolled ${diceValue}!`);
-      setTimeout(() => moveToken(pick), 450);
+      setTimeout(() => moveToken(pick), 430);
     }
-  }, 420);
+  }, 390);
 }
 
 async function moveToken(t) {
@@ -511,34 +711,36 @@ async function moveToken(t) {
 
   if (t.pos === -1) {
     t.pos = 0;
-    beep(620, 0.12);
+    t.usedBoost = false;
+    playTone(620, 0.11, 'triangle', 0.09);
     renderTokens();
   } else {
     for (let s = 0; s < diceValue; s++) {
       t.pos++;
-      beep(420 + s * 40, 0.06);
+      playTone(420 + s * 42, 0.05, 'triangle', 0.06);
       renderTokens();
-      await new Promise(r => setTimeout(r, 170));
+      await new Promise(r => setTimeout(r, 155));
     }
   }
 
   let bonus = (diceValue === 6);
 
-  // Dash Boost power-up on main path
-  if (t.pos >= 0 && t.pos <= 50) {
+  // Dash Boost power-up (max 1 per circuit, cannot jump directly to win)
+  if (t.pos >= 0 && t.pos <= 50 && !t.usedBoost) {
     const absIdx = (START_INDEX[t.color] + t.pos) % 52;
     if (BOOST_INDICES.has(absIdx)) {
+      t.usedBoost = true;
       showFX('⚡ DASH BOOST +3!');
-      beep(880, 0.15, 'sawtooth');
-      for (let b = 0; b < 3 && t.pos < 56; b++) {
+      playTone(880, 0.14, 'sawtooth', 0.08);
+      for (let b = 0; b < 3 && t.pos < 55; b++) {
         t.pos++;
         renderTokens();
-        await new Promise(r => setTimeout(r, 140));
+        await new Promise(r => setTimeout(r, 125));
       }
     }
   }
 
-  // Capture enemy
+  // Capture enemy with slash SFX, shake & particles
   if (t.pos >= 0 && t.pos <= 50) {
     const myAbs = (START_INDEX[t.color] + t.pos) % 52;
     if (!SAFE_INDICES.has(myAbs)) {
@@ -546,10 +748,14 @@ async function moveToken(t) {
         if (e.color !== t.color && e.pos >= 0 && e.pos <= 50) {
           const eAbs = (START_INDEX[e.color] + e.pos) % 52;
           if (eAbs === myAbs) {
+            const [topPct, leftPct] = getCoords(t);
             e.pos = -1;
+            e.usedBoost = false;
             bonus = true;
+            playSlashSFX();
+            shakeBoard();
+            spawnParticles(topPct, leftPct, COLOR_HEX[e.color]);
             showFX(`${ICONS[t.color]} CAPTURED ${NAMES[e.color]}!`);
-            beep(220, 0.25, 'sawtooth');
           }
         }
       });
@@ -558,9 +764,11 @@ async function moveToken(t) {
 
   // Win check
   if (t.pos === 56) {
+    const [topPct, leftPct] = getCoords(t);
+    spawnParticles(topPct, leftPct, COLOR_HEX[t.color]);
     showFX(`👑 ${NAMES[t.color]} WARRIOR HOME!`);
     bonus = true;
-    beep(980, 0.25);
+    playTone(980, 0.25, 'triangle', 0.12);
     const doneCount = tokens.filter(x => x.color === t.color && x.pos === 56).length;
     if (doneCount === 4) {
       updateUI(`🏆 ${NAMES[t.color]} WINS THE BATTLE!`);
@@ -570,10 +778,9 @@ async function moveToken(t) {
   }
 
   renderTokens();
-  setTimeout(() => nextTurn(bonus), 500);
+  setTimeout(() => nextTurn(bonus), 460);
 }
 
-// Initial draw
 renderTokens();
 updateUI('Tap dice to start! (1 or 6 unlocks warrior)');
 </script>
