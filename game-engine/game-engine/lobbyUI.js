@@ -1,8 +1,13 @@
 /**
  * Warrior Battle Ludo — Premium Lobby UI Module
- * Deep-blue, gold-bordered card layout with full navigation and responsive Android sizing.
+ * Fixes:
+ * 1) Floating "← Lobby" back button on the play/board screen
+ * 2) Android Back button intercept (Play -> Lobby, Lobby -> Exit Warning modal)
  */
 (function (global) {
+  let exitModalOpen = false;
+  let inLobby = true;
+
   function injectStyles() {
     if (document.getElementById('wbl-premium-lobby-css')) return;
     const style = document.createElement('style');
@@ -109,6 +114,58 @@
         font-size: 10px; font-weight: 700; cursor: pointer;
       }
       .wbl-nav-item.active { color: #fde047; }
+
+      /* Floating Back-to-Lobby Button on Play Screen */
+      #wbl-back-to-lobby {
+        position: fixed;
+        top: 12px;
+        left: 12px;
+        z-index: 9985;
+        display: none;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        border: 1.5px solid #fbbf24;
+        background: rgba(11, 22, 51, 0.92);
+        color: #fef08a;
+        font-size: 12px;
+        font-weight: 800;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+        cursor: pointer;
+      }
+      #wbl-back-to-lobby.visible { display: flex; }
+
+      /* Exit Confirmation Modal */
+      #wbl-exit-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 10050;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        background: rgba(2, 6, 23, 0.78);
+        padding: 20px;
+      }
+      #wbl-exit-modal.open { display: flex; }
+      .wbl-exit-box {
+        width: 100%;
+        max-width: 310px;
+        background: linear-gradient(160deg, #162958, #091229);
+        border: 2px solid #fbbf24;
+        border-radius: 20px;
+        padding: 20px;
+        text-align: center;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+      }
+      .wbl-exit-title { font-size: 18px; font-weight: 900; color: #fef08a; margin: 0 0 8px; }
+      .wbl-exit-text { font-size: 13px; color: #cbd5e1; margin: 0 0 18px; line-height: 1.4; }
+      .wbl-exit-actions { display: flex; gap: 10px; }
+      .wbl-btn-stay, .wbl-btn-quit {
+        flex: 1; padding: 11px; border-radius: 12px; font-weight: 800; font-size: 13px; border: 0; cursor: pointer;
+      }
+      .wbl-btn-stay { background: linear-gradient(90deg, #16a34a, #15803d); color: #fff; }
+      .wbl-btn-quit { background: linear-gradient(90deg, #dc2626, #991b1b); color: #fff; }
     `;
     document.head.appendChild(style);
   }
@@ -127,10 +184,67 @@
     el._t = setTimeout(() => { el.style.display = 'none'; }, 2200);
   }
 
-  function enterBoard() {
+  function pushBackTrap() {
+    try {
+      history.pushState({ wblTrap: true }, '', location.href);
+    } catch (e) {}
+  }
+
+  function openLobby() {
+    inLobby = true;
     const lobby = document.getElementById('wbl-lobby');
+    const backBtn = document.getElementById('wbl-back-to-lobby');
+    if (lobby) lobby.classList.remove('wbl-hidden');
+    if (backBtn) backBtn.classList.remove('visible');
+    closeExitModal();
+  }
+
+  function enterBoard() {
+    inLobby = false;
+    const lobby = document.getElementById('wbl-lobby');
+    const backBtn = document.getElementById('wbl-back-to-lobby');
     if (lobby) lobby.classList.add('wbl-hidden');
+    if (backBtn) backBtn.classList.add('visible');
     if (global.WarriorAssets) global.WarriorAssets.healAllBrokenImages();
+    pushBackTrap();
+  }
+
+  function openExitModal() {
+    exitModalOpen = true;
+    const modal = document.getElementById('wbl-exit-modal');
+    if (modal) modal.classList.add('open');
+  }
+
+  function closeExitModal() {
+    exitModalOpen = false;
+    const modal = document.getElementById('wbl-exit-modal');
+    if (modal) modal.classList.remove('open');
+  }
+
+  function exitApp() {
+    if (global.Capacitor && global.Capacitor.Plugins && global.Capacitor.Plugins.App) {
+      global.Capacitor.Plugins.App.exitApp();
+    } else if (navigator.app && navigator.app.exitApp) {
+      navigator.app.exitApp();
+    } else {
+      closeExitModal();
+      showToast('App closed (Android APK)');
+    }
+  }
+
+  function handleBackPress() {
+    if (exitModalOpen) {
+      closeExitModal();
+      pushBackTrap();
+      return;
+    }
+    if (!inLobby) {
+      openLobby();
+      pushBackTrap();
+      return;
+    }
+    openExitModal();
+    pushBackTrap();
   }
 
   function renderLobby() {
@@ -141,6 +255,7 @@
     const crownSrc = global.WarriorAssets ? global.WarriorAssets.getCrownSrc() : '';
     const avatarSrc = global.WarriorAssets ? global.WarriorAssets.getWarriorSrc('red') : '';
 
+    // Main Lobby
     const el = document.createElement('div');
     el.id = 'wbl-lobby';
     el.innerHTML = `
@@ -199,8 +314,35 @@
         <button class="wbl-nav-item" data-action="social"><span>💬</span>SOCIAL</button>
       </div>
     `;
-
     document.body.appendChild(el);
+
+    // Floating Back-to-Lobby button
+    const backBtn = document.createElement('button');
+    backBtn.id = 'wbl-back-to-lobby';
+    backBtn.innerHTML = '← Lobby';
+    backBtn.addEventListener('click', openLobby);
+    document.body.appendChild(backBtn);
+
+    // Exit Confirmation Modal
+    const exitModal = document.createElement('div');
+    exitModal.id = 'wbl-exit-modal';
+    exitModal.innerHTML = `
+      <div class="wbl-exit-box">
+        <h3 class="wbl-exit-title">Exit Warrior Ludo?</h3>
+        <p class="wbl-exit-text">Kya aap game se bahar nikalna chahte hain?</p>
+        <div class="wbl-exit-actions">
+          <button class="wbl-btn-stay" id="wbl-stay-btn">STAY</button>
+          <button class="wbl-btn-quit" id="wbl-quit-btn">EXIT</button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(exitModal);
+
+    document.getElementById('wbl-stay-btn').addEventListener('click', () => {
+      closeExitModal();
+      pushBackTrap();
+    });
+    document.getElementById('wbl-quit-btn').addEventListener('click', exitApp);
 
     if (global.WarriorAssets) {
       global.WarriorAssets.bindSafeImage(document.getElementById('wbl-avatar-img'), avatarSrc, 'red');
@@ -226,9 +368,16 @@
         showToast(`${action.toUpperCase()} ready!`);
       }
     });
+
+    // Back button traps (Browser + Android WebView)
+    pushBackTrap();
+    window.addEventListener('popstate', handleBackPress);
+    if (global.Capacitor && global.Capacitor.Plugins && global.Capacitor.Plugins.App) {
+      global.Capacitor.Plugins.App.addListener('backButton', handleBackPress);
+    }
   }
 
-  global.WarriorLobby = { renderLobby, enterBoard };
+  global.WarriorLobby = { renderLobby, openLobby, enterBoard };
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', renderLobby);
