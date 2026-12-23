@@ -581,3 +581,15 @@ Here are concise, actionable notes for your HTML5/Capacitor Android game:
 *   **Design an Idempotent Room State Machine:** Store room states (`waiting`, `rolling`, `moving`, `disconnected`) in Firebase. Use client-side timestamps and server-authoritative turn incrementing so if a player reconnects, they simply pull the current board state rather than replaying missed events.
 *   **Cache Local Game State for Instant UI Recovery:** Save the current turn, player positions, and room ID to Capacitor's `Storage` API on every state change. On app cold-start or reconnect, load this cache locally to instantly render the board while fetching the latest delta from Firebase.
 *   **Handle Android Doze Mode & Wi-Fi Drops:** Wrap Firebase listeners in a heartbeat/ping checker every 10 seconds. If a ping fails, trigger a visual "Reconnecting..." overlay and actively force-reinitialize the Firebase connection to bypass aggressive Android power-saving battery kills.
+
+
+---
+### [2026-12-23 22:31 UTC] Power-up tile balancing (Dash, Swap, Shield, Double Roll) in battle Ludo
+
+Here are concise, actionable balancing notes for *Warrior Battle Ludo*:
+
+*   **Dash Tile (+3 spaces):** Cap movement to prevent overshooting the Home stretch. If a player lands on Dash while 3 or fewer spaces from Home, auto-bounce backward by the excess amount to maintain tension.
+*   **Swap Tile (Position exchange):** Implement a safety immunity—players cannot be swapped if they currently occupy a safe zone, home column, or are protected by an active Shield.
+*   **Shield Tile (1-turn invulnerability):** Restrict Shield duration to the end of the *owner's next turn* (not calendar time) and display a clear glowing aura over the token in the Android viewport so opponents can easily strategize around it.
+*   **Double Roll Tile:** Limit the bonus turn to prevent infinite loops; if a player lands on a Double Roll tile, they only get *one* extra roll, and landing on another Double Roll during the bonus turn yields no further rolls.
+*   **Capacitor Performance & UI:** Keep particle effects for power-ups lightweight (under 15 particles per trigger) to maintain 60 FPS on lower-end Android devices, and use distinct, high-contrast haptic feedback patterns (via Capacitor Haptics) for positive (Dash/Shield) vs. aggressive (Swap) tiles.
