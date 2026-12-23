@@ -533,3 +533,15 @@ Here are concise, actionable UI/UX retention hooks inspired by Ludo King, and ho
 *   **Progressive "Battle Pass" Visuals**
     *   *Ludo King:* Cosmetic unlocks are hidden behind deep menu layers.
     *   *WBL Better Way:* Show a live, animated XP bar on the main menu after every match, visually highlighting unlocked warrior skins to create a constant psychological "just one more match" pull.
+
+
+---
+### [2026-12-23 17:38 UTC] Best sound effects, haptics, and dice physics juice for mobile Ludo games
+
+Here are concise, actionable notes for *Warrior Battle Ludo*:
+
+*   **Tactile Haptic Feedback:** Use ultra-short (10–15ms) haptic ticks via the Capacitor Haptics plugin when dragging tokens, and a heavy impact vibration (`Haptics.impact({ style: 'heavy' })`) on the exact frame a captured token is sent "home" or a six is rolled.
+*   **Juicy Audio Layering:** Combine a crisp, wooden "clack" for board movement with a metal sword-clash or heavy thud when landing on/capturing an enemy. Pitch-shift the dice roll sound slightly on each repeat to prevent ear fatigue.
+*   **Predictable, Fast Dice Physics:** Since webview physics can lag on lower-end Android devices, keep dice rolling animations strictly under 1.2 seconds. Use pre-rendered 2D sprite sheets or a lightweight CSS/Canvas spring-physics drop rather than heavy 3D WebGL physics to ensure instant responsiveness.
+*   **Anticipation "Juice":** Add visual and audio buildup—a rapid drumroll and screen-edge pulsing—during the final 0.3 seconds of a dice roll to heighten tension before the final number locks in. 
+*   **Token Movement Springs:** When a token moves across tiles, apply a slight scale-bounce (e.g., scale up to 1.2x then back to 1x over 150ms) upon landing on each square to give the pieces physical weight and satisfying feedback.
