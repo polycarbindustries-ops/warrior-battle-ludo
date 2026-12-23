@@ -389,3 +389,15 @@ Here are concise, actionable AI heuristics for your Ludo bot:
 *   **The "Run for Home" Bias:** Once a token enters the home column (where it can no longer be captured), prioritize moving it toward the finish over board progression. *Implementation:* Weight home-stretch steps inversely to distance from the goal (`10 - steps_to_finish`).
 *   **Yard Exit Threshold:** Don't blindly spawn tokens if they immediately walk into danger. *Implementation:* Only roll out a token from the yard if the entry square is safe, or if the bot has zero active pieces on the board.
 *   **Risk-Reward Distance Metric:** For standard moves without captures or safe zones, prefer advancing the token that is *furthest behind* to spread risk, unless a trailing token is safely hidden behind a blockade.
+
+
+---
+### [2026-12-23 03:42 UTC] Fast 60 FPS board rendering and animation tips for Capacitor Android WebView
+
+Here are concise, actionable tips to achieve 60 FPS board rendering and smooth animations for *Warrior Battle Ludo* in a Capacitor Android WebView:
+
+*   **Force Hardware Acceleration & Composite Layers:** Add `will-change: transform, opacity;` and `transform: translateZ(0);` to the game board and moving tokens. This forces Android's WebView to promote elements to separate GPU layers, avoiding heavy layout reflows and paint storms.
+*   **Offload Rendering to HTML5 Canvas:** Render the static Ludo board and grid lines once onto a 2D Canvas (or WebGL). Only animate moving token DOM elements or Canvas sprites on top. Avoid complex CSS/SVG selectors for board items to keep the DOM lightweight.
+*   **Throttle Touch Events via `requestAnimationFrame`:** Android WebViews can flood the main thread with `touchmove` events. Wrap your touch/click listeners in `requestAnimationFrame` to sync game loop logic and pawn dragging with the device's native refresh rate.
+*   **Eliminate Layout Thrashing:** Read all layout properties (like `getBoundingClientRect()`) *before* writing style changes during token movement loops. Better yet, use pure CSS transitions/animations driven by pre-calculated matrix transforms rather than updating `top`/`left` properties.
+*   **Disable Overscroll & Bounce Effects:** Prevent default Android WebView elastic scrolling and body-level pinch-zooming in your CSS (`overflow: hidden; touch-action: none;`) and Capacitor config. This eliminates jank caused by accidental gesture captures on the game board.
