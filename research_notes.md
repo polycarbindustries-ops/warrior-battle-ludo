@@ -557,3 +557,15 @@ Here are concise, actionable tips to achieve 60 FPS for *Warrior Battle Ludo* on
 *   **Decouple Game Logic from the Render Loop:** Use `requestAnimationFrame` strictly for drawing/animations. Run dice physics and AI move calculations in a Web Worker to prevent dropping frames on the main UI thread.
 *   **Optimize Asset Memory:** Downscale Ludo board textures and pawn sprites to fit standard Android screen densities. Use compressed texture formats if using WebGL to minimize garbage collection pauses.
 *   **Throttle Capacitor Bridge Calls:** Minimize traffic across the native bridge during gameplay. Cache native haptics, audio, and storage calls instead of invoking them synchronously inside the animation loop.
+
+
+---
+### [2026-12-23 20:30 UTC] Fair rewarded ads and coin economy design for casual board games
+
+Here are concise, practical notes for designing a fair rewarded ad and coin economy for *Warrior Battle Ludo*:
+
+*   **Cap Daily Ad Rewards:** Limit players to 3–5 rewarded ads per day for currency (e.g., gold coins) to prevent inflation, protect your eCPM, and maintain the value of in-app purchases.
+*   **Tie Ads to Core Gameplay Loops:** Offer ads only for high-friction moments—such as a "Revive" in a tight match, a free daily spin, or a 2x multiplier on a match victory bonus—rather than forcing them arbitrarily.
+*   **Balance Match Costs and Payouts:** Set entry fees for multiplayer lobbies low (e.g., 100 coins) and winner payouts modest (e.g., 180 coins) to ensure a steady sink, preventing wealthy players from monopolizing the economy.
+*   **Implement a "Pity" Coin Safety Net:** If a player hits zero coins and loses multiple matches in a row, trigger a one-time "Mercy Bonus" (via a short ad or free drop) so they aren't completely soft-locked out of playing.
+*   **Segment Store Pricing:** Design soft-currency sinks for visual customization (custom dice skins, warrior tokens, board themes) rather than pay-to-win mechanics, keeping the Ludo matches strictly skill/luck-based while driving ad engagement.
