@@ -1,178 +1,387 @@
 /**
- * Warrior Battle Ludo — 3D Upgrade Module 1: SceneManager
- * Creates a transparent Three.js WebGL overlay aligned with the existing Ludo board.
- * Safe fallback if WebGL is unavailable on low-end devices.
+ * warriorManager3D.js
+ * Fixed version:
+ * - Parses CSS percentage strings safely with parseFloat()
+ * - Handles object clips ({ idle, walk, punch }) properly
+ * - Clean async FBX loading with generation guard & 2D fallback
  */
 (function (global) {
-  let scene = null;
-  let camera = null;
-  let renderer = null;
-  let canvas = null;
-  let rafId = null;
-  let isReady = false;
-  const updateCallbacks = [];
+  'use strict';
 
-  function hasWebGL() {
+  const warriors = new Map();
+  const pending = new Map();
+
+  const BOARD_WORLD_SIZE = 15;
+  const MOVE_SPEED = 4.5;
+  const STOP_DISTANCE = 0.04;
+  const MAX_DELTA = 0.05;
+
+  let generation = 0;
+  let animationFrameId = null;
+  let lastFrameTime = 0;
+  let destroyed = false;
+
+  function makeKey(color, idx) {
+    return `${String(color).toLowerCase()}-${idx}`;
+  }
+
+  function pctToWorld(leftVal, topVal) {
+    const left = parseFloat(leftVal);
+    const top = parseFloat(topVal);
+
+    const safeLeft = Number.isFinite(left) ? left : 50;
+    const safeTop = Number.isFinite(top) ? top : 50;
+
+    return {
+      x: ((safeLeft / 100) - 0.5) * BOARD_WORLD_SIZE,
+      z: ((safeTop / 100) - 0.5) * BOARD_WORLD_SIZE
+    };
+  }
+
+  function getScene() {
     try {
-      const c = document.createElement('canvas');
-      return !!(global.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl')));
-    } catch (e) {
+      if (
+        global.ThreeSceneManager &&
+        typeof global.ThreeSceneManager.getScene === 'function'
+      ) {
+        return global.ThreeSceneManager.getScene();
+      }
+      return global.warriorScene3D || null;
+    } catch (error) {
+      console.error('[Warrior3D] Scene access failed:', error);
+      return null;
+    }
+  }
+
+  function getTokenElement(key) {
+    return document.querySelector(`#tokensLayer .token[data-id="${key}"]`);
+  }
+
+  function showFallback(el) {
+    if (!el) return;
+    const img = el.querySelector('.warrior-img');
+    if (img) {
+      img.style.opacity = '1';
+      img.style.pointerEvents = '';
+    }
+  }
+
+  function hideFallback(el) {
+    if (!el) return;
+    const img = el.querySelector('.warrior-img');
+    if (img) {
+      img.style.opacity = '0';
+      img.style.pointerEvents = 'none';
+    }
+  }
+
+  function disposeEntry(entry) {
+    if (!entry) return;
+    try {
+      if (entry.anim && typeof entry.anim.dispose === 'function') {
+        entry.anim.dispose();
+      }
+    } catch (error) {
+      console.warn('[Warrior3D] Animation cleanup failed:', error);
+    }
+    try {
+      const scene = getScene();
+      if (scene && entry.mounted) {
+        scene.remove(entry.wrapper);
+      }
+    } catch (error) {
+      console.warn('[Warrior3D] Scene cleanup failed:', error);
+    }
+    entry.wrapper.visible = false;
+  }
+
+  function mountEntry(entry) {
+    if (!entry || entry.mounted) return true;
+    const scene = getScene();
+    if (!scene || typeof scene.add !== 'function') return false;
+
+    try {
+      scene.add(entry.wrapper);
+      entry.mounted = true;
+      const el = getTokenElement(entry.key);
+      if (el) hideFallback(el);
+      return true;
+    } catch (error) {
+      console.error('[Warrior3D] Mount failed:', entry.key, error);
       return false;
     }
   }
 
-  function loadThreeJS(onLoaded) {
-    if (global.THREE) return onLoaded();
-    const existing = document.getElementById('wbl-three-cdn');
+  function ensureWarrior(color, idx, leftPct, topPct) {
+    if (destroyed) return null;
+
+    const key = makeKey(color, idx);
+    const existing = warriors.get(key);
+    const worldPos = pctToWorld(leftPct, topPct);
+
     if (existing) {
-      existing.addEventListener('load', onLoaded);
-      return;
-    }
-    const script = document.createElement('script');
-    script.id = 'wbl-three-cdn';
-    script.src = 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js';
-    script.async = true;
-    script.onload = onLoaded;
-    script.onerror = () => console.warn('[Warrior3D] Three.js load failed; using 2D fallback.');
-    document.head.appendChild(script);
-  }
-
-  function findBoardElement() {
-    return document.querySelector('#board, .board, #ludo-board, .ludo-board, [class*="board-wrap"]');
-  }
-
-  function syncCanvasToBoard() {
-    if (!canvas || !renderer || !camera) return;
-    const board = findBoardElement();
-    const lobby = document.getElementById('wbl-lobby');
-    const inGame = lobby ? lobby.classList.contains('wbl-hidden') : true;
-
-    if (!board || !inGame || document.hidden) {
-      canvas.style.display = 'none';
-      return;
+      existing.targetPos.x = worldPos.x;
+      existing.targetPos.z = worldPos.z;
+      return existing;
     }
 
-    const rect = board.getBoundingClientRect();
-    if (rect.width < 50 || rect.height < 50) return;
+    if (pending.has(key)) return null;
 
-    canvas.style.display = 'block';
-    canvas.style.left = `${rect.left}px`;
-    canvas.style.top = `${rect.top}px`;
-    canvas.style.width = `${rect.width}px`;
-    canvas.style.height = `${rect.height}px`;
-
-    const dpr = Math.min(global.devicePixelRatio || 1, 2); // Android battery friendly
-    renderer.setPixelRatio(dpr);
-    renderer.setSize(rect.width, rect.height, false);
-    camera.aspect = rect.width / rect.height;
-    camera.updateProjectionMatrix();
-  }
-
-  function setupLighting(THREE) {
-    // Soft ambient light for clear miniature visibility
-    const ambient = new THREE.AmbientLight(0xffffff, 0.85);
-    scene.add(ambient);
-
-    // Royal warm key light
-    const keyLight = new THREE.DirectionalLight(0xfff1c1, 1.35);
-    keyLight.position.set(6, 12, 8);
-    scene.add(keyLight);
-
-    // Cool rim light for metallic armour pop
-    const rimLight = new THREE.DirectionalLight(0x93c5fd, 0.65);
-    rimLight.position.set(-7, 6, -6);
-    scene.add(rimLight);
-  }
-
-  function animate() {
-    rafId = requestAnimationFrame(animate);
-    if (!isReady || !renderer || !scene || !camera) return;
-    if (document.hidden) return;
-
-    const dt = Math.min(clockDelta(), 0.05);
-    for (let i = 0; i < updateCallbacks.length; i++) {
-      try { updateCallbacks[i](dt); } catch (e) {}
-    }
-    renderer.render(scene, camera);
-  }
-
-  let lastTime = performance.now();
-  function clockDelta() {
-    const now = performance.now();
-    const dt = (now - lastTime) / 1000;
-    lastTime = now;
-    return dt;
-  }
-
-  function initScene() {
-    if (isReady) return;
-    if (!hasWebGL()) {
-      console.warn('[Warrior3D] WebGL not supported; keeping 2D warriors.');
-      return;
+    const factory = global.WarriorFactory3D;
+    if (!factory || typeof factory.createWarrior !== 'function') {
+      return null;
     }
 
-    loadThreeJS(() => {
-      const THREE = global.THREE;
-      if (!THREE || isReady) return;
+    const requestGeneration = generation;
+    pending.set(key, requestGeneration);
 
-      scene = new THREE.Scene();
+    Promise.resolve()
+      .then(() => factory.createWarrior(color))
+      .then((res) => {
+        if (pending.get(key) !== requestGeneration) return;
+        pending.delete(key);
 
-      // Orthographic-feel top-angled camera tailored for Ludo board
-      camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
-      camera.position.set(0, 14, 10);
-      camera.lookAt(0, 0, 0);
+        if (destroyed || requestGeneration !== generation) return;
+        if (!res || !res.wrapper || !res.model) {
+          console.error('[Warrior3D] Invalid warrior model:', key);
+          return;
+        }
 
-      renderer = new THREE.WebGLRenderer({
-        alpha: true,
-        antialias: true,
-        powerPreference: 'high-performance'
+        const el = getTokenElement(key);
+        if (!el) return;
+
+        const pos = pctToWorld(el.style.left, el.style.top);
+        const wrapper = res.wrapper;
+
+        wrapper.position.set(pos.x, 0, pos.z);
+        wrapper.visible = true;
+        wrapper.userData = wrapper.userData || {};
+        wrapper.userData.key = key;
+        wrapper.userData.color = color;
+
+        let anim = null;
+        try {
+          if (typeof global.WarriorAnimController3D === 'function') {
+            anim = new global.WarriorAnimController3D(res.model, res.clips || {});
+          }
+        } catch (error) {
+          console.error('[Warrior3D] Animation setup failed:', error);
+        }
+
+        const entry = {
+          key,
+          wrapper,
+          model: res.model,
+          anim,
+          color: String(color).toLowerCase(),
+          targetPos: { x: pos.x, z: pos.z },
+          isWalking: false,
+          mounted: false
+        };
+
+        warriors.set(key, entry);
+
+        if (mountEntry(entry) && anim && typeof anim.playIdle === 'function') {
+          anim.playIdle();
+        }
+        syncFromDOM();
+      })
+      .catch((error) => {
+        if (pending.get(key) === requestGeneration) pending.delete(key);
+        if (requestGeneration === generation) {
+          console.error('[Warrior3D] Failed loading:', key, error);
+        }
       });
-      renderer.outputColorSpace = THREE.SRGBColorSpace;
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.1;
 
-      canvas = renderer.domElement;
-      canvas.id = 'wbl-three-overlay';
-      canvas.style.cssText = 'position:fixed;pointer-events:none;z-index:9950;display:none;';
-      document.body.appendChild(canvas);
+    return null;
+  }
 
-      setupLighting(THREE);
-      syncCanvasToBoard();
+  function syncFromDOM() {
+    if (destroyed) return;
+    const layer = document.querySelector('#tokensLayer');
+    if (!layer) return;
 
-      window.addEventListener('resize', syncCanvasToBoard);
-      window.addEventListener('scroll', syncCanvasToBoard, true);
-      setInterval(syncCanvasToBoard, 600);
+    const domTokens = layer.querySelectorAll('.token');
+    const seenKeys = new Set();
 
-      isReady = true;
-      lastTime = performance.now();
-      animate();
+    domTokens.forEach((el) => {
+      const id = el.dataset.id;
+      if (!id) return;
+
+      const separator = id.lastIndexOf('-');
+      if (separator <= 0) return;
+
+      const color = id.slice(0, separator);
+      const idx = Number(id.slice(separator + 1));
+      if (!Number.isInteger(idx) || idx < 0) return;
+
+      const key = makeKey(color, idx);
+      seenKeys.add(key);
+
+      const pos = pctToWorld(el.style.left, el.style.top);
+      const entry = warriors.get(key);
+
+      if (!entry) {
+        ensureWarrior(color, idx, el.style.left, el.style.top);
+        return;
+      }
+
+      entry.targetPos.x = pos.x;
+      entry.targetPos.z = pos.z;
+
+      if (!entry.mounted && !mountEntry(entry)) {
+        showFallback(el);
+        return;
+      }
+
+      entry.wrapper.visible = true;
+      hideFallback(el);
+    });
+
+    warriors.forEach((entry, key) => {
+      if (!seenKeys.has(key)) {
+        entry.wrapper.visible = false;
+        if (entry.isWalking) {
+          entry.isWalking = false;
+          if (entry.anim && typeof entry.anim.playIdle === 'function') {
+            entry.anim.playIdle();
+          }
+        }
+      }
     });
   }
 
-  // Convert normalized board percent (0–100) to 3D world coords
-  function boardPctToWorld(leftPct, topPct) {
-    const boardSpan = 10; // 10x10 3D unit board
-    const x = ((leftPct / 100) - 0.5) * boardSpan;
-    const z = ((topPct / 100) - 0.5) * boardSpan;
-    return { x, y: 0, z };
+  function updateWarrior(entry, delta) {
+    if (!entry.wrapper.visible) return;
+
+    const pos = entry.wrapper.position;
+    const target = entry.targetPos;
+    const dx = target.x - pos.x;
+    const dz = target.z - pos.z;
+    const distance = Math.hypot(dx, dz);
+
+    if (distance > STOP_DISTANCE) {
+      const step = Math.min(distance, MOVE_SPEED * delta);
+      pos.x += (dx / distance) * step;
+      pos.z += (dz / distance) * step;
+      entry.wrapper.rotation.y = Math.atan2(dx, dz);
+
+      if (!entry.isWalking) {
+        entry.isWalking = true;
+        if (entry.anim && typeof entry.anim.playWalk === 'function') {
+          entry.anim.playWalk(1.0);
+        }
+      }
+    } else {
+      pos.x = target.x;
+      pos.z = target.z;
+      if (entry.isWalking) {
+        entry.isWalking = false;
+        if (entry.anim && typeof entry.anim.playIdle === 'function') {
+          entry.anim.playIdle();
+        }
+      }
+    }
+
+    if (entry.anim && typeof entry.anim.update === 'function') {
+      try {
+        entry.anim.update(delta);
+      } catch (error) {
+        console.error('[Warrior3D] Animation update failed:', error);
+      }
+    }
   }
 
-  global.Warrior3DScene = {
-    init: initScene,
-    isReady: () => isReady,
-    getScene: () => scene,
-    getCamera: () => camera,
-    getRenderer: () => renderer,
-    boardPctToWorld,
-    syncCanvasToBoard,
-    onUpdate: (fn) => {
-      if (typeof fn === 'function') updateCallbacks.push(fn);
+  function frame(now) {
+    if (destroyed) {
+      animationFrameId = null;
+      return;
     }
+
+    const delta = Math.min(Math.max((now - lastFrameTime) / 1000, 0), MAX_DELTA);
+    lastFrameTime = now;
+
+    syncFromDOM();
+    warriors.forEach((entry) => updateWarrior(entry, delta));
+    animationFrameId = requestAnimationFrame(frame);
+  }
+
+  function startLoop() {
+    if (destroyed || animationFrameId !== null) return;
+    lastFrameTime = performance.now();
+    animationFrameId = requestAnimationFrame(frame);
+  }
+
+  function stopLoop() {
+    if (animationFrameId !== null) {
+      cancelAnimationFrame(animationFrameId);
+      animationFrameId = null;
+    }
+  }
+
+  function triggerCapture(attackerColor, leftPct, topPct) {
+    const pos = pctToWorld(leftPct, topPct);
+    const effects = global.WarriorEffects3D;
+    if (effects && typeof effects.spawnBurst === 'function') {
+      effects.spawnBurst(pos.x, 0.35, pos.z, attackerColor);
+    }
+
+    const color = String(attackerColor).toLowerCase();
+    warriors.forEach((entry) => {
+      if (
+        entry.color !== color ||
+        !entry.wrapper.visible ||
+        !entry.anim ||
+        typeof entry.anim.playPunch !== 'function'
+      ) {
+        return;
+      }
+      const dx = entry.wrapper.position.x - pos.x;
+      const dz = entry.wrapper.position.z - pos.z;
+      if (Math.hypot(dx, dz) < 2.0) {
+        entry.anim.playPunch();
+      }
+    });
+  }
+
+  function clearWarriors() {
+    generation++;
+    pending.clear();
+    warriors.forEach((entry) => {
+      disposeEntry(entry);
+      const el = getTokenElement(entry.key);
+      if (el) showFallback(el);
+    });
+    warriors.clear();
+  }
+
+  function destroy() {
+    if (destroyed) return;
+    destroyed = true;
+    stopLoop();
+    clearWarriors();
+  }
+
+  function initialize() {
+    if (!destroyed) startLoop();
+  }
+
+  global.WarriorManager3D = {
+    warriors,
+    ensureWarrior,
+    syncFromDOM,
+    triggerCapture,
+    clearWarriors,
+    startLoop,
+    stopLoop,
+    destroy,
+    getWarriorCount: () => warriors.size,
+    getPendingCount: () => pending.size
   };
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initScene);
+    document.addEventListener('DOMContentLoaded', initialize, { once: true });
   } else {
-    initScene();
+    initialize();
   }
 })(typeof window !== 'undefined' ? window : globalThis);
