@@ -471,3 +471,15 @@ Here are concise, actionable notes for **Warrior Battle Ludo**:
 *   **Juicy Dice Physics & Animation:** Implement a lightweight 2D physics engine (like Matter.js) for the dice roll. Add screen shake on impact, a dynamic particle burst (sparks/dust) when it settles, and a slight bounce/squash-and-stretch CSS animation on the final face.
 *   **Pawn Movement "Juice":** Make moving pieces feel heavy and satisfying. Add an arc trajectory with a shadow scale-up as the pawn jumps, a screen micro-shake upon landing, and a glowing particle trail following the warrior token along its path.
 *   **Audio-Haptic Sync:** Always fire the haptic pulse *simultaneously* with the sound effect peak (e.g., the exact frame the dice hits the board or the pawn captures another) to trick the mobile player's brain into feeling a heavier, more polished physical impact.
+
+
+---
+### [2026-12-23 11:35 UTC] Fast 60 FPS board rendering and animation tips for Capacitor Android WebView
+
+Here are concise, practical tips for smooth 60 FPS rendering and animation in your Capacitor Android game:
+
+*   **Force Hardware Acceleration & Composite Layers:** Add `transform: translateZ(0)` (or `translate3d(0,0,0)`) to the game board and moving pieces. This forces the Android WebView to offload rendering to the GPU, keeping it off the CPU main thread.
+*   **Animate with CSS/Web Animations API, Avoid JS Loops:** Use CSS transitions/animations or the native Web Animations API for pawn movements and dice rolls. Never use `setInterval` or `requestAnimationFrame` to manually update element `top`/`left` properties, as this triggers expensive layout refows.
+*   **Throttle Touch and Resize Events:** Wrap touch listeners (`touchstart`, `touchmove`) in `requestAnimationFrame` loops or use `lodash.throttle` (locked to ~16ms). Unthrottled touch events flood the Android WebView bridge and tank frame rates.
+*   **Downscale DOM Complexity & Overdraw:** Keep the Ludo board as a single optimized SVG or flattened canvas background rather than dozens of DOM nodes with individual box-shadows and gradients. Fewer layers = less GPU fill-rate strain on low-end Android devices.
+*   **Lock Viewport & Disable Zoom:** Ensure your `index.html` meta tag explicitly locks scaling to prevent Android WebView from recalculating layout metrics on minor mis-taps: `<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">`.
