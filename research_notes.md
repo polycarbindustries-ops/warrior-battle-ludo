@@ -569,3 +569,15 @@ Here are concise, practical notes for designing a fair rewarded ad and coin econ
 *   **Balance Match Costs and Payouts:** Set entry fees for multiplayer lobbies low (e.g., 100 coins) and winner payouts modest (e.g., 180 coins) to ensure a steady sink, preventing wealthy players from monopolizing the economy.
 *   **Implement a "Pity" Coin Safety Net:** If a player hits zero coins and loses multiple matches in a row, trigger a one-time "Mercy Bonus" (via a short ad or free drop) so they aren't completely soft-locked out of playing.
 *   **Segment Store Pricing:** Design soft-currency sinks for visual customization (custom dice skins, warrior tokens, board themes) rather than pay-to-win mechanics, keeping the Ludo matches strictly skill/luck-based while driving ad engagement.
+
+
+---
+### [2026-12-23 21:29 UTC] Online multiplayer room sync and reconnect handling with Firebase Realtime DB
+
+Here are concise, actionable notes for your HTML5/Capacitor Android game:
+
+*   **Implement Exponential Backoff with `onDisconnect()`:** Use Firebase’s built-in `onDisconnect().update({ status: 'offline' })` so the server instantly flags dropped connections, and retry reconnection logic with capped exponential backoff (e.g., 1s, 2s, 4s, max 16s) to handle shaky mobile networks.
+*   **Track Mobile App Lifecycle Events:** Listen to Capacitor's `AppState` plugin (`appStateChange`). When the app is backgrounded or minimized, pause heavy polling, preserve the socket state for 15 seconds, and cleanly disconnect if the user doesn't return quickly.
+*   **Design an Idempotent Room State Machine:** Store room states (`waiting`, `rolling`, `moving`, `disconnected`) in Firebase. Use client-side timestamps and server-authoritative turn incrementing so if a player reconnects, they simply pull the current board state rather than replaying missed events.
+*   **Cache Local Game State for Instant UI Recovery:** Save the current turn, player positions, and room ID to Capacitor's `Storage` API on every state change. On app cold-start or reconnect, load this cache locally to instantly render the board while fetching the latest delta from Firebase.
+*   **Handle Android Doze Mode & Wi-Fi Drops:** Wrap Firebase listeners in a heartbeat/ping checker every 10 seconds. If a ping fails, trigger a visual "Reconnecting..." overlay and actively force-reinitialize the Firebase connection to bypass aggressive Android power-saving battery kills.
