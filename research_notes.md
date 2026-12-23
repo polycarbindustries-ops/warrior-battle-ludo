@@ -377,3 +377,15 @@ Here are concise, actionable notes for *Warrior Battle Ludo*:
 *   **Juicy Animation Springs:** Use CSS/JS spring-physics for token movement. When a token lands, trigger a brief 1.1x scale bounce and screen shake to make capturing feel impactful and satisfying.
 *   **Anticipation Pauses:** Add a 300ms "suspense freeze" right before a dice roll result is revealed or when a token is about to be knocked out, heightening the emotional payoff.
 *   **Dynamic Soundscapes:** Implement low-latency audio via HTML5 Web Audio API (or the Capacitor Native Audio plugin) to ensure zero lag, and include a quick toggle for players to mute SFX without killing background battle music.
+
+
+---
+### [2026-12-23 02:42 UTC] Smart AI bot heuristics for Ludo (capture priority, safe tiles, home run)
+
+Here are concise, actionable AI heuristics for your Ludo bot:
+
+*   **Prioritize Captures (The "Kill" Rule):** Assign the highest score multiplier to moves that land on an opponent's token, sending them back to the yard. *Implementation:* Scan all legal moves; if `target_position == opponent_position` (and it's not a star/globe safe tile), execute immediately.
+*   **Safety First (Globe/Star Camping):** Favor moves that land on designated safe tiles or form blockades (two friendly tokens on one tile). *Implementation:* Give a flat heuristic bonus to moves ending on `is_safe_zone == true`.
+*   **The "Run for Home" Bias:** Once a token enters the home column (where it can no longer be captured), prioritize moving it toward the finish over board progression. *Implementation:* Weight home-stretch steps inversely to distance from the goal (`10 - steps_to_finish`).
+*   **Yard Exit Threshold:** Don't blindly spawn tokens if they immediately walk into danger. *Implementation:* Only roll out a token from the yard if the entry square is safe, or if the bot has zero active pieces on the board.
+*   **Risk-Reward Distance Metric:** For standard moves without captures or safe zones, prefer advancing the token that is *furthest behind* to spread risk, unless a trailing token is safely hidden behind a blockade.
