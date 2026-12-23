@@ -545,3 +545,15 @@ Here are concise, actionable notes for *Warrior Battle Ludo*:
 *   **Predictable, Fast Dice Physics:** Since webview physics can lag on lower-end Android devices, keep dice rolling animations strictly under 1.2 seconds. Use pre-rendered 2D sprite sheets or a lightweight CSS/Canvas spring-physics drop rather than heavy 3D WebGL physics to ensure instant responsiveness.
 *   **Anticipation "Juice":** Add visual and audio buildup—a rapid drumroll and screen-edge pulsing—during the final 0.3 seconds of a dice roll to heighten tension before the final number locks in. 
 *   **Token Movement Springs:** When a token moves across tiles, apply a slight scale-bounce (e.g., scale up to 1.2x then back to 1x over 150ms) upon landing on each square to give the pieces physical weight and satisfying feedback.
+
+
+---
+### [2026-12-23 19:41 UTC] Fast 60 FPS board rendering and animation tips for Capacitor Android WebView
+
+Here are concise, actionable tips to achieve 60 FPS for *Warrior Battle Ludo* on Android Capacitor:
+
+*   **Render to Canvas (Avoid DOM Overload):** Do not animate multiple DOM elements for pawns and dice. Draw the board and tokens on a single HTML5 `<canvas>` using WebGL (or 2D context) to drastically reduce layout thrashing in the Android WebView.
+*   **Force GPU Acceleration:** Ensure CSS transforms (`transform: translate3d(0,0,0)`) and `will-change: transform` are applied to the canvas container to force hardware compositing on Android's Chromium engine.
+*   **Decouple Game Logic from the Render Loop:** Use `requestAnimationFrame` strictly for drawing/animations. Run dice physics and AI move calculations in a Web Worker to prevent dropping frames on the main UI thread.
+*   **Optimize Asset Memory:** Downscale Ludo board textures and pawn sprites to fit standard Android screen densities. Use compressed texture formats if using WebGL to minimize garbage collection pauses.
+*   **Throttle Capacitor Bridge Calls:** Minimize traffic across the native bridge during gameplay. Cache native haptics, audio, and storage calls instead of invoking them synchronously inside the animation loop.
