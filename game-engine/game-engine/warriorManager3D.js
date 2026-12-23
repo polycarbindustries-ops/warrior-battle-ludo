@@ -1,14 +1,12 @@
 /**
- * Warrior Battle Ludo — Module 4: 3D Warrior Manager (Map Duplicate Guard & Sync)
- * Fixes:
- * - Bug #4: Mounts upright metallic 3D Royal Crown at board center
- * - Bug #5: Accurate cell-center alignment (board % -> Three.js world coordinates)
- * - Bug #6: Smooth interpolation with walk <-> idle animation state transitions
- * - Bug #7: Map-based duplicate warrior guard + hides overlapping 2D PNG images
+ * warriorManager3D.js
+ * Properly awaits async WarriorFactory3D.createWarrior() (Mixamo FBX),
+ * attaches WarriorAnimController3D per warrior, hides 2D PNGs only once
+ * the 3D model is actually loaded and mounted, and syncs walk/idle/punch.
  */
 (function (global) {
-  const warriors = new Map();
-  let crownMesh = null;
+  const warriors = new Map(); // key -> { wrapper, model, anim, color, targetPos }
+  const pending = new Set();  // keys currently loading async
   let sceneRef = null;
   let animLoopRunning = false;
   let lastFrameTime = performance.now();
@@ -31,82 +29,56 @@
     return sceneRef;
   }
 
-  /**
-   * Bug #7 Fix: Strict Map-based registration to prevent duplicate warriors
-   */
-  function registerWarrior(playerId, tokenId, model) {
-    const key = `${String(playerId).toLowerCase()}-${tokenId}`;
-    const scene = getScene();
-
-    if (warriors.has(key)) {
-      console.warn('Duplicate warrior prevented:', key);
-      return warriors.get(key);
-    }
-
-    model.userData.key = key;
-    model.userData.targetPos = model.position.clone();
-    warriors.set(key, model);
-    if (scene) scene.add(model);
-    return model;
-  }
-
   function ensureWarrior(color, idx, leftPct, topPct) {
     const key = `${String(color).toLowerCase()}-${idx}`;
     if (warriors.has(key)) return warriors.get(key);
+    if (pending.has(key)) return null;
 
     if (!global.WarriorFactory3D || typeof global.WarriorFactory3D.createWarrior !== 'function') {
       return null;
     }
 
-    const model = global.WarriorFactory3D.createWarrior(color);
-    const { x, z } = pctToWorld(leftPct, topPct);
-    model.position.set(x, 0, z);
-    model.userData.targetPos = new THREE.Vector3(x, 0, z);
-    return registerWarrior(color, idx, model);
+    pending.add(key);
+    global.WarriorFactory3D.createWarrior(color)
+      .then((res) => {
+        pending.delete(key);
+        if (!res || !res.wrapper) return;
+
+        const scene = getScene();
+        const { x, z } = pctToWorld(leftPct, topPct);
+        const wrapper = res.wrapper;
+        wrapper.position.set(x, 0, z);
+        wrapper.userData.key = key;
+        wrapper.userData.color = color;
+
+        let anim = null;
+        if (typeof global.WarriorAnimController3D === 'function') {
+          anim = new global.WarriorAnimController3D(res.model, res.clips);
+        }
+
+        const entry = {
+          wrapper,
+          model: res.model,
+          anim,
+          color,
+          targetPos: new THREE.Vector3(x, 0, z),
+          isWalking: false
+        };
+
+        warriors.set(key, entry);
+        if (scene) scene.add(wrapper);
+      })
+      .catch((err) => {
+        pending.delete(key);
+        console.error('[WarriorManager3D] Failed creating warrior:', key, err);
+      });
+
+    return null;
   }
 
-  /**
-   * Bug #4 Fix: Mount real 3D Royal Crown upright at the center of the board
-   */
-  function ensureCrown3D() {
-    const scene = getScene();
-    if (!scene || crownMesh) return crownMesh;
-    if (!global.WarriorFactory3D || typeof global.WarriorFactory3D.createCrown3D !== 'function') {
-      return null;
-    }
-
-    crownMesh = global.WarriorFactory3D.createCrown3D();
-    crownMesh.position.set(0, 0.08, 0);
-    crownMesh.scale.set(1.15, 1.15, 1.15);
-    scene.add(crownMesh);
-
-    // Hide flat 2D paper crown PNG so it doesn't overlap
-    document.querySelectorAll('.crown-3d-img, .crown-png').forEach((el) => {
-      el.style.opacity = '0';
-      el.style.pointerEvents = 'none';
-    });
-
-    return crownMesh;
-  }
-
-  /**
-   * Hides duplicate 2D warrior PNG images while keeping click hitboxes intact
-   */
-  function hide2DWarriorOverlays() {
-    document.querySelectorAll('.token .warrior-img').forEach((img) => {
-      img.style.opacity = '0';
-      img.style.pointerEvents = 'none';
-    });
-  }
-
-  /**
-   * Syncs DOM token positions to 3D warriors cleanly without duplicates
-   */
   function syncFromDOM() {
     const scene = getScene();
     if (!scene) return;
-
-    ensureCrown3D();
 
     const domTokens = document.querySelectorAll('#tokensLayer .token');
     const seenKeys = new Set();
@@ -121,22 +93,25 @@
       const key = `${color.toLowerCase()}-${idx}`;
       seenKeys.add(key);
 
-      const w = ensureWarrior(color, idx, leftPct, topPct);
-      if (!w) return;
+      const entry = ensureWarrior(color, idx, leftPct, topPct);
+      if (!entry) return;
 
       const { x, z } = pctToWorld(leftPct, topPct);
-      w.visible = true;
-      w.userData.targetPos.set(x, 0, z);
+      entry.wrapper.visible = true;
+      entry.targetPos.set(x, 0, z);
 
-      // Keep 2D image hidden to prevent double-render glitch
+      // Hide 2D PNG only after 3D model is ready and visible
       const img = el.querySelector('.warrior-img');
-      if (img) img.style.opacity = '0';
+      if (img) {
+        img.style.opacity = '0';
+        img.style.pointerEvents = 'none';
+      }
     });
 
-    // Hide finished (pos === 56) or unused warriors without recreating
-    warriors.forEach((w, key) => {
+    // Hide finished (pos === 56) or inactive warriors
+    warriors.forEach((entry, key) => {
       if (!seenKeys.has(key)) {
-        w.visible = false;
+        entry.wrapper.visible = false;
       }
     });
   }
@@ -147,12 +122,11 @@
       global.WarriorEffects3D.spawnBurst(x, 0.35, z, attackerColor);
     }
 
-    // Play attack animation on the closest warrior of attackerColor
-    warriors.forEach((w) => {
-      if (w.userData.color === attackerColor && w.visible) {
-        const dist = Math.hypot(w.position.x - x, w.position.z - z);
-        if (dist < 1.8 && global.WarriorAnimController3D) {
-          global.WarriorAnimController3D.setState(w, 'attack');
+    warriors.forEach((entry) => {
+      if (entry.color === attackerColor && entry.wrapper.visible) {
+        const dist = Math.hypot(entry.wrapper.position.x - x, entry.wrapper.position.z - z);
+        if (dist < 2.0 && entry.anim && typeof entry.anim.playPunch === 'function') {
+          entry.anim.playPunch();
         }
       }
     });
@@ -160,10 +134,12 @@
 
   function clearWarriors() {
     const scene = getScene();
-    warriors.forEach((w) => {
-      if (scene) scene.remove(w);
+    warriors.forEach((entry) => {
+      if (entry.anim && typeof entry.anim.dispose === 'function') entry.anim.dispose();
+      if (scene) scene.remove(entry.wrapper);
     });
     warriors.clear();
+    pending.clear();
   }
 
   function startLoop() {
@@ -175,45 +151,39 @@
       const delta = Math.min((now - lastFrameTime) / 1000, 0.05);
       lastFrameTime = now;
 
-      // Sync lightweight positions & animate all registered warriors
       syncFromDOM();
 
-      warriors.forEach((w) => {
-        if (!w.visible || !w.userData.targetPos) return;
+      warriors.forEach((entry) => {
+        if (!entry.wrapper.visible || !entry.targetPos) return;
 
-        const dx = w.userData.targetPos.x - w.position.x;
-        const dz = w.userData.targetPos.z - w.position.z;
+        const pos = entry.wrapper.position;
+        const dx = entry.targetPos.x - pos.x;
+        const dz = entry.targetPos.z - pos.z;
         const dist = Math.hypot(dx, dz);
 
         if (dist > 0.04) {
           const speed = Math.min(dist, Math.max(4.5 * delta, dist * 8 * delta));
-          w.position.x += (dx / dist) * speed;
-          w.position.z += (dz / dist) * speed;
+          pos.x += (dx / dist) * speed;
+          pos.z += (dz / dist) * speed;
+          entry.wrapper.rotation.y = Math.atan2(dx, dz);
 
-          // Face the movement direction smoothly
-          const targetAngle = Math.atan2(dx, dz);
-          w.rotation.y = targetAngle;
-
-          if (global.WarriorAnimController3D && w.userData.animState !== 'attack') {
-            global.WarriorAnimController3D.setState(w, 'walk');
+          if (!entry.isWalking) {
+            entry.isWalking = true;
+            if (entry.anim && typeof entry.anim.playWalk === 'function') entry.anim.playWalk(1.0);
           }
         } else {
-          w.position.x = w.userData.targetPos.x;
-          w.position.z = w.userData.targetPos.z;
-          if (global.WarriorAnimController3D && w.userData.animState === 'walk') {
-            global.WarriorAnimController3D.setState(w, 'idle');
+          pos.x = entry.targetPos.x;
+          pos.z = entry.targetPos.z;
+          if (entry.isWalking) {
+            entry.isWalking = false;
+            if (entry.anim && typeof entry.anim.playIdle === 'function') entry.anim.playIdle();
           }
         }
 
-        if (global.WarriorAnimController3D) {
-          global.WarriorAnimController3D.update(w, delta);
+        if (entry.anim && typeof entry.anim.update === 'function') {
+          entry.anim.update(delta);
         }
       });
-
-      // Gentle upright crown gleam rotation (no flat paper flip)
-      if (crownMesh) {
-        crownMesh.rotation.y += delta * 0.45;
-      }
 
       requestAnimationFrame(frame);
     }
@@ -221,7 +191,6 @@
     requestAnimationFrame(frame);
   }
 
-  // Auto-start once DOM & Three.js are ready
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => setTimeout(startLoop, 300));
   } else {
@@ -230,11 +199,8 @@
 
   global.WarriorManager3D = {
     warriors,
-    registerWarrior,
     ensureWarrior,
-    ensureCrown3D,
     syncFromDOM,
-    hide2DWarriorOverlays,
     triggerCapture,
     clearWarriors,
     getWarriorCount: () => warriors.size
