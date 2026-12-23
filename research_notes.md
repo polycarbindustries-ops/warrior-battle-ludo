@@ -483,3 +483,15 @@ Here are concise, practical tips for smooth 60 FPS rendering and animation in yo
 *   **Throttle Touch and Resize Events:** Wrap touch listeners (`touchstart`, `touchmove`) in `requestAnimationFrame` loops or use `lodash.throttle` (locked to ~16ms). Unthrottled touch events flood the Android WebView bridge and tank frame rates.
 *   **Downscale DOM Complexity & Overdraw:** Keep the Ludo board as a single optimized SVG or flattened canvas background rather than dozens of DOM nodes with individual box-shadows and gradients. Fewer layers = less GPU fill-rate strain on low-end Android devices.
 *   **Lock Viewport & Disable Zoom:** Ensure your `index.html` meta tag explicitly locks scaling to prevent Android WebView from recalculating layout metrics on minor mis-taps: `<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">`.
+
+
+---
+### [2026-12-23 12:45 UTC] Fair rewarded ads and coin economy design for casual board games
+
+Here are concise, practical, and actionable notes for *Warrior Battle Ludo*’s rewarded ads and coin economy:
+
+*   **Cap Daily Ad Views & Payouts:** Limit players to 5–8 rewarded ads per day and cap total ad earnings at ~30% of daily core progression costs. This prevents coin inflation and forces players to engage with organic gameplay loops.
+*   **Contextual Ad Triggers:** Never force ads. Offer rewarded ads *only* at moments of high friction: recovering a lost match entry fee, continuing after a near-loss, or instantly opening a time-gated "War Chest."
+*   **Dynamic Ad Rewards:** Scale ad payouts based on player progression and current coin scarcity (e.g., higher coin payouts for higher-tier board entry fees) to keep ads relevant for both casual and power players.
+*   **Dual-Currency Sinks:** Price advanced board entries, character skins, and special dice animations high in soft currency (coins) to create a permanent deficit, ensuring players always have a reason to watch ads or make IAPs.
+*   **Capacitor AdMob Integration:** Use the official `@capacitor-community/admob` plugin. Preload ads in the background during match setup to eliminate loading lag and prevent drop-offs on low-end Android devices.
