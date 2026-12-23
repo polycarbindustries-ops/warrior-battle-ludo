@@ -503,3 +503,11 @@ Here are concise, practical, and actionable notes for *Warrior Battle Ludo*’s 
 Here are concise, practical notes for **Warrior Battle Ludo** using Firebase Realtime DB for room sync and reconnect handling:
 
 *   **Heartbeat Ping (Connection State):** Use Firebase `.info/connected` to write a boolean `isOnline` under `/rooms/{roomId}/players/{uid}`. On disconnect, trigger `.onDisconnect().set(false)` so
+
+
+---
+### [2026-12-23 15:39 UTC] Viral short-form video hooks (Reels/YouTube Shorts) for showcasing Warrior Battle Ludo
+
+Here are 5 concise, actionable short-form video hooks for *Warrior Battle Ludo*:
+
+*   **The "Betrayal" Hook:** Open with a screen recording
