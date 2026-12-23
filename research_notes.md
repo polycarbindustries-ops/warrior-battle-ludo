@@ -425,3 +425,15 @@ Here are concise, actionable notes for 'Warrior Battle Ludo' using Firebase Real
 *   **Graceful Reconnect Window:** Store a `lastActiveTimestamp` and give disconnected players a 30-second grace period (stored in the room node) to resume their session before forfeiting their turn or turning them into an AI.
 *   **Optimized State Sync:** Write game moves to a discrete `/rooms/{roomId}/moves` queue rather than updating the whole board state, using Firebase listeners (`onChildAdded`) to process turns sequentially and avoid payload limits.
 *   **Capacitor Lifecycle Handling:** Listen to Capacitor's `appStateChange` event; when the app goes to the background, pause heavy polling, and upon resuming to the foreground, immediately re-sync local game state with the DB root.
+
+
+---
+### [2026-12-23 07:57 UTC] Viral short-form video hooks (Reels/YouTube Shorts) for showcasing Warrior Battle Ludo
+
+Here are concise, actionable short-form video hooks for **Warrior Battle Ludo**:
+
+*   **The "Betrayal/Revenge" Hook:** Show a clip of a player landing on an opponent's piece right before the safety zone, sending them back to start. *On-screen text:* "Friendships ended over this move 💀." *Action:* Show the immediate counter-attack/win in split-screen.
+*   **The "Unexpected Warrior" Hook:** Highlight the game's unique theme (combining cute Ludo pieces with fierce warrior gear/skills). *On-screen text:* "When grandma takes Ludo way too seriously." *Action:* Quick zoom-in on an aggressive warrior avatar animation mid-board capture.
+*   **The "1v3 Clutch" Hook:** Showcase a dramatic comeback where a player has 3 pieces trapped, gets a 6, and clears the board. *On-screen text:* "Down 3-1, watch this insane Ludo comeback." *Action:* Fast-forward through the tension, emphasize the winning dice roll with sound effects.
+*   **The "Real-Life vs. In-Game" Split Screen:** Top half: Two friends yelling at each other over a mobile screen. Bottom half: Fast-paced gameplay footage of aggressive board captures. *On-screen text:* "Never play Warrior Battle Ludo with your best friend."
+*   **The "Interactive Poll" Hook:** Show a high-stakes choice on the board (Kill the opponent's piece or move your safe piece?). *On-screen text:* "What would YOU do? Vote in the comments!" *Action:* Pause for 2 seconds to boost watch time and drive engagement.
