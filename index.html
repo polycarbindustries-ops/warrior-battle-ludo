@@ -170,7 +170,7 @@
   .vol-label { display: flex; justify-content: space-between; font-size: 11px; font-weight: 800; color: #93c5fd; }
   .vol-slider { width: 100%; accent-color: #fbbf24; cursor: pointer; }
 
-  /* ================= GAME SHELL & BUG 4 TOPBAR FIX ================= */
+  /* ================= GAME SHELL & TOPBAR ================= */
   .game-shell {
     width: 100%; max-width: 440px; height: 100vh; padding: 6px 8px 10px;
     display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 5px;
@@ -358,7 +358,7 @@
     100% { transform: scale(1.02) rotate(-2deg); filter: drop-shadow(0 0 5px #fde047) drop-shadow(0 0 9px #0ea5e9); }
   }
 
-  /* ================= BUG 2: RED BOTTOM-LEFT BOARD PERSPECTIVE ================= */
+  /* ================= BOARD BASES ================= */
   .base {
     position: absolute; width: 40%; height: 40%;
     display: flex; align-items: center; justify-content: center; padding: 7.5%; z-index: 2;
@@ -392,7 +392,7 @@
   .base.blue .pedestal   { border-color: #2563eb; background: radial-gradient(circle at 50% 65%, #dbeafe, #bfdbfe); }
   .base.yellow .pedestal { border-color: #eab308; background: radial-gradient(circle at 50% 65%, #fef9c3, #fef08a); }
 
-  /* ================= BUG 3: UPRIGHT 3D ROYAL CROWN STAGE ================= */
+  /* ================= UPRIGHT 3D ROYAL CROWN STAGE ================= */
   .home-center {
     position: absolute; top: 40%; left: 40%; width: 20%; height: 20%; z-index: 6;
     border-radius: 10%; perspective: 500px; overflow: visible;
@@ -438,7 +438,7 @@
   .crown-glint.c1 { top: -4px; left: 6px; } .crown-glint.c2 { top: 4px; right: -2px; animation-delay: 0.7s; } .crown-glint.c3 { bottom: 6px; left: 0; animation-delay: 1.4s; }
   @keyframes glintPop { 0%, 100% { transform: scale(0) rotate(0deg); opacity: 0; } 50% { transform: scale(1.25) rotate(90deg); opacity: 1; } }
 
-  /* ================= BUG 5, 7 & 8: WARRIORS, SHADOWS & HUMAN-LIKE WALK ================= */
+  /* ================= WARRIORS, SHADOWS & HUMAN-LIKE WALK ================= */
   .tokens-layer, .particles-layer { position: absolute; inset: 0; z-index: 15; pointer-events: none; transform: translateZ(0); }
   .particles-layer { z-index: 50; overflow: hidden; border-radius: 13px; }
   .token {
@@ -709,6 +709,18 @@
     </div>
   </div>
 
+  <!-- EXIT CONFIRMATION MODAL -->
+  <div class="modal-backdrop hidden" id="exitConfirmModal">
+    <div class="modal-card">
+      <div class="modal-title">EXIT MATCH?</div>
+      <div style="text-align:center; font-size:13px; color:#cbd5e1;">
+        Kya aap match chhod kar Lobby mein jana chahte hain? Aapki jagah ek bot khelna shuru kar dega.
+      </div>
+      <button class="primary-btn" onclick="confirmQuit()">Exit & Replace with Bot</button>
+      <button class="secondary-btn" onclick="closeExitConfirm()">Cancel (Resume)</button>
+    </div>
+  </div>
+
   <!-- PAUSE / SETTINGS MODAL -->
   <div class="modal-backdrop hidden" id="quitModal">
     <div class="modal-card">
@@ -726,7 +738,7 @@
         <input type="range" class="vol-slider" id="volSlider" min="0" max="100" value="70" oninput="setMasterVolume(this.value)" />
       </div>
       <button class="primary-btn" onclick="closeQuit()">▶ RESUME</button>
-      <button class="secondary-btn" onclick="confirmQuit()">🚪 Quit to Lobby</button>
+      <button class="secondary-btn" onclick="openExitConfirm()">🚪 Quit to Lobby</button>
     </div>
   </div>
 
@@ -734,7 +746,7 @@
   <div class="game-shell hidden" id="gameShell">
     <div class="topbar">
       <div class="top-left-wrap">
-        <button class="lobby-back-btn" onclick="confirmQuit()">← Lobby</button>
+        <button class="lobby-back-btn" onclick="openExitConfirm()">← Lobby</button>
         <div class="top-left" id="matchBadge">CLASSIC</div>
       </div>
       <div class="top-controls">
@@ -751,8 +763,8 @@
         <div class="pc-left">
           <div class="pc-avatar green">🗡️</div>
           <div class="pc-info">
-            <div class="pc-name" id="name-green">AI GREEN</div>
-            <div class="pc-status"><span class="status-dot ai" id="dot-green"></span><span id="stat-green">AI Online</span></div>
+            <div class="pc-name" id="name-green">Rohan</div>
+            <div class="pc-status"><span class="status-dot ai" id="dot-green"></span><span id="stat-green">Online</span></div>
           </div>
         </div>
         <div class="pc-rank"><div class="rank-badge" id="rank-green">#2</div><div class="home-count" id="home-green">🏠 0/4</div></div>
@@ -761,8 +773,8 @@
         <div class="pc-left">
           <div class="pc-avatar yellow">🔥</div>
           <div class="pc-info">
-            <div class="pc-name" id="name-yellow">AI YELLOW</div>
-            <div class="pc-status"><span class="status-dot ai" id="dot-yellow"></span><span id="stat-yellow">AI Online</span></div>
+            <div class="pc-name" id="name-yellow">Priya</div>
+            <div class="pc-status"><span class="status-dot ai" id="dot-yellow"></span><span id="stat-yellow">Online</span></div>
           </div>
         </div>
         <div class="pc-rank"><div class="rank-badge" id="rank-yellow">#4</div><div class="home-count" id="home-yellow">🏠 0/4</div></div>
@@ -808,8 +820,8 @@
         <div class="pc-left">
           <div class="pc-avatar blue">❄️</div>
           <div class="pc-info">
-            <div class="pc-name" id="name-blue">AI BLUE</div>
-            <div class="pc-status"><span class="status-dot ai" id="dot-blue"></span><span id="stat-blue">AI Online</span></div>
+            <div class="pc-name" id="name-blue">Aman</div>
+            <div class="pc-status"><span class="status-dot ai" id="dot-blue"></span><span id="stat-blue">Online</span></div>
           </div>
         </div>
         <div class="pc-rank"><div class="rank-badge" id="rank-blue">#3</div><div class="home-count" id="home-blue">🏠 0/4</div></div>
@@ -866,7 +878,17 @@ const WARRIOR_IMGS = {
   green: '1000885855.png'
 };
 const COLOR_HEX = { red: '#e53935', green: '#2e7d32', yellow: '#f9a825', blue: '#1e88e5' };
-let NAMES = { red: 'PLAYER 1', green: 'AI GREEN', yellow: 'AI YELLOW', blue: 'AI BLUE' };
+const BOT_HUMAN_NAMES = ['Rohan', 'Priya', 'Aman', 'Sneha', 'Kabir', 'Neha', 'Vikram', 'Ananya', 'Aarav', 'Pooja'];
+
+function pickRandomBotName(exclude = []) {
+  const ex = exclude.map(x => String(x || '').toUpperCase());
+  const pool = BOT_HUMAN_NAMES.filter(n => !ex.includes(n.toUpperCase()));
+  return (pool[Math.floor(Math.random() * pool.length)] || 'Rohan').toUpperCase();
+}
+
+let NAMES = { red: 'PLAYER 1', green: 'ROHAN', yellow: 'PRIYA', blue: 'AMAN' };
+let matchEnded = false;
+let matchBotSeats = new Set();
 
 const FACE_ROTATIONS = {
   1: 'rotateX(-14deg) rotateY(16deg)',
@@ -948,7 +970,40 @@ function pickDiff(d) { aiDifficulty = d; document.getElementById('easyBtn').clas
 function pickFee(b) { entryFee = Number(b.dataset.fee); document.querySelectorAll('[data-fee]').forEach(x => x.classList.remove('active')); b.classList.add('active'); }
 function openQuit() { document.getElementById('quitModal').classList.remove('hidden'); }
 function closeQuit() { document.getElementById('quitModal').classList.add('hidden'); }
-function confirmQuit() { closeQuit(); document.getElementById('gameShell').classList.add('hidden'); document.getElementById('homeScreen').classList.remove('hidden'); }
+
+function openExitConfirm() {
+  document.getElementById('exitConfirmModal').classList.remove('hidden');
+}
+function closeExitConfirm() {
+  document.getElementById('exitConfirmModal').classList.add('hidden');
+}
+function confirmQuit() {
+  closeQuit();
+  closeExitConfirm();
+  hideUndo();
+
+  const quitColor = COLORS[currentPlayer()];
+  const oldName = NAMES[quitColor] || 'PLAYER';
+  const botName = pickRandomBotName(Object.values(NAMES));
+
+  matchBotSeats.add(quitColor);
+  NAMES[quitColor] = botName;
+  showFX(`${oldName} quit! ${botName} took over`);
+
+  // Fully stop & reset match so returning doesn't resume the old game
+  matchEnded = true;
+  waitingForMove = false;
+  isBusy = true;
+  diceValue = 0;
+  tokens = [];
+  if (tokensLayer) tokensLayer.innerHTML = '';
+  if (window.WarriorManager3D && typeof window.WarriorManager3D.clearWarriors === 'function') {
+    window.WarriorManager3D.clearWarriors();
+  }
+  stopVictoryConfetti();
+  document.getElementById('gameShell').classList.add('hidden');
+  document.getElementById('homeScreen').classList.remove('hidden');
+}
 
 function toggleSound() {
   soundEnabled = !soundEnabled;
@@ -1002,7 +1057,7 @@ function playVictoryFanfare() {
 }
 
 function shakeBoard() { const w = document.getElementById('boardWrap'); w.classList.remove('shake'); void w.offsetWidth; w.classList.add('shake'); }
-function showFX(txt) { const el = document.getElementById('fxToast'); el.textContent = txt; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 1100); }
+function showFX(txt) { const el = document.getElementById('fxToast'); el.textContent = txt; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 1400); }
 
 function spawnParticles(topPct, leftPct, colorHex) {
   const layer = document.getElementById('particlesLayer');
@@ -1170,9 +1225,12 @@ function startMatch() {
   const rawName = (document.getElementById('playerNameInput').value || '').trim() || 'Player 1';
   document.getElementById('homeName').textContent = rawName;
   NAMES.red = rawName.toUpperCase();
-  NAMES.green = gameMode === 'ai' ? 'AI GREEN' : 'PLAYER 2';
-  NAMES.yellow = gameMode === 'ai' ? 'AI YELLOW' : 'PLAYER 3';
-  NAMES.blue = gameMode === 'ai' ? 'AI BLUE' : 'PLAYER 4';
+
+  matchEnded = false;
+  matchBotSeats.clear();
+  NAMES.green = gameMode === 'ai' ? pickRandomBotName([NAMES.red]) : 'PLAYER 2';
+  NAMES.yellow = gameMode === 'ai' ? pickRandomBotName([NAMES.red, NAMES.green]) : 'PLAYER 3';
+  NAMES.blue = gameMode === 'ai' ? pickRandomBotName([NAMES.red, NAMES.green, NAMES.yellow]) : 'PLAYER 4';
 
   activeTurnOrder = playerCount === 2 ? [0, 2] : [0, 1, 2, 3];
   turnIdx = 0; bonusStreak = 0; diceValue = 0; waitingForMove = false; isBusy = false;
@@ -1191,7 +1249,11 @@ function startMatch() {
 }
 
 function currentPlayer() { return activeTurnOrder[turnIdx]; }
-function isHumanTurn() { return gameMode === 'pass' || currentPlayer() === 0; }
+function isHumanTurn() {
+  const color = COLORS[currentPlayer()];
+  if (matchBotSeats.has(color)) return false;
+  return gameMode === 'pass' || currentPlayer() === 0;
+}
 function getCoords(t) {
   if (t.pos === -1) return BASE_SLOTS[t.color][t.idx];
   if (t.pos <= 50) {
@@ -1254,10 +1316,10 @@ function updatePlayerCornerCards() {
     card.classList.toggle('active-turn', isAct && color === activeColor);
     document.getElementById(`name-${color}`).textContent = NAMES[color];
     const dot = document.getElementById(`dot-${color}`), stat = document.getElementById(`stat-${color}`);
-    const isBot = (gameMode === 'ai' && color !== 'red');
+    const isBot = (gameMode === 'ai' && color !== 'red') || matchBotSeats.has(color);
     if (!isAct) { dot.className = 'status-dot offline'; stat.textContent = 'Empty'; }
     else if (color === activeColor) { dot.className = isBot ? 'status-dot ai' : 'status-dot'; stat.textContent = 'Turn'; }
-    else { dot.className = isBot ? 'status-dot ai' : 'status-dot'; stat.textContent = isBot ? 'AI Online' : 'Online'; }
+    else { dot.className = isBot ? 'status-dot ai' : 'status-dot'; stat.textContent = 'Online'; }
     const rIdx = ranked.findIndex(r => r.color === color);
     document.getElementById(`rank-${color}`).textContent = rIdx >= 0 ? `#${rIdx+1}` : '-';
     document.getElementById(`home-${color}`).textContent = `🏠 ${scores.find(p => p.color === color).finished}/4`;
@@ -1298,19 +1360,20 @@ function chooseBestAIMove(color, movable, roll) {
 }
 
 function hideUndo() { clearTimeout(undoTimer); document.getElementById('undoBtn').classList.add('hidden'); }
-function undoDice() { if (!waitingForMove || !isHumanTurn()) return; hideUndo(); waitingForMove = false; isBusy = false; renderTokens(); showFX('↩ Dice Undo!'); rollDice(); }
+function undoDice() { if (matchEnded || !waitingForMove || !isHumanTurn()) return; hideUndo(); waitingForMove = false; isBusy = false; renderTokens(); showFX('↩ Dice Undo!'); rollDice(); }
 
 function nextTurn(bonus = false) {
+  if (matchEnded) return;
   hideUndo(); waitingForMove = false; isBusy = false;
   if (bonus && bonusStreak < 2) bonusStreak++;
   else { bonusStreak = 0; turnIdx = (turnIdx + 1) % activeTurnOrder.length; }
   updateUI(`${NAMES[COLORS[currentPlayer()]]}'s turn`);
   renderTokens();
-  if (!isHumanTurn()) setTimeout(() => rollDice(true), 1050);
+  if (!isHumanTurn()) setTimeout(() => { if (!matchEnded) rollDice(true); }, 1050);
 }
 
 function rollDice(fromAI = false) {
-  if (isBusy || waitingForMove) return;
+  if (matchEnded || isBusy || waitingForMove) return;
   if (!isHumanTurn() && !fromAI) return;
   isBusy = true; hideUndo();
   const stage = document.getElementById('diceStage'), cube = document.getElementById('cube3d');
@@ -1318,6 +1381,7 @@ function rollDice(fromAI = false) {
   if (window.WarriorAudio) window.WarriorAudio.playDiceRoll();
   haptic(14);
   setTimeout(() => {
+    if (matchEnded) { stage.classList.remove('active-fx'); cube.classList.remove('tumbling'); return; }
     diceValue = Math.floor(Math.random() * 6) + 1;
     cube.classList.remove('tumbling'); cube.style.transform = FACE_ROTATIONS[diceValue];
     spawnDiceSparks();
@@ -1339,7 +1403,7 @@ function rollDice(fromAI = false) {
       undoTimer = setTimeout(hideUndo, 1800);
     } else {
       updateUI(`${NAMES[color]} rolled ${diceValue}`);
-      setTimeout(() => moveToken(chooseBestAIMove(color, movable, diceValue)), 900);
+      setTimeout(() => { if (!matchEnded) moveToken(chooseBestAIMove(color, movable, diceValue)); }, 900);
     }
   }, 560);
 }
@@ -1381,6 +1445,7 @@ function startVictoryConfetti() {
 function stopVictoryConfetti() { cancelAnimationFrame(confettiAnimId); confettiAnimId = null; }
 
 function finishGame(winnerColor) {
+  matchEnded = true;
   const prize = entryFee > 0 ? Math.round(entryFee * (playerCount===2 ? 1.9 : 3.8)) : 0;
   if (winnerColor === 'red' && prize > 0) { coins += prize; saveEconomy(); }
   isBusy = true; playVictoryFanfare(); triggerCameraZoomPulse(800);
@@ -1394,7 +1459,7 @@ function playAgainFromVictory() { stopVictoryConfetti(); document.getElementById
 function exitFromVictory() { stopVictoryConfetti(); document.getElementById('victoryOverlay').classList.add('hidden'); document.getElementById('gameShell').classList.add('hidden'); document.getElementById('homeScreen').classList.remove('hidden'); }
 
 async function moveToken(t) {
-  if (isBusy && isHumanTurn()) return;
+  if (matchEnded || (isBusy && isHumanTurn())) return;
   hideUndo(); waitingForMove = false; isBusy = true; renderTokens();
   if (t.pos === -1) {
     t.pos = 0; t.usedBoost = false;
@@ -1403,6 +1468,7 @@ async function moveToken(t) {
     await new Promise(r => setTimeout(r, 420));
   } else {
     for (let s = 0; s < diceValue; s++) {
+      if (matchEnded) return;
       t.pos++;
       if (window.WarriorAudio) window.WarriorAudio.playStep(t.color);
       renderTokens();
@@ -1410,11 +1476,12 @@ async function moveToken(t) {
       await new Promise(r => setTimeout(r, 400));
     }
   }
+  if (matchEnded) return;
   let bonus = (diceValue === 6);
   if (t.pos >= 0 && t.pos <= 50 && !t.usedBoost && BOOST_INDICES.has((START_INDEX[t.color] + t.pos) % 52)) {
     t.usedBoost = true; showFX('⚡ DASH BOOST +3!');
     if (window.WarriorAudio) window.WarriorAudio.playSafeZone();
-    for (let b = 0; b < 3 && t.pos < 55; b++) { t.pos++; renderTokens(); await new Promise(r => setTimeout(r, 260)); }
+    for (let b = 0; b < 3 && t.pos < 55; b++) { if (matchEnded) return; t.pos++; renderTokens(); await new Promise(r => setTimeout(r, 260)); }
   }
   if (t.pos >= 0 && t.pos <= 50) {
     const myAbs = (START_INDEX[t.color] + t.pos) % 52;
