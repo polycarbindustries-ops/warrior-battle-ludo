@@ -413,3 +413,15 @@ Here are concise, actionable notes for designing a fair rewarded ad and coin eco
 *   **Dynamic Ad Pacing:** Trigger ad prompts naturally during "downtime"—such as the post-match results screen or when waiting for a matchmaking lobby—rather than interrupting active gameplay to maintain high retention.
 *   **Incentivize Core Loops, Not P2W:** Ensure ads never buy direct game-winning advantages. Instead, let rewarded ads unlock cosmetic warrior skins, custom dice, or entry tickets to higher-stakes multiplayer boards.
 *   **Cap Capacitors/Offline Limits:** If using time-based passive coin generation, cap accumulation at 8 hours. Require a rewarded ad to "double" offline earnings upon return, driving daily login habits without breaking the base economy.
+
+
+---
+### [2026-12-23 05:41 UTC] Online multiplayer room sync and reconnect handling with Firebase Realtime DB
+
+Here are concise, actionable notes for 'Warrior Battle Ludo' using Firebase Realtime DB on Android/Capacitor:
+
+*   **Atomic Room Creation & Joining:** Use Firebase transactions for room creation and slot assignment to prevent race conditions when multiple players try to join the same lobby simultaneously.
+*   **Heartbeat & Disconnect Triggers:** Implement `.info/connected` combined with `onDisconnect().update()` to automatically flag a player as `offline` or `disconnected` the moment their app loses connection or closes abruptly.
+*   **Graceful Reconnect Window:** Store a `lastActiveTimestamp` and give disconnected players a 30-second grace period (stored in the room node) to resume their session before forfeiting their turn or turning them into an AI.
+*   **Optimized State Sync:** Write game moves to a discrete `/rooms/{roomId}/moves` queue rather than updating the whole board state, using Firebase listeners (`onChildAdded`) to process turns sequentially and avoid payload limits.
+*   **Capacitor Lifecycle Handling:** Listen to Capacitor's `appStateChange` event; when the app goes to the background, pause heavy polling, and upon resuming to the foreground, immediately re-sync local game state with the DB root.
