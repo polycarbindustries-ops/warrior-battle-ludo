@@ -593,3 +593,15 @@ Here are concise, actionable balancing notes for *Warrior Battle Ludo*:
 *   **Shield Tile (1-turn invulnerability):** Restrict Shield duration to the end of the *owner's next turn* (not calendar time) and display a clear glowing aura over the token in the Android viewport so opponents can easily strategize around it.
 *   **Double Roll Tile:** Limit the bonus turn to prevent infinite loops; if a player lands on a Double Roll tile, they only get *one* extra roll, and landing on another Double Roll during the bonus turn yields no further rolls.
 *   **Capacitor Performance & UI:** Keep particle effects for power-ups lightweight (under 15 particles per trigger) to maintain 60 FPS on lower-end Android devices, and use distinct, high-contrast haptic feedback patterns (via Capacitor Haptics) for positive (Dash/Shield) vs. aggressive (Swap) tiles.
+
+
+---
+### [2026-12-23 23:28 UTC] Viral short-form video hooks (Reels/YouTube Shorts) for showcasing Warrior Battle Ludo
+
+Here are concise, actionable viral short-form video hooks for **Warrior Battle Ludo**:
+
+*   **The "Betrayal" Hook (Relatable Emotion):** Start the video mid-game with text overlay: *"Friendships ended over this move."* Show a dramatic capture of a winning piece right at the finish line, followed by your friend's angry reaction or a facepalm sound effect. 
+*   **The "Unexpected Feature" Hook (Curiosity):** Show standard Ludo, then text overlay: *"Wait, my Ludo piece just did WHAT?"* Trigger a special warrior attack/ability animation mid-board to highlight how your game differs from classic Ludo.
+*   **The "1v3 Comeback" Hook (High Stakes):** Start with the player down to their last piece surrounded by enemies. Text: *"Never let them know your next move."* Fast-cut through a lucky dice roll and a triple-kill sequence to win the match. 
+*   **The "Real-Life vs. In-Game" Split Screen (Engagement):** Split the screen horizontally. Top half: Two friends yelling at each other on the couch over phones. Bottom half: Screen recording of the exact in-game combat and rage-capture happening.
+*   **The "Speedrun/Chaos" Hook (Pacing):** Speed up gameplay footage 3x with chaotic sound effects (vine booms, explosions). Text overlay: *"Ludo on absolute steroids. Try not to rage."* End with a direct CTA: *"Download free on Android."*
