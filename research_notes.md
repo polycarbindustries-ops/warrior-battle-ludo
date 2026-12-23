@@ -495,3 +495,11 @@ Here are concise, practical, and actionable notes for *Warrior Battle Ludo*’s 
 *   **Dynamic Ad Rewards:** Scale ad payouts based on player progression and current coin scarcity (e.g., higher coin payouts for higher-tier board entry fees) to keep ads relevant for both casual and power players.
 *   **Dual-Currency Sinks:** Price advanced board entries, character skins, and special dice animations high in soft currency (coins) to create a permanent deficit, ensuring players always have a reason to watch ads or make IAPs.
 *   **Capacitor AdMob Integration:** Use the official `@capacitor-community/admob` plugin. Preload ads in the background during match setup to eliminate loading lag and prevent drop-offs on low-end Android devices.
+
+
+---
+### [2026-12-23 13:52 UTC] Online multiplayer room sync and reconnect handling with Firebase Realtime DB
+
+Here are concise, practical notes for **Warrior Battle Ludo** using Firebase Realtime DB for room sync and reconnect handling:
+
+*   **Heartbeat Ping (Connection State):** Use Firebase `.info/connected` to write a boolean `isOnline` under `/rooms/{roomId}/players/{uid}`. On disconnect, trigger `.onDisconnect().set(false)` so
