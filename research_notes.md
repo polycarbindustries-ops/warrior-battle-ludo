@@ -401,3 +401,15 @@ Here are concise, actionable tips to achieve 60 FPS board rendering and smooth a
 *   **Throttle Touch Events via `requestAnimationFrame`:** Android WebViews can flood the main thread with `touchmove` events. Wrap your touch/click listeners in `requestAnimationFrame` to sync game loop logic and pawn dragging with the device's native refresh rate.
 *   **Eliminate Layout Thrashing:** Read all layout properties (like `getBoundingClientRect()`) *before* writing style changes during token movement loops. Better yet, use pure CSS transitions/animations driven by pre-calculated matrix transforms rather than updating `top`/`left` properties.
 *   **Disable Overscroll & Bounce Effects:** Prevent default Android WebView elastic scrolling and body-level pinch-zooming in your CSS (`overflow: hidden; touch-action: none;`) and Capacitor config. This eliminates jank caused by accidental gesture captures on the game board.
+
+
+---
+### [2026-12-23 04:44 UTC] Fair rewarded ads and coin economy design for casual board games
+
+Here are concise, actionable notes for designing a fair rewarded ad and coin economy for *Warrior Battle Ludo*:
+
+*   **Cap Ad Frequency & Value:** Limit players to 3–5 rewarded ads per day (e.g., for extra dice rolls or revives in "War Mode"). Price each ad reward at roughly 20-30% of a standard match entry fee to prevent inflation while keeping them attractive.
+*   **Tie Economy to Gameplay Progression:** Make coins primarily earnable through winning matches, but use rewarded ads as a safety net. For example, offer a "Mercy Coin" ad bonus only when a player hits zero balance, preventing soft-locks without breaking core progression.
+*   **Dynamic Ad Pacing:** Trigger ad prompts naturally during "downtime"—such as the post-match results screen or when waiting for a matchmaking lobby—rather than interrupting active gameplay to maintain high retention.
+*   **Incentivize Core Loops, Not P2W:** Ensure ads never buy direct game-winning advantages. Instead, let rewarded ads unlock cosmetic warrior skins, custom dice, or entry tickets to higher-stakes multiplayer boards.
+*   **Cap Capacitors/Offline Limits:** If using time-based passive coin generation, cap accumulation at 8 hours. Require a rewarded ad to "double" offline earnings upon return, driving daily login habits without breaking the base economy.
