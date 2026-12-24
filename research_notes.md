@@ -772,3 +772,15 @@ Here are concise, practical notes for designing a fair rewarded ad and coin econ
 *   **Sink Before Source:** Ensure coin sinks (board upgrades, dice skins, emoji unlocks, entry fees for ranked matches) outpace coin generation. Price mid-tier cosmetic items at roughly 3 days of consistent ad viewing.
 *   **Guaranteed Pity Currency:** If a player watches a rewarded ad, guarantee tangible progress (e.g., progression toward a "Lucky Chest"). Never leave ad-watchers empty-handed or subject to random chance for the primary reward.
 *   **Capacitor-Specific Ad Caching:** Use the AdMob Capacitor plugin to preload rewarded ads during gameplay (e.g., while the AI is moving its piece) so the video plays instantly without lagging the Android UI when the user taps "Watch."
+
+
+---
+### [2026-12-24 13:52 UTC] Online multiplayer room sync and reconnect handling with Firebase Realtime DB
+
+Here are concise, actionable notes for implementing room sync and reconnection in *Warrior Battle Ludo* using Firebase Realtime Database:
+
+*   **Use Firebase `onDisconnect()` for Auto-Dropouts:** Attach `onDisconnect().update({ status: 'disconnected', lastSeen: firebase.database.ServerValue.TIMESTAMP })` to the player's node immediately upon joining. This instantly flags them if their app is force-closed or loses connection.
+*   **Implement a 15-Second Reconnect Grace Period:** When a disconnection is detected, pause the turn timer and show a "Player Reconnecting..." banner for 15 seconds. If they reconnect via Capacitor's `AppState` event listener, restore their state; otherwise, boot them or auto-play their turn.
+*   **Debounce Ludo Dice & Move Actions:** Write game moves to a `/rooms/{roomId}/currentAction` node instead of the main state tree. Use transactions or simple atomic writes (`move: { pieceId, to, timestamp }`) to prevent race conditions and ensure strict chronological execution across devices.
+*   **Handle Capacitor Background/Foreground Lifecycle:** Listen to Capacitor's `App.addListener('appStateChange', ({ isActive }))`. When the app goes to the background, ping Firebase to update presence; when it resumes, immediately re-sync the local game state with `/rooms/{roomId}`.
+*   **Keep State Flat and Event-Driven:** Structure your RTDB data cleanly (`/rooms/{id}/players`, `/boardState`, `/turn`). Clients should listen to `.on('value')` at the room level, but debounce UI renders to prevent stuttering on lower-end Android devices during heavy sync bursts.
