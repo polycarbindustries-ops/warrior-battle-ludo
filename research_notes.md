@@ -691,3 +691,15 @@ Here are concise, actionable notes for your HTML5/Capacitor Android game:
 *   **Idempotent Move Queuing:** Push moves to a `/rooms/{roomId}/moves` list using Firebase push IDs. Process moves sequentially using client-side validation paired with a Firebase transaction to prevent double-rolls or desyncs during lag spikes.
 *   **Optimistic UI with Server Timestamping:** Update the local Ludo board instantly on tap, appending `firebase.database.ServerValue.TIMESTAMP` to the move payload. If the server rejects the move due to timeout, rollback the local state silently.
 *   **Aggressive Local Persistence:** Enable `firebase.database().goOffline()` and `goOnline()` explicitly inside Capacitor's pause/resume handlers to force Firebase to flush pending writes and aggressively re-sync state upon regaining an Android network connection.
+
+
+---
+### [2026-12-24 06:50 UTC] Power-up tile balancing (Dash, Swap, Shield, Double Roll) in battle Ludo
+
+Here are concise, actionable balancing notes for **Warrior Battle Ludo**:
+
+*   **Dash Tile (+3 Steps & Re-roll):** Cap usage to 1 per turn and prevent it from triggering an automatic win. If it overshoots the home stretch by $\ge 1$ step, bounce backward to maintain strategic tension.
+*   **Swap Tile (Position Exchange):** Exclude tokens inside "Safe Zones" or the Home Base from being targeted. If the opponent's target token is currently shielded, trigger the shield break instead of executing the swap.
+*   **Shield Tile (1-Turn Invulnerability):** Limit duration strictly to the opponent's immediate next turn. Visually pulse a clear glowing aura on the token so mobile players instantly recognize the protected state.
+*   **Double Roll (Bonus Turn):** Prevent infinite chaining by setting a hard cap of *one* extra turn per activation, even if the player lands on a second Double Roll tile during the bonus move.
+*   **Capacitor Performance & UI:** Keep particle effects lightweight to maintain 60 FPS on low-end Android devices. Add a distinct haptic vibration (using Capacitor Haptics plugin) and floating text for each power-up trigger to ensure clear tactile feedback.
