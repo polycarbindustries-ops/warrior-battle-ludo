@@ -886,3 +886,15 @@ Here are concise, actionable notes for designing a fair rewarded ad and coin eco
 *   **Dual-Currency Sinks (Soft vs. Premium):** Use standard coins for match entry fees and basic pawn skins, and reserve premium currency (gems) for high-roller boards and epic warrior customizations. Never gate core Ludo mechanics behind paywalls.
 *   **Dynamic Match Economy:** Scale coin entry fees and rewards based on the board tier. Implement a small tax (rake) of 5–10% on the pot in multiplayer matches to act as a natural coin sink and prevent hyper-inflation.
 *   **Capacitor-Specific Ad Integration:** Use the official `@capacitor-community/admob` plugin. Preload ads during match setup screens and handle network drops gracefully in offline/poor-connection states so the player’s game flow isn't interrupted or penalized.
+
+
+---
+### [2026-12-24 21:27 UTC] Online multiplayer room sync and reconnect handling with Firebase Realtime DB
+
+Here are concise, practical notes for **Warrior Battle Ludo** using Firebase Realtime DB for room sync and reconnect handling in Capacitor/Android:
+
+*   **Implement an authoritative "Host" state machine:** Route all game actions (dice rolls, piece moves) through the room host in Firebase. Clients write intents to `/rooms/{id}/intents/{userId}`, and the host validates and updates the single source of truth at `/rooms/{id}/gameState`. This prevents race conditions and out-of-sync boards.
+*   **Leverage Firebase `.info/connected` for presence:** Track user online status using `onDisconnect()`. Set `/rooms/{id}/players/{userId}/status` to `"offline"` automatically when the WebSocket drops, and `"online"` upon reconnection.
+*   **Handle Android Lifecycle & Capacitor App states:** Listen to Capacitor's `appStateChange` event. When the app goes to the background or the Android OS pauses the WebView, start a 30-second disconnect grace timer in Firebase. If the user doesn't resume, trigger an AI take-over or forfeit.
+*   **Use local optimistic UI updates with rollback:** For smooth Ludo gameplay, instantly animate local piece moves while simultaneously pushing to Firebase. If Firebase rejects the move (due to a sync conflict), silently snap the piece back to the last valid server state.
+*   **Store minimal transient data with strict cleanup:** Keep only active room state in Realtime DB. Use a Cloud Function triggered by room deletion or game completion to wipe `/rooms/{id}` after 1 hour, keeping database size and Android memory footprint low.
