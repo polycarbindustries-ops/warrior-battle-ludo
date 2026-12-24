@@ -784,3 +784,15 @@ Here are concise, actionable notes for implementing room sync and reconnection i
 *   **Debounce Ludo Dice & Move Actions:** Write game moves to a `/rooms/{roomId}/currentAction` node instead of the main state tree. Use transactions or simple atomic writes (`move: { pieceId, to, timestamp }`) to prevent race conditions and ensure strict chronological execution across devices.
 *   **Handle Capacitor Background/Foreground Lifecycle:** Listen to Capacitor's `App.addListener('appStateChange', ({ isActive }))`. When the app goes to the background, ping Firebase to update presence; when it resumes, immediately re-sync the local game state with `/rooms/{roomId}`.
 *   **Keep State Flat and Event-Driven:** Structure your RTDB data cleanly (`/rooms/{id}/players`, `/boardState`, `/turn`). Clients should listen to `.on('value')` at the room level, but debounce UI renders to prevent stuttering on lower-end Android devices during heavy sync bursts.
+
+
+---
+### [2026-12-24 14:42 UTC] Power-up tile balancing (Dash, Swap, Shield, Double Roll) in battle Ludo
+
+Here are concise, practical balancing notes for **Warrior Battle Ludo**:
+
+*   **Dash Tile (+3 spaces):** Cap movement at the exact entry threshold to prevent overshooting the home zone. If rolled past the goal, bounce backward to maintain high tension without accidental frustration.
+*   **Swap Tile (Switch places with nearest enemy):** Add a 1-turn "vulnerability debuff" to the swapped target so they cannot immediately retaliate, preventing chaotic, unavoidable loop-griefing.
+*   **Shield Tile (Immunity for 1 turn):** Restrict shields to *movement* only; allow captures if the shielded piece is the *aggressor* landing on an enemy, keeping offensive play viable.
+*   **Double Roll Tile (Roll again):** Limit consecutive triggers to a maximum of two extra turns to prevent runaway infinite-turn streaks that stall multiplayer matches.
+*   **Capacitor Performance Tip:** Pool power-up particle/SFX prefabs in memory at app launch to prevent Android frame drops during simultaneous tile triggers.
