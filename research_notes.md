@@ -838,3 +838,15 @@ Here are concise, actionable UI/UX retention hooks inspired by Ludo King, and ho
 *   **Dynamic In-Game Events & Timed Modes**
     *   *Ludo King:* Mostly static classic/rush modes.
     *   *WBL Better Way:* Introduce weekend-only "Boss Raids" or "Double XP/Gold" modifiers visually signaled by glowing UI borders, creating FOMO (Fear Of Missing Out) to drive daily retention.
+
+
+---
+### [2026-12-24 17:34 UTC] Best sound effects, haptics, and dice physics juice for mobile Ludo games
+
+Here are concise, actionable notes for **Warrior Battle Ludo**:
+
+*   **Tactile Haptics (Capacitor Haptics Plugin):** Use distinct vibration profiles for game states. Trigger a light `impact` on token selection, a sharp double-buzz on dice rolls, and a heavy `vibrate` only on captures or winning moves to emphasize combat impact.
+*   **Dice Physics Juice (Matter.js/Cannon.js):** Add visual and auditory anticipation. Play a rapid, ascending wooden-click loop while the 3D dice tumble, culminating in a heavy, echoing *thud* when it settles. Give the board a subtle screen-shake on the final bounce.
+*   **Combat-Themed Audio Layering:** Since it's a *Warrior* Ludo, replace generic board game sounds with thematic ones. Use sword-swoosh sounds for token movement, armor-clank for capturing rival tokens, and a celebratory brass/war-horn sting for getting a token home.
+*   **Instant Audio Feedback (Web Audio API):** Prevent lag on mobile by pre-loading and caching all UI and movement SFX. Ensure zero-latency playback the exact millisecond a user drags a token or taps the roll button. 
+*   **Dynamic Sound/Haptic Toggles:** Implement a persistent, easy-to-reach settings mute button. Automatically fade out background battle tracks if the app loses focus (e.g., phone call or notification) to respect mobile audio etiquette.
