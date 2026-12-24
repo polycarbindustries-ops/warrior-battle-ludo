@@ -736,3 +736,15 @@ Here are concise, actionable UI/UX retention hooks inspired by Ludo King, tailor
 *   **Frictionless Quick Rematches:** Ludo King forces lobby returns. *Do it better:* At the victory/defeat screen, add an instant **"Avenged?"** one-tap rematch button that preserves the exact same opponent and board state, cutting time-to-next-game down to <2 seconds to maximize session length.
 *   **Passive Social/Clan Pressure:** Ludo King relies heavily on Facebook invites. *Do it better:* Introduce asynchronous "Clan Raids" where players contribute daily Ludo wins to a shared health bar of a Boss Monster, displaying a live leaderboard to leverage social obligation and fear of missing out (FOMO).
 *   **Micro-Milestones on the Loading Screen:** Ludo King has dead loading time. *Do it better:* Use Capacitor to cache assets locally, and display a dynamic quest tracker on the loading screen showing progress toward daily retention goals (e.g., *"2/3 wins to unlock Epic Dice"*), priming the player's motivation before the match even starts.
+
+
+---
+### [2026-12-24 09:44 UTC] Best sound effects, haptics, and dice physics juice for mobile Ludo games
+
+Here are concise, actionable notes to juice up *Warrior Battle Ludo* on Android:
+
+*   **Tactile Dice Haptics:** Trigger a sharp, lightweight `light` haptic tick every time the 3D dice bounds off a board edge, culminating in a heavy `medium` impact thud when it settles to build anticipation.
+*   **Juicy Audio Layering:** Pair every token movement with a sliding wooden-block scraping sound, and trigger an aggressive sword-clash or metal-clang SFX the exact moment a warrior captures an enemy piece.
+*   **Over-the-Top Roll Physics:** Crank up rotational velocity and add a slight screen-shake on the final bounce so the physical roll feels weighty and satisfying, not floaty (crucial for quick mobile sessions).
+*   **Capacitor Vibration Fallback:** Use the `@capacitor/haptics` plugin, but wrap calls in a try/catch block to gracefully handle older Android devices that don't support advanced haptic patterns.
+*   **Visual Juice Triggers:** Couple the audio/haptic events with rapid particle bursts (dust for movement, sparks for captures) to make the web-based canvas feel instantly responsive to touch.
