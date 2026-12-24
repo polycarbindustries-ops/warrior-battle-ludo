@@ -679,3 +679,15 @@ Here are concise, actionable notes for **Warrior Battle Ludo**:
 *   **Contextual "Revive" Ads:** Offer a single rewarded ad per match to revive a captured token or roll a guaranteed 6 *only* when the player is losing. This ties the ad value directly to emotion, boosting watch-rates without breaking core balance.
 *   **Offline/Idle Passive Income:** Implement a "Royal Treasury" that fills slowly over 4 hours while the app is closed. Require a 30-second RA claim to double the accumulated offline coins, driving daily retention spikes via Capacitor local notifications.
 *   **Android/AdMob Integration Best Practices:** Use Capacitor’s AdMob plugin to preload the next ad immediately after one is watched. Implement a 3-second fallback reward (granting partial coins) if the network drops to prevent user frustration.
+
+
+---
+### [2026-12-24 05:43 UTC] Online multiplayer room sync and reconnect handling with Firebase Realtime DB
+
+Here are concise, actionable notes for your HTML5/Capacitor Android game:
+
+*   **Atomic State & Presence via `onDisconnect()`:** Use Firebase's `onDisconnect()` to automatically set a player's status to `disconnected` and start a 30-second countdown timer in the room node if the Capacitor app is backgrounded or killed.
+*   **Token-Based App Lifecycle Reconnects:** Listen to Capacitor's `appStateChange` event. When the app resumes, read a locally stored session token to instantly re-authenticate and re-attach the player to their existing room slot without forcing a full login.
+*   **Idempotent Move Queuing:** Push moves to a `/rooms/{roomId}/moves` list using Firebase push IDs. Process moves sequentially using client-side validation paired with a Firebase transaction to prevent double-rolls or desyncs during lag spikes.
+*   **Optimistic UI with Server Timestamping:** Update the local Ludo board instantly on tap, appending `firebase.database.ServerValue.TIMESTAMP` to the move payload. If the server rejects the move due to timeout, rollback the local state silently.
+*   **Aggressive Local Persistence:** Enable `firebase.database().goOffline()` and `goOnline()` explicitly inside Capacitor's pause/resume handlers to force Firebase to flush pending writes and aggressively re-sync state upon regaining an Android network connection.
