@@ -874,3 +874,15 @@ Here are concise, actionable notes for achieving fast 60 FPS board rendering and
 *   **Optimize Asset Rendering:** Use SVG for the Ludo board (crisp scaling, small footprint) and CSS Sprites or WebP for pawns. Never use drop-shadows or heavy CSS filters on the game board during animations.
 *   **Minimize WebView Overhead:** In your Capacitor `capacitor.config.json`, disable overscroll effects (`"android": { "webContentsDebuggingEnabled": false, "overrideUserAgent": ... }`), and ensure the app runs in immersive fullscreen mode to reduce Android UI redraw overhead.
 *   **Use CSS Transitions over JS Animations:** For simple token movements and board rotations, rely on native CSS transitions (`transform` and `opacity`) rather than heavy JavaScript animation libraries, allowing the Android WebView to offload work to the GPU compositor thread.
+
+
+---
+### [2026-12-24 20:30 UTC] Fair rewarded ads and coin economy design for casual board games
+
+Here are concise, actionable notes for designing a fair rewarded ad and coin economy for *Warrior Battle Ludo*:
+
+*   **Cap Ad Frequency & Value:** Limit players to a maximum of 3–5 rewarded ads per day for coin refills. Price them at roughly 30–50% of an average match entry fee to prevent ad fatigue while still offering a meaningful gameplay boost.
+*   **Tie Ads to Core Gameplay Relief:** Instead of random handouts, trigger "Pity Rewarded Ads" only when the player drops below a critical coin threshold (e.g., cannot afford the lowest-tier board entry) or immediately after a brutal loss to fund a "Revive/Revenge Roll."
+*   **Dual-Currency Sinks (Soft vs. Premium):** Use standard coins for match entry fees and basic pawn skins, and reserve premium currency (gems) for high-roller boards and epic warrior customizations. Never gate core Ludo mechanics behind paywalls.
+*   **Dynamic Match Economy:** Scale coin entry fees and rewards based on the board tier. Implement a small tax (rake) of 5–10% on the pot in multiplayer matches to act as a natural coin sink and prevent hyper-inflation.
+*   **Capacitor-Specific Ad Integration:** Use the official `@capacitor-community/admob` plugin. Preload ads during match setup screens and handle network drops gracefully in offline/poor-connection states so the player’s game flow isn't interrupted or penalized.
