@@ -862,3 +862,15 @@ Here are concise, actionable AI heuristics for *Warrior Battle Ludo*:
 *   **Home Run Aggression:** Once a pawn enters the home column, calculate exact-roll distances to lock it in. Boost the priority of pawns closest to the finish line to secure guaranteed points over risky board maneuvers.
 *   **Risk vs. Reward Scoring Function:** Evaluate each legal move with a simple formula: `Score = (Distance_Gained * W1) + (Capture_Bonus * W2) + (Safety_Bonus * W3) - (Danger_Risk * W4)`. Pick the highest-scoring die/pawn combination.
 *   **Staggered Progression (Avoid Clumping):** Discourage moving all pawns together. Penalize clustering multiple pawns on the same tile or within a 6-tile window to avoid mass-captures from a single enemy roll and to maintain board control.
+
+
+---
+### [2026-12-24 19:37 UTC] Fast 60 FPS board rendering and animation tips for Capacitor Android WebView
+
+Here are concise, actionable notes for achieving fast 60 FPS board rendering and animations in your Capacitor Android game:
+
+*   **Force Hardware Acceleration:** Enable GPU rendering in your WebView by applying CSS `transform: translateZ(0)` or `will-change: transform, opacity` exclusively on moving game pieces and dice to keep layers off the CPU.
+*   **Decouple Game Loop from DOM:** Run your game state logic and dice/pawn animations using `requestAnimationFrame`, and batch DOM updates. Avoid layout thrashing by never mixing read/write operations on board elements in the same frame.
+*   **Optimize Asset Rendering:** Use SVG for the Ludo board (crisp scaling, small footprint) and CSS Sprites or WebP for pawns. Never use drop-shadows or heavy CSS filters on the game board during animations.
+*   **Minimize WebView Overhead:** In your Capacitor `capacitor.config.json`, disable overscroll effects (`"android": { "webContentsDebuggingEnabled": false, "overrideUserAgent": ... }`), and ensure the app runs in immersive fullscreen mode to reduce Android UI redraw overhead.
+*   **Use CSS Transitions over JS Animations:** For simple token movements and board rotations, rely on native CSS transitions (`transform` and `opacity`) rather than heavy JavaScript animation libraries, allowing the Android WebView to offload work to the GPU compositor thread.
