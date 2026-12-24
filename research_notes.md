@@ -703,3 +703,24 @@ Here are concise, actionable balancing notes for **Warrior Battle Ludo**:
 *   **Shield Tile (1-Turn Invulnerability):** Limit duration strictly to the opponent's immediate next turn. Visually pulse a clear glowing aura on the token so mobile players instantly recognize the protected state.
 *   **Double Roll (Bonus Turn):** Prevent infinite chaining by setting a hard cap of *one* extra turn per activation, even if the player lands on a second Double Roll tile during the bonus move.
 *   **Capacitor Performance & UI:** Keep particle effects lightweight to maintain 60 FPS on low-end Android devices. Add a distinct haptic vibration (using Capacitor Haptics plugin) and floating text for each power-up trigger to ensure clear tactile feedback.
+
+
+---
+### [2026-12-24 07:58 UTC] Viral short-form video hooks (Reels/YouTube Shorts) for showcasing Warrior Battle Ludo
+
+Here are concise, actionable viral video hooks for *Warrior Battle Ludo*:
+
+*   **The "Betrayal" Hook (Relatable Rage):** 
+    *   *Idea:* Show a screen capture of a player landing on an opponent's safe piece right before the finish line, followed by dramatic "screaming" audio. 
+    *   *Text Overlay:* "Relationships ended over this move 💀" / "Never trust a blue piece."
+*   **The 3-Second Chaos Hook (Visual Spectacle):** 
+    *   *Idea:* Start the video mid-animation of a massive combat clash or power-up activation in the game. Skip any intro logos. 
+    *   *Text Overlay:* "Ludo, but make it *war* ⚔️ (Download free now)"
+*   **The Nostalgia + Upgrade Hook:** 
+    *   *Idea:* Split-screen or quick transition from classic wooden Ludo to *Warrior Battle Ludo*’s animated battle boards. 
+    *   *Text Overlay:* "We fixed Ludo. No more boring rolls."
+*   **The "1v3 Comeback" Narrative:** 
+    *   *Idea:* Fast-forward through a high-stakes clip where the player is cornered by three enemies, rolls a 6, attacks, and wins. 
+    *   *Text Overlay:* "They thought I was dead. Watch this comeback."
+*   **Actionable CTA Strategy:** 
+    *   Keep videos under 12 seconds to force loops. Always pin a comment and use the description: *"Play Warrior Battle Ludo free on Android / Link in bio."*
