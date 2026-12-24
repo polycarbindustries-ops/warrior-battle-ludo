@@ -651,3 +651,19 @@ Here are concise, actionable AI heuristics for *Warrior Battle Ludo*:
 *   **Home Run Efficiency:** Once a token enters the home stretch, calculate the exact dice roll needed to score. Avoid moving tokens past the home column if a smaller exact-roll move can secure a win, minimizing vulnerability at the final threshold.
 *   **Risk-Reward Distance Matrix:** For non-safe tiles, evaluate danger by scanning opponent positions 1 to 6 steps behind the target tile. If multiple enemies can land on the destination, heavily penalize that move unless no alternatives exist.
 *   **Aggression vs. Defense Scaling (Game Phase AI):** Adjust bot weights dynamically based on board state. Early game: prioritize getting tokens out of the yard. Mid-game: maximize captures and blockades. End-game: strictly prioritize shortest-path home runs.
+
+
+---
+### [2026-12-24 03:42 UTC] Fast 60 FPS board rendering and animation tips for Capacitor Android WebView
+
+Here are concise, actionable notes for achieving 60 FPS in your Capacitor Android game:
+
+*   **Force GPU Acceleration:** Apply `transform: translateZ(0)` or `will-change: transform, opacity` to the game board and moving tokens. This promotes DOM elements to their own hardware layers, keeping rendering on the GPU.
+*   **Isolate Canvas or DOM Updates:** Avoid mixing heavy DOM manipulation with animations. If using DOM elements for tokens, animate *only* via CSS `transform` (translations) rather than `top`/`left` to prevent layout thrashing and repaints.
+*   **Optimize WebView Settings:** In your Capacitor `MainActivity.java`, enable hardware acceleration and optimize WebView performance flags:
+    ```java
+    webview.getSettings().setRenderPriority(WebSettings.RenderPriority.HIGH);
+    webview.getSettings().setCacheMode(WebSettings.LOAD_NO_CACHE);
+    ```
+*   **Debounce/Throttle Touch Inputs:** Ludo requires precise taps. Use `requestAnimationFrame` to batch touch/click event handlers so game state updates sync cleanly with the display refresh rate, preventing input lag.
+*   **Minimize Asset Footprint:** Compress board textures to power-of-two dimensions (e.g., 512x512 or 1024x1024) and avoid heavy CSS drop-shadows or blur filters on mobile WebView, which tank frame rates.
