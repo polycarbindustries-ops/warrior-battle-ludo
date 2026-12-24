@@ -796,3 +796,23 @@ Here are concise, practical balancing notes for **Warrior Battle Ludo**:
 *   **Shield Tile (Immunity for 1 turn):** Restrict shields to *movement* only; allow captures if the shielded piece is the *aggressor* landing on an enemy, keeping offensive play viable.
 *   **Double Roll Tile (Roll again):** Limit consecutive triggers to a maximum of two extra turns to prevent runaway infinite-turn streaks that stall multiplayer matches.
 *   **Capacitor Performance Tip:** Pool power-up particle/SFX prefabs in memory at app launch to prevent Android frame drops during simultaneous tile triggers.
+
+
+---
+### [2026-12-24 15:40 UTC] Viral short-form video hooks (Reels/YouTube Shorts) for showcasing Warrior Battle Ludo
+
+Here are concise, actionable short-form video hooks for **Warrior Battle Ludo**:
+
+*   **The "Betrayal/Rage" Hook (Relatable Drama):**
+    *   *Visual:* Split-screen gameplay with a dramatic sound effect. Show a blue piece landing on the player's home run, sending them back to start right before winning.
+    *   *On-screen text:* "Friendship ended in 3… 2… 1…" / "When your best friend is actually Satan."
+*   **The "Unexpected Mechanic" Hook (Curiosity):**
+    *   *Visual:* Highlight a unique combat or special ability feature in the game that standard Ludo doesn't have (e.g., attacking an opponent's piece directly).
+    *   *On-screen text:* "Ludo, but you can actually DESTROY your opponent's pieces."
+*   **The "1v3 Comeback" Hook (High Stakes):**
+    *   *Visual:* Fast-forward through a tense endgame where the player is surrounded by 3 enemy pieces, rolls the exact number needed, and wins.
+    *   *On-screen text:* "Never let them know your next move. 1% chance comeback."
+*   **The "Nostalgia vs. Upgrade" Hook (Targeting Gamers):**
+    *   *Visual:* Quick flash of a classic wooden Ludo board, transitioning instantly into the slick, action-packed Warrior Battle Ludo UI.
+    *   *On-screen text:* "We fixed Ludo. You're welcome."
+*   **Actionable Production Tip:** Keep videos under 7 seconds, use trending fast-paced audio, and end with a clear CTA on screen: *"Download free on Android / Play Warrior Battle Ludo now."*
