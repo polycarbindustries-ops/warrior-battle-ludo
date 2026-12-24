@@ -639,3 +639,15 @@ Here are concise, actionable notes for *Warrior Battle Ludo* on Android:
 *   **Juicy Token Movement:** When a token moves, play a rapid sequence of pitched-up wooden ticks. On landing, trigger a screen shake (CSS transform translate) combined with a light haptic tap (`HapticFeedback.impact({ style: 'light' })`) to make every step feel impactful.
 *   **Dynamic Victory/Defeat Cues:** When a player is safe or captures an opponent, trigger particle bursts (CSS/Canvas) paired with a high-energy sound effect. For six-rolls and bonus turns, use a distinct, rewarding chime to build dopamine loops.
 *   **Mute & Performance Fallbacks:** Always provide instant toggle switches for Sound and Haptics in the settings menu. Wrap Capacitor haptics in a `try/catch` block to gracefully fail on low-end Android devices that don't support advanced vibration actuators.
+
+
+---
+### [2026-12-24 02:43 UTC] Smart AI bot heuristics for Ludo (capture priority, safe tiles, home run)
+
+Here are concise, actionable AI heuristics for *Warrior Battle Ludo*:
+
+*   **Capture Priority (High Weight):** Assign the highest score to moves that capture enemy tokens, especially if they are close to home or in high-traffic zones. Factor in the distance setback: capturing an enemy grants an extra turn and resets their progress completely.
+*   **Safe Tile Clustering:** Prioritize moving tokens onto global safe zones (stars/globes) or stacking two own tokens to form a blockader pair. If a safe move is available, discount risky exposes unless a capture is guaranteed.
+*   **Home Run Efficiency:** Once a token enters the home stretch, calculate the exact dice roll needed to score. Avoid moving tokens past the home column if a smaller exact-roll move can secure a win, minimizing vulnerability at the final threshold.
+*   **Risk-Reward Distance Matrix:** For non-safe tiles, evaluate danger by scanning opponent positions 1 to 6 steps behind the target tile. If multiple enemies can land on the destination, heavily penalize that move unless no alternatives exist.
+*   **Aggression vs. Defense Scaling (Game Phase AI):** Adjust bot weights dynamically based on board state. Early game: prioritize getting tokens out of the yard. Mid-game: maximize captures and blockades. End-game: strictly prioritize shortest-path home runs.
