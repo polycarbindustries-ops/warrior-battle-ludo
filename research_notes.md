@@ -898,3 +898,15 @@ Here are concise, practical notes for **Warrior Battle Ludo** using Firebase Rea
 *   **Handle Android Lifecycle & Capacitor App states:** Listen to Capacitor's `appStateChange` event. When the app goes to the background or the Android OS pauses the WebView, start a 30-second disconnect grace timer in Firebase. If the user doesn't resume, trigger an AI take-over or forfeit.
 *   **Use local optimistic UI updates with rollback:** For smooth Ludo gameplay, instantly animate local piece moves while simultaneously pushing to Firebase. If Firebase rejects the move (due to a sync conflict), silently snap the piece back to the last valid server state.
 *   **Store minimal transient data with strict cleanup:** Keep only active room state in Realtime DB. Use a Cloud Function triggered by room deletion or game completion to wipe `/rooms/{id}` after 1 hour, keeping database size and Android memory footprint low.
+
+
+---
+### [2026-12-24 22:30 UTC] Power-up tile balancing (Dash, Swap, Shield, Double Roll) in battle Ludo
+
+Here are concise, actionable balance notes for **Warrior Battle Ludo**:
+
+*   **Dash Tile (+3 spaces):** Add a "Collision Check" script—if landing on an enemy pawn, trigger an automatic combat duel instead of a simple capture to maintain the "battle" theme.
+*   **Swap Tile (Exchange places):** Restrict usage so it *cannot* swap pawns currently inside the Home Stretch or Safe Zones, preventing frustration-heavy, RNG-reliant late-game wipes.
+*   **Shield Tile (1-turn invulnerability):** Implement a visual bubble/aura over the pawn; code it to absorb the *next* hostile attack or capture attempt, then immediately break.
+*   **Double Roll (Bonus turn):** Cap consecutive triggers at a maximum of two per player turn to prevent runaway infinite-turn loops from ruining game pacing.
+*   **Capacitor Performance Tip:** Pool these tile particle effects (shields, dashes) in memory on boot to avoid garbage collection lag spikes during fast-paced Android matches.
