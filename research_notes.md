@@ -667,3 +667,15 @@ Here are concise, actionable notes for achieving 60 FPS in your Capacitor Androi
     ```
 *   **Debounce/Throttle Touch Inputs:** Ludo requires precise taps. Use `requestAnimationFrame` to batch touch/click event handlers so game state updates sync cleanly with the display refresh rate, preventing input lag.
 *   **Minimize Asset Footprint:** Compress board textures to power-of-two dimensions (e.g., 512x512 or 1024x1024) and avoid heavy CSS drop-shadows or blur filters on mobile WebView, which tank frame rates.
+
+
+---
+### [2026-12-24 04:45 UTC] Fair rewarded ads and coin economy design for casual board games
+
+Here are concise, actionable notes for **Warrior Battle Ludo**:
+
+*   **Cap Controlled Payouts (Prevent Inflation):** Cap daily rewarded ad (RA) views at 5 per player. Base payouts on standard match entry fees (e.g., 1 RA = 1x base entry coin cost), ensuring ads never outpace natural sink drains.
+*   **Implement High-Value Utility Sinks:** Force coin circulation by tying currency to non-pay-to-win progression. Use coins for cosmetic dice skins, custom warrior tokens, and entry fees to high-stakes "Warrior Arena" modes.
+*   **Contextual "Revive" Ads:** Offer a single rewarded ad per match to revive a captured token or roll a guaranteed 6 *only* when the player is losing. This ties the ad value directly to emotion, boosting watch-rates without breaking core balance.
+*   **Offline/Idle Passive Income:** Implement a "Royal Treasury" that fills slowly over 4 hours while the app is closed. Require a 30-second RA claim to double the accumulated offline coins, driving daily retention spikes via Capacitor local notifications.
+*   **Android/AdMob Integration Best Practices:** Use Capacitor’s AdMob plugin to preload the next ad immediately after one is watched. Implement a 3-second fallback reward (granting partial coins) if the network drops to prevent user frustration.
