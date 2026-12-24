@@ -850,3 +850,15 @@ Here are concise, actionable notes for **Warrior Battle Ludo**:
 *   **Combat-Themed Audio Layering:** Since it's a *Warrior* Ludo, replace generic board game sounds with thematic ones. Use sword-swoosh sounds for token movement, armor-clank for capturing rival tokens, and a celebratory brass/war-horn sting for getting a token home.
 *   **Instant Audio Feedback (Web Audio API):** Prevent lag on mobile by pre-loading and caching all UI and movement SFX. Ensure zero-latency playback the exact millisecond a user drags a token or taps the roll button. 
 *   **Dynamic Sound/Haptic Toggles:** Implement a persistent, easy-to-reach settings mute button. Automatically fade out background battle tracks if the app loses focus (e.g., phone call or notification) to respect mobile audio etiquette.
+
+
+---
+### [2026-12-24 18:34 UTC] Smart AI bot heuristics for Ludo (capture priority, safe tiles, home run)
+
+Here are concise, actionable AI heuristics for *Warrior Battle Ludo*:
+
+*   **Capture Priority (High Weight):** Assign maximum score to moves that capture opponent pawns, especially if it sends them back to the base and advances your pawn closer to home. Suppress capture if it unnecessarily exposes your only safe anchor.
+*   **Safe Tile Clustering:** Prioritize moving pawns onto star/globe safe tiles. If multiple pawns can reach safety, prefer the one lagging behind or the one currently exposed in the opponent's high-threat zone (within 6 steps of an enemy).
+*   **Home Run Aggression:** Once a pawn enters the home column, calculate exact-roll distances to lock it in. Boost the priority of pawns closest to the finish line to secure guaranteed points over risky board maneuvers.
+*   **Risk vs. Reward Scoring Function:** Evaluate each legal move with a simple formula: `Score = (Distance_Gained * W1) + (Capture_Bonus * W2) + (Safety_Bonus * W3) - (Danger_Risk * W4)`. Pick the highest-scoring die/pawn combination.
+*   **Staggered Progression (Avoid Clumping):** Discourage moving all pawns together. Penalize clustering multiple pawns on the same tile or within a 6-tile window to avoid mass-captures from a single enemy roll and to maintain board control.
