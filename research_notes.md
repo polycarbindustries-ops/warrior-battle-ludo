@@ -748,3 +748,15 @@ Here are concise, actionable notes to juice up *Warrior Battle Ludo* on Android:
 *   **Over-the-Top Roll Physics:** Crank up rotational velocity and add a slight screen-shake on the final bounce so the physical roll feels weighty and satisfying, not floaty (crucial for quick mobile sessions).
 *   **Capacitor Vibration Fallback:** Use the `@capacitor/haptics` plugin, but wrap calls in a try/catch block to gracefully handle older Android devices that don't support advanced haptic patterns.
 *   **Visual Juice Triggers:** Couple the audio/haptic events with rapid particle bursts (dust for movement, sparks for captures) to make the web-based canvas feel instantly responsive to touch.
+
+
+---
+### [2026-12-24 10:45 UTC] Smart AI bot heuristics for Ludo (capture priority, safe tiles, home run)
+
+Here are concise, actionable AI heuristics for your Ludo bot in **'Warrior Battle Ludo'**:
+
+*   **Prioritize Captures (Greedy Heuristic):** Scan valid moves for any token that can land on an opponent's exact tile. If a capture exists, assign it a massive weight boost (e.g., +100 score) to encourage aggressive play and set the opponent back.
+*   **Prioritize Home Run Entries:** If a token is within 6 steps of the Home path, heavily weight moving it in (+80 score). Finishing tokens removes liability and wins the game; prevent the AI from endlessly overshooting with unneeded loops.
+*   **Safe Tile Valorization (Defensive Weighting):** Award a moderate score boost (+40) for landing on designated Star/Globe safe tiles. If multiple tokens can move, heavily penalize moves that leave a token exposed 1–6 steps behind an active opponent token.
+*   **Progress vs. Stagnation (The "Spread" Rule):** Avoid clustering all tokens on the same tile (unless forming a block, if your rules allow). Score candidate moves based on *total board advancement* (distance from start) so the AI actively races toward the finish.
+*   **Base Spawn Trigger:** If a 6 is rolled, prioritize spawning a new token from the yard only if there isn't an immediate threat to the spawn tile, or if the board currently has zero active tokens. Otherwise, weigh advancing an existing board token to maintain field presence.
