@@ -910,3 +910,22 @@ Here are concise, actionable balance notes for **Warrior Battle Ludo**:
 *   **Shield Tile (1-turn invulnerability):** Implement a visual bubble/aura over the pawn; code it to absorb the *next* hostile attack or capture attempt, then immediately break.
 *   **Double Roll (Bonus turn):** Cap consecutive triggers at a maximum of two per player turn to prevent runaway infinite-turn loops from ruining game pacing.
 *   **Capacitor Performance Tip:** Pool these tile particle effects (shields, dashes) in memory on boot to avoid garbage collection lag spikes during fast-paced Android matches.
+
+
+---
+### [2026-12-24 23:30 UTC] Viral short-form video hooks (Reels/YouTube Shorts) for showcasing Warrior Battle Ludo
+
+Here are concise, actionable short-form video hooks for **Warrior Battle Ludo**:
+
+*   **The "Betrayal/Rage" Hook (Relatable Drama):** 
+    *   *Idea:* Show a split-screen or POV of someone playing. Capture the exact moment their friend captures their winning piece right before home. 
+    *   *Text overlay:* "Friendships have ended over this game." / *Action:* Zoom in on the frustrated face, then flash the game's chaotic combat animation.
+*   **The "Action vs. Classic" Hook (Visual Contrast):**
+    *   *Idea:* Start with standard, boring Ludo gameplay for 2 seconds. Suddenly, slash it away with a sword transition into *Warrior Battle Ludo* where characters fight on the board.
+    *   *Text overlay:* "Regular Ludo is boring. Try Ludo with COMBAT."
+*   **The "1v3 Clutch" Hook (Hero Moment):**
+    *   *Idea:* Fast-forward gameplay where the player is down to their last warrior surrounded by enemies, rolls the exact number needed, triggers a special attack, and wipes out all 3 opponents to win.
+    *   *Text overlay:* "How I clutched a 1v3 in Ludo."
+*   **The "Did You Know?" Mechanic Hook:**
+    *   *Idea:* Highlight a unique game mechanic immediately in the first 1.5 seconds (e.g., "Can your Ludo piece use a fireball?"). Show the animation playing out on a standard Ludo board.
+    *   *Text overlay:* "Ludo just got an upgrade."
