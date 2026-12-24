@@ -760,3 +760,15 @@ Here are concise, actionable AI heuristics for your Ludo bot in **'Warrior Battl
 *   **Safe Tile Valorization (Defensive Weighting):** Award a moderate score boost (+40) for landing on designated Star/Globe safe tiles. If multiple tokens can move, heavily penalize moves that leave a token exposed 1–6 steps behind an active opponent token.
 *   **Progress vs. Stagnation (The "Spread" Rule):** Avoid clustering all tokens on the same tile (unless forming a block, if your rules allow). Score candidate moves based on *total board advancement* (distance from start) so the AI actively races toward the finish.
 *   **Base Spawn Trigger:** If a 6 is rolled, prioritize spawning a new token from the yard only if there isn't an immediate threat to the spawn tile, or if the board currently has zero active tokens. Otherwise, weigh advancing an existing board token to maintain field presence.
+
+
+---
+### [2026-12-24 12:44 UTC] Fair rewarded ads and coin economy design for casual board games
+
+Here are concise, practical notes for designing a fair rewarded ad and coin economy for *Warrior Battle Ludo*:
+
+*   **Cap Daily Ad Rewards:** Limit players to 3–5 rewarded ads per day for currency (e.g., 500 gold per ad). This prevents economy inflation, protects your eCPM, and maintains value for in-app purchases (IAPs).
+*   **Contextual Ad Triggers:** Offer ad-based revives *only* when a player loses a high-stakes match on the final home stretch, or offer a 2x multiplier immediately after winning. Never force ads on a loss streak.
+*   **Sink Before Source:** Ensure coin sinks (board upgrades, dice skins, emoji unlocks, entry fees for ranked matches) outpace coin generation. Price mid-tier cosmetic items at roughly 3 days of consistent ad viewing.
+*   **Guaranteed Pity Currency:** If a player watches a rewarded ad, guarantee tangible progress (e.g., progression toward a "Lucky Chest"). Never leave ad-watchers empty-handed or subject to random chance for the primary reward.
+*   **Capacitor-Specific Ad Caching:** Use the AdMob Capacitor plugin to preload rewarded ads during gameplay (e.g., while the AI is moving its piece) so the video plays instantly without lagging the Android UI when the user taps "Watch."
