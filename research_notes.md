@@ -1191,3 +1191,18 @@ Here are concise, actionable notes for *Warrior Battle Ludo*:
 *   **Visual & Audio "Juice" Synergy:** Implement screen shake (via CSS/JS transform) paired with a low bass thud whenever a warrior is sent back to base or a six is rolled, making high-stakes moments feel visceral on mobile.
 *   **Spatial Turn Cues:** Play a rising, energetic chime when the turn switches to the player, paired with a persistent subtle ticking sound only when the turn timer is running low to drive urgency.
 *   **Audio/Haptic Toggle Persistence:** Use the Capacitor Preferences plugin to instantly save SFX and Haptic toggle states locally, ensuring player preferences persist across app restarts without lag.
+
+
+---
+### [2026-12-25 18:35 UTC] Smart AI bot heuristics for Ludo (capture priority, safe tiles, home run)
+
+Here are concise, practical heuristics for your Ludo AI bot, optimized for performance in HTML5/Capacitor:
+
+*   **Capture Priority (Aggression Score):** Assign a high heuristic weight to moves that capture opponent tokens. If a bot token can land on an exact opponent tile (unless it's a designated Star/Safe zone), force this move to reset enemy progress and gain an extra turn.
+*   **Safe Tile & Star Camping:** Prioritize moving tokens onto Globe (safe) tiles or Star jumps. Calculate risk vs. reward: if a token is vulnerable within 1-6 steps of an enemy, prioritize moving it to safety over advancing a safer token further back.
+*   **Home Run & Clustering Defense:** When entering the home stretch, prioritize exact-count rolls to finish tokens. If multiple friendly tokens can stack on the same tile (if your rules allow) or form a defensive "blockade" ahead of enemy spawns, favor that formation.
+*   **Risk Mitigation (Distance Matrix):** Before moving, scan the board for enemy tokens 1 to 6 tiles behind your candidate token. If a threat exists, calculate the probability of the enemy rolling that exact number and heavily penalize leaving that token exposed.
+*   **Tie-Breaker Hierarchy:** When multiple tokens have equal heuristic scores, use a deterministic fallback: 
+    1. Capture an enemy.
+    2. Move a token closest to the Home stretch.
+    3. Bring a new token out of the Yard (if a 6 was rolled and safety permits).
