@@ -1218,3 +1218,15 @@ Here are concise, actionable notes for achieving fast 60 FPS board rendering and
 *   **Optimize CSS Transitions & RequestAnimationFrame:** Drive all pawn movement and dice roll animations using JavaScript's `requestAnimationFrame` for smooth interpolation, or lightweight CSS transitions tied to GPU-accelerated transforms. Avoid heavy jQuery or third-party animation libraries.
 *   **Cap Device Pixel Ratio (DPR):** Prevent high-resolution Android screens from tanking performance by capping the canvas resolution: `const dpr = Math.min(window.devicePixelRatio, 2);`. This avoids rendering unnecessary pixels on ultra-HD mobile displays.
 *   **Tune Capacitor WebView Settings:** In your `capacitor.config.json`, ensure hardware acceleration is active and avoid heavy background plugins during gameplay. Test strictly on lower-end Android test devices (e.g., Moto G series) rather than high-end development phones.
+
+
+---
+### [2026-12-25 20:29 UTC] Fair rewarded ads and coin economy design for casual board games
+
+Here are concise, actionable notes for **Warrior Battle Ludo**:
+
+*   **Cap Capped Daily Ad-Views:** Limit rewarded video ads to 5 per player per day. This protects your eCPM, prevents economic inflation, and keeps the in-game currency scarce enough to retain its perceived value.
+*   **Contextual Currency Sinks:** Tie coin spending directly to gameplay (e.g., re-rolling a bad dice throw for 50 coins, buying consumable "Warrior Shields," or paying an entry fee for high-stakes tables). Never let players hoard millions for free.
+*   **Loss-Mitigation Rewarded Ads:** Offer a rewarded ad *only* when a player loses a match closely, giving them a "Second Chance" spin or a 50% coin refund. This turns frustration into high-intent ad engagement without breaking core mechanics.
+*   **Tiered Ad Payouts:** Scale ad rewards based on player progression (e.g., Arena 1 grants 100 coins per ad; Arena 5 grants 500). This keeps ads relevant as match stakes rise in higher levels.
+*   **Capacitor AdMob/MAX Integration:** Use `cordova-plugin-admob-free` or the official Capacitor plugin to preload ads during gameplay loops. Show a custom loading spinner for <1 second to ensure seamless reward delivery and prevent crash-loops on low-end Android devices.
