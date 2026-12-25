@@ -1106,3 +1106,15 @@ Here are concise, practical, and actionable notes for designing fair rewarded ad
 *   **Dynamic Coin Sinks:** Introduce recurring coin drains to prevent hoarding among active players. Charge small entry fees for competitive match rooms, and offer cosmetic unlocks (e.g., custom warrior tokens, dice skins, or board themes) as the primary long-term goal for earned coins.
 *   **Integrate Capacitor Ad Plugins Gracefully:** Use the official `@capacitor-community/admob` plugin with pre-loaded ad states. Implement a fallback UI or offline message if the ad fails to load, ensuring players never lose their earned reward due to connectivity drops.
 *   **Transparent Value Proposition:** Clearly state the reward before the ad triggers (e.g., "Watch to earn +500 Gold"). Respect the player's time by keeping video lengths under 30 seconds and ensuring the close/reward callback is instantaneous.
+
+
+---
+### [2026-12-25 13:47 UTC] Online multiplayer room sync and reconnect handling with Firebase Realtime DB
+
+Here are concise, actionable notes for your HTML5/Capacitor Android game:
+
+*   **Atomic State & Presence via `onDisconnect()`:** Use Firebase's `onDisconnect()` to automatically set a player's status to `offline` and trigger a 30-second grace-period timer if the app is backgrounded or killed.
+*   **Capacitor Lifecycle Integration:** Listen to `App.addListener('appStateChange')` in Capacitor. When the app goes to the background, pause heavy polling and start a local reconnect countdown; on resume, immediately re-establish the Firebase connection and fetch delta updates.
+*   **Room State Machine in RTDB:** Structure rooms with explicit states (`waiting`, `playing`, `paused`, `finished`). Store a `lastActiveTimestamp` for each player; if a player's timestamp is stale by >5s, prompt other players with a "Waiting for [Name]..." overlay.
+*   **Idempotent Move Queue:** Implement an array-based move queue in the room node (`/rooms/{id}/moves`). Instead of trusting direct board states, append actions with client timestamps and process them sequentially to prevent desyncs after reconnects.
+*   **Local State Caching:** Use LocalStorage/IndexedDB to cache the current `roomId`, `playerId`, and last processed move index. If Android kills the WebView in the background, the app can silently rejoin the exact room state upon cold start.
