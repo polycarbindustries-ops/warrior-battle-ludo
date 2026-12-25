@@ -1206,3 +1206,15 @@ Here are concise, practical heuristics for your Ludo AI bot, optimized for perfo
     1. Capture an enemy.
     2. Move a token closest to the Home stretch.
     3. Bring a new token out of the Yard (if a 6 was rolled and safety permits).
+
+
+---
+### [2026-12-25 19:37 UTC] Fast 60 FPS board rendering and animation tips for Capacitor Android WebView
+
+Here are concise, actionable notes for achieving fast 60 FPS board rendering and animations in your Capacitor Android game:
+
+*   **Force Hardware Acceleration:** Enable GPU rendering in your WebView by applying CSS `transform: translateZ(0)` or `will-change: transform, opacity` exclusively to moving game pieces and dice. Never animate layout properties like `width`, `height`, `top`, or `left`.
+*   **Offload Board to HTML5 Canvas:** Render the static Ludo board (grid, paths, home bases) onto a single `Canvas 2D` (or WebGL) context instead of using heavy DOM elements. Only render active, moving pawns as separate DOM nodes or layered canvas sprites to minimize the DOM tree size.
+*   **Optimize CSS Transitions & RequestAnimationFrame:** Drive all pawn movement and dice roll animations using JavaScript's `requestAnimationFrame` for smooth interpolation, or lightweight CSS transitions tied to GPU-accelerated transforms. Avoid heavy jQuery or third-party animation libraries.
+*   **Cap Device Pixel Ratio (DPR):** Prevent high-resolution Android screens from tanking performance by capping the canvas resolution: `const dpr = Math.min(window.devicePixelRatio, 2);`. This avoids rendering unnecessary pixels on ultra-HD mobile displays.
+*   **Tune Capacitor WebView Settings:** In your `capacitor.config.json`, ensure hardware acceleration is active and avoid heavy background plugins during gameplay. Test strictly on lower-end Android test devices (e.g., Moto G series) rather than high-end development phones.
