@@ -1179,3 +1179,15 @@ Here are concise, actionable UI/UX retention hooks inspired by Ludo King, tailor
 *   **Progressive Visual Flexing (Lobby Profile):**
     *   *Ludo King:* Simple avatar frames.
     *   *Warrior Battle Ludo:* Allow players to showcase their equipped warrior weapons, skin rarity, and win streaks directly on the matchmaking screen to drive status-based retention.
+
+
+---
+### [2026-12-25 17:30 UTC] Best sound effects, haptics, and dice physics juice for mobile Ludo games
+
+Here are concise, actionable notes for *Warrior Battle Ludo*:
+
+*   **Tactile Dice Physics & Haptics:** Use Capacitor's Haptics plugin to fire a light `impact` tick on every board collision during the roll, culminating in a heavy `notification` thump when the dice stops. Give the 3D dice dynamic weight so high-velocity swipes bounce realistically off the board edges.
+*   **Juicy Combat & Capture Audio:** Layer audio for warrior moves—a distinct wooden "clack" for stepping on safe tiles, and a sharp sword-slash or metal impact sound instantly triggered when capturing an enemy token.
+*   **Visual & Audio "Juice" Synergy:** Implement screen shake (via CSS/JS transform) paired with a low bass thud whenever a warrior is sent back to base or a six is rolled, making high-stakes moments feel visceral on mobile.
+*   **Spatial Turn Cues:** Play a rising, energetic chime when the turn switches to the player, paired with a persistent subtle ticking sound only when the turn timer is running low to drive urgency.
+*   **Audio/Haptic Toggle Persistence:** Use the Capacitor Preferences plugin to instantly save SFX and Haptic toggle states locally, ensuring player preferences persist across app restarts without lag.
