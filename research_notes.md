@@ -1094,3 +1094,15 @@ Here are concise, actionable notes for achieving 60 FPS in your Capacitor Androi
 *   **Throttle Touch/Pointer Events:** Android WebViews can flood the event loop with `touchmove` events. Wrap your touch listeners in a `requestAnimationFrame` throttle to process inputs strictly once per frame, preventing main-thread jank.
 *   **Use CSS Transitions over JS Loops:** For token movements, use CSS `transition` or Web Animations API (WAAPI) instead of JavaScript `setInterval`/`requestAnimationFrame` loops. Browser engines optimize CSS animations natively on the compositor thread.
 *   **Disable Overscroll and Tap Delays:** Eliminate mobile browser latency and rubber-banding by adding `<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">` and the CSS rule `touch-action: manipulation;` globally.
+
+
+---
+### [2026-12-25 12:39 UTC] Fair rewarded ads and coin economy design for casual board games
+
+Here are concise, practical, and actionable notes for designing fair rewarded ads and a balanced coin economy in *Warrior Battle Ludo*:
+
+*   **Cap Daily Ad Earnings:** Limit players to 3–5 rewarded ads per day for coins. This prevents currency inflation, protects your eCPM, and keeps the in-game economy stable while encouraging steady, daily retention.
+*   **Tie Ads to Core Progression, Not Paywalls:** Never lock basic gameplay behind ads. Instead, offer rewarded ads for "convenience and recovery"—such as doubling match win rewards, rerolling a bad dice roll once per game, or claiming a daily login bonus multiplier.
+*   **Dynamic Coin Sinks:** Introduce recurring coin drains to prevent hoarding among active players. Charge small entry fees for competitive match rooms, and offer cosmetic unlocks (e.g., custom warrior tokens, dice skins, or board themes) as the primary long-term goal for earned coins.
+*   **Integrate Capacitor Ad Plugins Gracefully:** Use the official `@capacitor-community/admob` plugin with pre-loaded ad states. Implement a fallback UI or offline message if the ad fails to load, ensuring players never lose their earned reward due to connectivity drops.
+*   **Transparent Value Proposition:** Clearly state the reward before the ad triggers (e.g., "Watch to earn +500 Gold"). Respect the player's time by keeping video lengths under 30 seconds and ensuring the close/reward callback is instantaneous.
