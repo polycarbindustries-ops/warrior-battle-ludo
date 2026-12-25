@@ -1082,3 +1082,15 @@ Here are concise, actionable AI heuristics for your Ludo bot in Capacitor:
 *   **Home Run & Stacking Optimization:** Once a token enters the home stretch, prioritize moving it toward the goal to lock in points. If multiple tokens are safe, stack them behind each other to create defensive blockades (if your rules allow) or spread them out to hedge against bad dice rolls.
 *   **Aggressive vs. Defensive Personality Toggles:** Give the bot a simple state machine based on game position. If losing, increase the "risk/capture" weight to chase opponents aggressively; if winning, prioritize "home run" safety moves to run out the clock.
 *   **Min-Max Lookahead (1-Ply):** In your game loop, have the AI evaluate all legal moves for the current dice roll, score each outcome (Capture = +50, Safe Tile = +20, Progress = +5 per tile, Exposed to Capture = -30), and execute the highest-scoring move instantly to keep CPU overhead low for mobile.
+
+
+---
+### [2026-12-25 11:33 UTC] Fast 60 FPS board rendering and animation tips for Capacitor Android WebView
+
+Here are concise, actionable notes for achieving 60 FPS in your Capacitor Android game:
+
+*   **Force GPU Acceleration via CSS:** Force layers onto the GPU to avoid CPU-bound layout recalculations during animations. Apply `transform: translateZ(0);` or `will-change: transform, opacity;` to all moving game pieces and the board wrapper.
+*   **Isolate the Board in a Separate Layer:** Render the static Ludo board background once as an HTML5 Canvas or a flat SVG image, and move only the interactive tokens in a separate DOM/Canvas overlay above it. 
+*   **Throttle Touch/Pointer Events:** Android WebViews can flood the event loop with `touchmove` events. Wrap your touch listeners in a `requestAnimationFrame` throttle to process inputs strictly once per frame, preventing main-thread jank.
+*   **Use CSS Transitions over JS Loops:** For token movements, use CSS `transition` or Web Animations API (WAAPI) instead of JavaScript `setInterval`/`requestAnimationFrame` loops. Browser engines optimize CSS animations natively on the compositor thread.
+*   **Disable Overscroll and Tap Delays:** Eliminate mobile browser latency and rubber-banding by adding `<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">` and the CSS rule `touch-action: manipulation;` globally.
