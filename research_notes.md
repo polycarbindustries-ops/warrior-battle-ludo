@@ -963,3 +963,15 @@ Here are concise, actionable notes for *Warrior Battle Ludo* on Android:
 *   **Spring-Mass Dice Physics:** Implement a lightweight 2D physics engine (like Matter.js) for the dice roll. Give the dice high angular velocity, bouncy restitution (0.6), and screen-shake on the final collision to sell weight and randomness.
 *   **Predictive Path Juice:** When a player selects a token, highlight their exact path with a pulsing neon glow and play a rising pitch scale (Do-Re-Mi) matching the steps, turning standard movement into a rewarding rhythm.
 *   **Turn-Timer Urgency Audio:** If a player has 5 seconds left, play a low-latency ticking sound paired with a subtle, repeating heartbeat haptic pulse to force engagement without annoying them.
+
+
+---
+### [2026-12-25 02:43 UTC] Smart AI bot heuristics for Ludo (capture priority, safe tiles, home run)
+
+Here are concise, actionable AI heuristics for your Ludo bot:
+
+*   **Prioritize Captures (Kill-First Rule):** Assign the highest score to any move that knocks an opponent back to base. If a bot token is within 1–6 steps of an enemy on a standard tile, force that move unless a game-winning home run is available.
+*   **Safe Tile Hoarding:** Value non-star, non-global-safe tiles (like colored starting squares) as high-priority resting spots. If multiple tokens can move the same distance, prioritize landing on or moving safely past star/globe tiles.
+*   **Home Run Aggression:** Once a token enters the home column, prioritize advancing it over all other moves to secure guaranteed points, as home column tiles cannot be attacked.
+*   **Risk/Reward Distance Scoring:** For non-capture moves, evaluate each legal move using a simple formula: `Score = (Distance advanced towards home) - (Risk factor if landing on an exposed tile within 6 steps of an enemy)`.
+*   **Spread vs. Stack Strategy:** If the bot has multiple tokens, keep at least one token "sandbagged" near the start to act as a blocker/hunter, while advancing the leader token aggressively toward the home stretch.
