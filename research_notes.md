@@ -1239,3 +1239,15 @@ Here are concise, actionable notes for implementing room sync and reconnect hand
 
 *   **Establish Presence with `onDisconnect()`:** Use FRTB’s built-in `onDisconnect()` to instantly set a player’s status to `offline` and record a timestamp when the app loses connection or the user force-closes it.
 *   **Implement a 15-Second Grace Period:** When a player disconnects, start a server-side or remaining-player countdown (e.g., 15 seconds). Pause
+
+
+---
+### [2026-12-25 22:31 UTC] Power-up tile balancing (Dash, Swap, Shield, Double Roll) in battle Ludo
+
+Here are concise, actionable balance notes for **Warrior Battle Ludo**:
+
+*   **Implement Dynamic Spawning (Risk vs. Reward):** Scale power-up spawn rates based on board position—higher rates in high-risk zones (middle tracks/home stretch) and lower rates in the safe zone to discourage camping.
+*   **Cap Dash Range & Add Overrun Logic:** Restrict Dash to a fixed 3–6 spaces. If a Dash ends on an occupied enemy tile, trigger an automatic capture; otherwise, apply a 1-turn movement debuff to prevent hyper-mobility exploits.
+*   **Balance Swap with Positional Restrictions:** Prevent the Swap power-up from working if the target is inside the home safety zone or already shielded, ensuring it remains a tactical counter-attack rather than a guaranteed win condition.
+*   **Introduce Shield Durability & Decay:** Make Shields absorb *one* hostile interaction (capture or negative effect) OR last for a maximum of 2 turns, whichever comes first, preventing players from stalling the game.
+*   **Gated Double Roll Mechanics:** Allow Double Roll to stack with normal movement, but cap the maximum extra steps to 12 total to prevent board-breaking RNG swings, and disable extra turns if rolling doubles sends a token backward.
