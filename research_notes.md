@@ -975,3 +975,19 @@ Here are concise, actionable AI heuristics for your Ludo bot:
 *   **Home Run Aggression:** Once a token enters the home column, prioritize advancing it over all other moves to secure guaranteed points, as home column tiles cannot be attacked.
 *   **Risk/Reward Distance Scoring:** For non-capture moves, evaluate each legal move using a simple formula: `Score = (Distance advanced towards home) - (Risk factor if landing on an exposed tile within 6 steps of an enemy)`.
 *   **Spread vs. Stack Strategy:** If the bot has multiple tokens, keep at least one token "sandbagged" near the start to act as a blocker/hunter, while advancing the leader token aggressively toward the home stretch.
+
+
+---
+### [2026-12-25 03:43 UTC] Fast 60 FPS board rendering and animation tips for Capacitor Android WebView
+
+Here are concise, actionable notes for achieving 60 FPS in your Capacitor Android game:
+
+*   **Force GPU Acceleration:** Apply `transform: translateZ(0)` or `will-change: transform, opacity` to the game board and moving tokens. This promotes DOM elements to their own compositing layers, forcing the Android WebView to use hardware acceleration instead of CPU painting.
+*   **Isolate Animations with CSS:** Move all pawn/dice movement and board rotations strictly to CSS transitions/animations or requestAnimationFrame loops. Avoid triggering layout reflows (no animating `width`, `height`, `top`, or `left`).
+*   **Optimize WebView Rendering Flags:** In your Android project's `MainActivity.java`, enable hardware acceleration and optimize WebView settings for performance:
+    ```java
+    getWindow().setFlags(WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED, WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED);
+    webView.getSettings().setRenderPriority(WebSettings.RenderPriority.HIGH);
+    ```
+*   **Bake Static Board Elements:** Render the static Ludo board background once to an offscreen HTML5 `<canvas>` or export it as a single compressed WebP image. Do not layer multiple DOM elements or SVG vectors for the static board grid.
+*   **Throttle Touch & Resize Events:** Use `requestAnimationFrame` to throttle `touchmove` and `resize` listeners. Never execute heavy game logic or DOM queries directly inside raw touch event callbacks on Android WebViews.
