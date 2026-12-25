@@ -951,3 +951,15 @@ Here are concise, actionable UI/UX retention hooks inspired by Ludo King, and ho
 *   **Dynamic, High-Stakes In-Game Events:**
     *   *Ludo King:* Relies on static gameplay modes.
     *   *WBL Better-Do:* Introduce weekend-only "Boss Battle Ludo" events on the main screen with unique UI overlays, altered board hazards, and exclusive currency to spike urgent, time-sensitive retention.
+
+
+---
+### [2026-12-25 01:54 UTC] Best sound effects, haptics, and dice physics juice for mobile Ludo games
+
+Here are concise, actionable notes for *Warrior Battle Ludo* on Android:
+
+*   **Tactile Dice Haptics:** Trigger a sharp, escalating vibration sequence (`navigator.vibrate`) during the roll animation, culminating in a heavy "thud" pulse the exact millisecond the final number lands.
+*   **Juicy Audio Layering:** Pair every token capture and home-stretch entry with a dual-layer audio cue: a sharp metallic/wooden clack for the physical impact, layered with an epic fantasy whoosh or warrior grunt to match your theme.
+*   **Spring-Mass Dice Physics:** Implement a lightweight 2D physics engine (like Matter.js) for the dice roll. Give the dice high angular velocity, bouncy restitution (0.6), and screen-shake on the final collision to sell weight and randomness.
+*   **Predictive Path Juice:** When a player selects a token, highlight their exact path with a pulsing neon glow and play a rising pitch scale (Do-Re-Mi) matching the steps, turning standard movement into a rewarding rhythm.
+*   **Turn-Timer Urgency Audio:** If a player has 5 seconds left, play a low-latency ticking sound paired with a subtle, repeating heartbeat haptic pulse to force engagement without annoying them.
