@@ -1070,3 +1070,15 @@ Here are concise, actionable notes for *Warrior Battle Ludo*:
 *   **Capacitor Audio Optimization:** Use the `@capacitor-community/native-audio` plugin instead of HTML5 `<audio>` tags. This eliminates audio lag, ensuring sound effects trigger instantly on touch events.
 *   **"Juicy" Capture Feedback:** When a warrior is sent home, combine a screen shake (via CSS/JS transform), a vibrant particle burst, and a dramatic "gong" sound effect to make the penalty feel impactful and rewarding for the attacker.
 *   **Turn-Timer Urgency Cues:** Play an escalating heartbeat sound effect coupled with rapid, light haptic pulses during the final 5 seconds of a player's turn to drive engagement and prevent stalling.
+
+
+---
+### [2026-12-25 10:38 UTC] Smart AI bot heuristics for Ludo (capture priority, safe tiles, home run)
+
+Here are concise, actionable AI heuristics for your Ludo bot in Capacitor:
+
+*   **Capture Priority (High Weight):** Assign maximum scoring value to moves that knock an opponent back to base. If a bot token can land on an occupied enemy tile (and it's not a Star/Globe safe zone), force this move unless a home-run condition overrides it.
+*   **Safe Zone Hoarding:** Prioritize moving tokens onto Stars, Globes (home columns), and starting squares. Calculate risk by checking if enemy tokens are within a 1–6 tile dice range behind your token; if threatened, prioritize advancing to safety.
+*   **Home Run & Stacking Optimization:** Once a token enters the home stretch, prioritize moving it toward the goal to lock in points. If multiple tokens are safe, stack them behind each other to create defensive blockades (if your rules allow) or spread them out to hedge against bad dice rolls.
+*   **Aggressive vs. Defensive Personality Toggles:** Give the bot a simple state machine based on game position. If losing, increase the "risk/capture" weight to chase opponents aggressively; if winning, prioritize "home run" safety moves to run out the clock.
+*   **Min-Max Lookahead (1-Ply):** In your game loop, have the AI evaluate all legal moves for the current dice roll, score each outcome (Capture = +50, Safe Tile = +20, Progress = +5 per tile, Exposed to Capture = -30), and execute the highest-scoring move instantly to keep CPU overhead low for mobile.
