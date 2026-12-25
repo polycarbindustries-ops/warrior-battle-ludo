@@ -1015,3 +1015,15 @@ Here are concise, practical notes for **Warrior Battle Ludo** on Firebase RTDB s
 *   **Capacitor App-State Sync:** Listen to Capacitor's `AppState` plugin (`appStateChange`). When the app is backgrounded or minimized, pause animations and push a `disconnected` state to RTDB immediately rather than waiting for socket timeout.
 *   **Optimistic UI with Server Validation:** For Ludo dice rolls and token moves, update the local Capacitor UI instantly, but write the intent to RTDB. Use Firebase Transactions (`transaction()`) for moving tokens to prevent race conditions and duplicate rolls.
 *   **Seamless Reconnect Recovery:** On app restart/reconnect, fetch the full `/rooms/{roomId}` snapshot once. Redraw the board using the server state and automatically replay any missed sync events via a local message queue.
+
+
+---
+### [2026-12-25 06:52 UTC] Power-up tile balancing (Dash, Swap, Shield, Double Roll) in battle Ludo
+
+Here are concise, actionable balance notes for **Warrior Battle Ludo**’s power-up tiles:
+
+*   **Dash Tile (+3 Steps):** Cap its usage to prevent early-game rushes; make it trigger automatically upon landing, but **disable it in the final home stretch** to avoid frustrating, RNG-heavy wins.
+*   **Swap Tile (Switch Positions):** Restrict targeting to the *closest* enemy ahead of you to prevent griefing players who are far behind, maintaining fair catch-up mechanics.
+*   **Shield Tile (Immunity 1 Turn):** Limit the shield to absorbing *one* attack or capture, and make it decay after a strict **timer (e.g., 5 seconds)** in multiplayer to keep turns moving on mobile.
+*   **Double Roll (Extra Turn):** Cap consecutive double rolls at **maximum two** to prevent infinite turn-loop exploits that freeze the game flow and frustrate opponents.
+*   **Visual & Haptic Feedback:** Use Capacitor's Haptics plugin for distinct vibrations (e.g., a heavy thud for Shield absorption, a fast buzz for Dash) so mobile players instantly feel the weight of tactical tiles.
