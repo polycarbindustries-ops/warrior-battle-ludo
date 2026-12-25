@@ -1058,3 +1058,15 @@ Here are concise, actionable UI/UX retention hooks inspired by Ludo King, tailor
 *   **Introduce Live In-Game Stakes & Emotes:** Ludo King uses chat and quick emojis to build social tension. *Do it better* by embedding animated warrior-themed reaction buttons tied to game events (e.g., knocking out an opponent's piece triggers a custom battle taunt sound via Web Audio API).
 *   **Design a Visual "Battle Pass" Progression Path:** Move away from static menus. Implement a scrolling, horizontal reward track on the home screen showing unlockable dice effects and warrior avatars, giving free-to-play users clear, near-term goals to chase during every match.
 *   **Leverage Capacitor Local Notifications for Turn Alerts:** Ludo King struggles with offline re-engagement. Use the `@capacitor/local-notifications` plugin to push urgent, thematic reminders (e.g., *"Your opponent captured your warrior! Jump back in!"*) when the user minimizes the app during asynchronous or multiplayer matches.
+
+
+---
+### [2026-12-25 09:40 UTC] Best sound effects, haptics, and dice physics juice for mobile Ludo games
+
+Here are concise, actionable notes for *Warrior Battle Ludo*:
+
+*   **Tactile Dice Physics & Haptics Sync:** Trigger a light `haptic.impact({ style: 'medium' })` on every table bounce during the roll, culminating in a heavy `haptic.notification({ type: 'success' })` when the dice settles. Use Matter.js for snappy, weighted dice physics with a slight upward swipe bias for satisfying mobile momentum.
+*   **Thematic Audio Layers:** Replace generic plastic clicks with stone-on-wood impacts for token movements and a heavy metallic clank when capturing an enemy. Add a rising, suspenseful pitch shift to the audio as the dice rolls to build anticipation.
+*   **Capacitor Audio Optimization:** Use the `@capacitor-community/native-audio` plugin instead of HTML5 `<audio>` tags. This eliminates audio lag, ensuring sound effects trigger instantly on touch events.
+*   **"Juicy" Capture Feedback:** When a warrior is sent home, combine a screen shake (via CSS/JS transform), a vibrant particle burst, and a dramatic "gong" sound effect to make the penalty feel impactful and rewarding for the attacker.
+*   **Turn-Timer Urgency Cues:** Play an escalating heartbeat sound effect coupled with rapid, light haptic pulses during the final 5 seconds of a player's turn to drive engagement and prevent stalling.
