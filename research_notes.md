@@ -991,3 +991,15 @@ Here are concise, actionable notes for achieving 60 FPS in your Capacitor Androi
     ```
 *   **Bake Static Board Elements:** Render the static Ludo board background once to an offscreen HTML5 `<canvas>` or export it as a single compressed WebP image. Do not layer multiple DOM elements or SVG vectors for the static board grid.
 *   **Throttle Touch & Resize Events:** Use `requestAnimationFrame` to throttle `touchmove` and `resize` listeners. Never execute heavy game logic or DOM queries directly inside raw touch event callbacks on Android WebViews.
+
+
+---
+### [2026-12-25 04:47 UTC] Fair rewarded ads and coin economy design for casual board games
+
+Here are concise, actionable notes for designing a fair rewarded ad and coin economy for *Warrior Battle Ludo*:
+
+*   **Cap Daily Ad Rewards:** Limit players to 5-7 rewarded ads per day (e.g., for gold spins or continue-after-loss). This prevents economy inflation while keeping monetization predictable.
+*   **Tie Ads to Progression, Not Paywalls:** Never lock core gameplay behind ads. Instead, use ads for *convenience*—such as doubling match winnings, skipping a 5-minute chest unlock timer, or re-rolling a bad Ludo dice roll once per match.
+*   **Balance Ludo Match Stakes:** Design match entry fees and payouts dynamically based on player rank (e.g., 100 gold entry, 380 gold win for 1st place in a 4-player match). Ensure a 30-40% gold drain via cosmetic purchases (dice skins, custom warrior tokens) to prevent hyper-inflation.
+*   **Implement a "Pity" Bankruptcy Safety Net:** If a player hits 0 gold, offer a one-time daily "Mercy Ad" that grants enough coins for the lowest-tier match, preventing complete churn due to a losing streak.
+*   **Incentivize Store Visits via Timed Freebies:** Instead of forcing banner ads, offer a "Free Hourly Chest" in the shop that requires watching a rewarded ad. This trains players to visit the store willingly, boosting both ad impressions and IAP visibility.
