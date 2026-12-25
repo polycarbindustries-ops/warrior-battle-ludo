@@ -1003,3 +1003,15 @@ Here are concise, actionable notes for designing a fair rewarded ad and coin eco
 *   **Balance Ludo Match Stakes:** Design match entry fees and payouts dynamically based on player rank (e.g., 100 gold entry, 380 gold win for 1st place in a 4-player match). Ensure a 30-40% gold drain via cosmetic purchases (dice skins, custom warrior tokens) to prevent hyper-inflation.
 *   **Implement a "Pity" Bankruptcy Safety Net:** If a player hits 0 gold, offer a one-time daily "Mercy Ad" that grants enough coins for the lowest-tier match, preventing complete churn due to a losing streak.
 *   **Incentivize Store Visits via Timed Freebies:** Instead of forcing banner ads, offer a "Free Hourly Chest" in the shop that requires watching a rewarded ad. This trains players to visit the store willingly, boosting both ad impressions and IAP visibility.
+
+
+---
+### [2026-12-25 05:46 UTC] Online multiplayer room sync and reconnect handling with Firebase Realtime DB
+
+Here are concise, practical notes for **Warrior Battle Ludo** on Firebase RTDB sync and reconnect handling:
+
+*   **Heartbeat & Connection State:** Use `.info/connected` to track online/offline status. When a player disconnects, write an `onDisconnect()` trigger to set their room status to `away` and start a 30-second countdown timer before forfeiting their turn.
+*   **Room State Structure:** Keep the RTDB schema flat: `/rooms/{roomId}/state` (values: `waiting`, `playing`, `ended`), `/rooms/{roomId}/players/{uid}` (values: `connected`, `disconnected`), and `/rooms/{roomId}/board`.
+*   **Capacitor App-State Sync:** Listen to Capacitor's `AppState` plugin (`appStateChange`). When the app is backgrounded or minimized, pause animations and push a `disconnected` state to RTDB immediately rather than waiting for socket timeout.
+*   **Optimistic UI with Server Validation:** For Ludo dice rolls and token moves, update the local Capacitor UI instantly, but write the intent to RTDB. Use Firebase Transactions (`transaction()`) for moving tokens to prevent race conditions and duplicate rolls.
+*   **Seamless Reconnect Recovery:** On app restart/reconnect, fetch the full `/rooms/{roomId}` snapshot once. Redraw the board using the server state and automatically replay any missed sync events via a local message queue.
