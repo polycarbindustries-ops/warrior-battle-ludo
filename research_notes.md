@@ -1118,3 +1118,15 @@ Here are concise, actionable notes for your HTML5/Capacitor Android game:
 *   **Room State Machine in RTDB:** Structure rooms with explicit states (`waiting`, `playing`, `paused`, `finished`). Store a `lastActiveTimestamp` for each player; if a player's timestamp is stale by >5s, prompt other players with a "Waiting for [Name]..." overlay.
 *   **Idempotent Move Queue:** Implement an array-based move queue in the room node (`/rooms/{id}/moves`). Instead of trusting direct board states, append actions with client timestamps and process them sequentially to prevent desyncs after reconnects.
 *   **Local State Caching:** Use LocalStorage/IndexedDB to cache the current `roomId`, `playerId`, and last processed move index. If Android kills the WebView in the background, the app can silently rejoin the exact room state upon cold start.
+
+
+---
+### [2026-12-25 14:40 UTC] Power-up tile balancing (Dash, Swap, Shield, Double Roll) in battle Ludo
+
+Here are concise, actionable balancing notes for **Warrior Battle Ludo**:
+
+*   **Implement a Dynamic Spawn Rate:** Cap active power-up tiles to a maximum of 2 per quadrant to prevent board clutter and reduce RNG frustration on mobile screens.
+*   **Cap Shield Duration:** Limit the Shield to exactly 1 full turn cycle (or 1 enemy attack) so players can't indefinitely turtle on safe zones.
+*   **Throttle Double Roll:** Force Double Roll to trigger movement immediately rather than storing it, preventing players from stacking burst movement with Dash for unfair multi-tile kills.
+*   **Balance Swap via Distance Rules:** Restrict the Swap tile so it cannot target pieces in home stretches or safe zones, eliminating unwinnable late-game scenarios.
+*   **Add Visual Mobile Cues:** Use distinct, high-contrast glow animations and haptic feedback on Capacitor when landing on a tile so touch-screen players instantly recognize the effect.
