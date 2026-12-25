@@ -1251,3 +1251,25 @@ Here are concise, actionable balance notes for **Warrior Battle Ludo**:
 *   **Balance Swap with Positional Restrictions:** Prevent the Swap power-up from working if the target is inside the home safety zone or already shielded, ensuring it remains a tactical counter-attack rather than a guaranteed win condition.
 *   **Introduce Shield Durability & Decay:** Make Shields absorb *one* hostile interaction (capture or negative effect) OR last for a maximum of 2 turns, whichever comes first, preventing players from stalling the game.
 *   **Gated Double Roll Mechanics:** Allow Double Roll to stack with normal movement, but cap the maximum extra steps to 12 total to prevent board-breaking RNG swings, and disable extra turns if rolling doubles sends a token backward.
+
+
+---
+### [2026-12-25 23:27 UTC] Viral short-form video hooks (Reels/YouTube Shorts) for showcasing Warrior Battle Ludo
+
+Here are 4-5 concise, actionable short-form video hooks for **Warrior Battle Ludo**:
+
+*   **The "Betrayal" Hook:**
+    *   *Visual:* Show a player capturing an opponent's high-tier warrior right before the winning home stretch, overlaid with a dramatic facecam/emoji reaction.
+    *   *Text Overlay:* "Ruining a 3-year friendship in 5 seconds."
+*   **The "Anime RPG vs. Classic" Contrast:**
+    *   *Visual:* Split screen—boring old Ludo on the left vs. *Warrior Battle Ludo*'s epic character animations and combat FX on the right.
+    *   *Text Overlay:* "Ludo got an upgrade. Stop playing your grandpa's board game."
+*   **The "Last-Roll Clutch" Tension:**
+    *   *Visual:* A 3-second countdown timer on screen while a player needs a specific number to win. Zoom in fast on the dice roll.
+    *   *Text Overlay:* "If I roll a 6, I win $100 (or bragging rights). If I roll anything else..."
+*   **The "Trash Talk / 1v1 Challenge" Hook:**
+    *   *Visual:* Point the camera at yourself saying, "I bet nobody watching this can beat me in Warrior Battle Ludo."
+    *   *Action:* Drop a custom lobby code in the first 2 seconds or pinned comment for instant multiplayer friction.
+*   **The "Hidden Mechanic" Reveal:**
+    *   *Visual:* Showcase a unique game mechanic (e.g., a special warrior skill or board trap) that normal Ludo doesn't have.
+    *   *Text Overlay:* "Did you know you could *do this* in Ludo?!"
