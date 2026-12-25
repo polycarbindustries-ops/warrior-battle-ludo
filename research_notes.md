@@ -1230,3 +1230,12 @@ Here are concise, actionable notes for **Warrior Battle Ludo**:
 *   **Loss-Mitigation Rewarded Ads:** Offer a rewarded ad *only* when a player loses a match closely, giving them a "Second Chance" spin or a 50% coin refund. This turns frustration into high-intent ad engagement without breaking core mechanics.
 *   **Tiered Ad Payouts:** Scale ad rewards based on player progression (e.g., Arena 1 grants 100 coins per ad; Arena 5 grants 500). This keeps ads relevant as match stakes rise in higher levels.
 *   **Capacitor AdMob/MAX Integration:** Use `cordova-plugin-admob-free` or the official Capacitor plugin to preload ads during gameplay loops. Show a custom loading spinner for <1 second to ensure seamless reward delivery and prevent crash-loops on low-end Android devices.
+
+
+---
+### [2026-12-25 21:29 UTC] Online multiplayer room sync and reconnect handling with Firebase Realtime DB
+
+Here are concise, actionable notes for implementing room sync and reconnect handling in *Warrior Battle Ludo* using Firebase Realtime Database (FRTB):
+
+*   **Establish Presence with `onDisconnect()`:** Use FRTB’s built-in `onDisconnect()` to instantly set a player’s status to `offline` and record a timestamp when the app loses connection or the user force-closes it.
+*   **Implement a 15-Second Grace Period:** When a player disconnects, start a server-side or remaining-player countdown (e.g., 15 seconds). Pause
