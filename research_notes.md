@@ -1130,3 +1130,30 @@ Here are concise, actionable balancing notes for **Warrior Battle Ludo**:
 *   **Throttle Double Roll:** Force Double Roll to trigger movement immediately rather than storing it, preventing players from stacking burst movement with Dash for unfair multi-tile kills.
 *   **Balance Swap via Distance Rules:** Restrict the Swap tile so it cannot target pieces in home stretches or safe zones, eliminating unwinnable late-game scenarios.
 *   **Add Visual Mobile Cues:** Use distinct, high-contrast glow animations and haptic feedback on Capacitor when landing on a tile so touch-screen players instantly recognize the effect.
+
+
+---
+### [2026-12-25 15:35 UTC] Viral short-form video hooks (Reels/YouTube Shorts) for showcasing Warrior Battle Ludo
+
+Here are concise, actionable short-form video hooks tailored for *Warrior Battle Ludo*:
+
+*   **The "Betrayal" Hook (Relatable Drama):** 
+    *   *Visual:* Split-screen or hand-cam of friends playing. One player captures the other's winning piece right at home. 
+    *   *On-Screen Text:* "Ruining a 5-year friendship in 3 seconds. Don't play this game." 
+    *   *Action:* Show the enraged reaction, then a quick zoom-in on the game logo.
+*   **The 1v3 Comeback (Underdog Triumph):**
+    *   *Visual:* Screen recording where the player has all pieces trapped at base, while opponents are close to winning. 
+    *   *On-Screen Text:* "Was down 3 to 1... then THIS happened." 
+    *   *Action:* Fast-cut rolling consecutive 6s to wipe out the opponents and steal the win.
+*   **The "Classic vs. Chaos" Visual Contrast:**
+    *   *Visual:* Start with boring, standard Ludo gameplay for 2 seconds, then transition with a "whoosh" sound effect into *Warrior Battle Ludo*’s intense combat/special mechanics. 
+    *   *On-Screen Text:* "Ludo is boring now. Try Ludo with *combat*." 
+    *   *Action:* Highlight a unique warrior ability or board hazard breaking up the monotony.
+*   **The Rage Quit Challenge:**
+    *   *Visual:* A player staring blankly at their phone as their piece gets sent back to start. 
+    *   *On-Screen Text:* "Drop a 6 to survive, or lose everything. What are you doing?" 
+    *   *Action:* Cut off the video right before the roll to drive comments ("Part 2?" / "I would rage quit").
+*   **The "Play Anywhere" Flex:**
+    *   *Visual:* Fast-paced montage of someone playing a quick match during awkward real-life moments (waiting for the bus, hiding in the bathroom, on a boring date). 
+    *   *On-Screen Text:* "Best 3-minute time killer on Android." 
+    *   *Action:* End with a clear Call-to-Action (CTA): "Search 'Warrior Battle Ludo' on Google Play."
