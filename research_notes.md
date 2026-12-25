@@ -1027,3 +1027,22 @@ Here are concise, actionable balance notes for **Warrior Battle Ludo**’s power
 *   **Shield Tile (Immunity 1 Turn):** Limit the shield to absorbing *one* attack or capture, and make it decay after a strict **timer (e.g., 5 seconds)** in multiplayer to keep turns moving on mobile.
 *   **Double Roll (Extra Turn):** Cap consecutive double rolls at **maximum two** to prevent infinite turn-loop exploits that freeze the game flow and frustrate opponents.
 *   **Visual & Haptic Feedback:** Use Capacitor's Haptics plugin for distinct vibrations (e.g., a heavy thud for Shield absorption, a fast buzz for Dash) so mobile players instantly feel the weight of tactical tiles.
+
+
+---
+### [2026-12-25 07:59 UTC] Viral short-form video hooks (Reels/YouTube Shorts) for showcasing Warrior Battle Ludo
+
+Here are concise, actionable short-form video hooks for **Warrior Battle Ludo**:
+
+*   **The "Betrayal/Rage" Hook (Relatable Drama):** 
+    *   *Visual:* Split-screen or reaction cam of someone screaming/laughing. Text overlay: *"When your best friend sends your warrior back to base on the final tile."* 
+    *   *Action:* Show the exact in-game capture animation, followed by a dramatic "ruined friendship" sound effect.
+*   **The "Ludo, But Make It Hardcore" Hook (Curiosity):** 
+    *   *Visual:* Start with classic, boring Ludo, then glitch transition into *Warrior Battle Ludo* with epic battle music and sword-clashing SFX. 
+    *   *Action:* Text: *"Ludo is boring now. Try the warrior version where your pieces actually fight."* Showcase a combat/ability mechanic immediately.
+*   **The 3-Second Comeback Hook (High Stakes):** 
+    *   *Visual:* Show a health bar or piece about to lose. Text: *"I had 1 HP left... then I rolled a 6."* 
+    *   *Action:* Fast-cut the winning move, the arena explosion, and the VICTORY screen to trigger dopamine and urgency.
+*   **The "Choose Your Fighter" Hook (Character-Driven):** 
+    *   *Visual:* Rapid cycle through different fantasy warrior avatars/skins available in the game. 
+    *   *Action:* Text: *"Which Warrior Ludo character are you picking to destroy your siblings?"* Drive comments for algorithm engagement (e.g., "Comment team 🛡️ or ⚔️").
