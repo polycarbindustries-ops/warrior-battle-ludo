@@ -1396,3 +1396,15 @@ Here are concise, actionable notes for *Warrior Battle Ludo* on Android:
 *   **Pawn Movement Audio-Visuals:** Layer a rhythmic, escalating "march" sound effect synchronized with the pawn's grid steps. Add screen shake via CSS/JS and a heavy thud when a warrior pawn successfully executes a capture or enters home.
 *   **Procedural Dice Physics Tweaks:** In your HTML5 physics engine (e.g., Matter.js or Cannon.js), add randomized rotational torque on touch-release so the dice *always* tumbles unpredictably, preventing static animations and enhancing the tactile illusion of a real roll.
 *   **Audio Ducking & Performance:** Preload all audio assets using Web Audio API to eliminate mobile latency, and implement audio ducking so background battle music lowers by 40% when special events (captures, six-rolled) trigger sound effects.
+
+
+---
+### [2026-12-26 10:26 UTC] Smart AI bot heuristics for Ludo (capture priority, safe tiles, home run)
+
+Here are concise, actionable AI heuristics for 'Warrior Battle Ludo' on Android:
+
+*   **Prioritize Captures over Progression:** Assign a high scoring weight if a bot’s move lands on an opponent’s token. If multiple capture opportunities exist, prioritize sending the token closest to *their* home stretch back to base to maximize psychological and tactical setbacks.
+*   **Safety-First Positioning:** Calculate a "danger score" for every tile. Strongly incentivize moving tokens onto Star/Globe safe tiles. If no safe tile is available, favor moves that place tokens just *behind* an opponent (within a 1-6 dice roll range) to set up counter-captures.
+*   **Home Stretch Risk Management:** Once a token enters the home column, calculate the exact dice roll needed to score. If exact rolls are rare, avoid clustering multiple tokens on the same home-stretch tile to prevent getting stuck behind your own pieces.
+*   **Yard Exit Thresholds:** Don't automatically deploy a token on a rolling '6'. Only deploy if the board state warrants it—e.g., if existing tokens are safe or if deploying creates an offensive threat within the first 6 tiles. Otherwise, prioritize advancing advanced tokens.
+*   **Distance-to-Goal Weighting:** Implement a basic utility function for non-capture moves: `Score = (Tiles Moved Forward) + (Bonus if entering Home Stretch) - (Vulnerability to Capture
