@@ -1321,3 +1321,15 @@ Here are concise, actionable notes for achieving 60 FPS in your Capacitor Androi
 *   **Bypass the Bridge for Animations:** Avoid sending Capacitor bridge messages (`window.Capacitor`) per frame for animations. Use pure CSS keyframes, CSS transitions, or requestAnimationFrame-driven JS loops directly inside the WebView.
 *   **Optimize Touch Events:** Use `passive: true` on all touch and pointer event listeners (`canvas.addEventListener('pointerdown', handler, { passive: true })`) to prevent Android WebView from blocking the UI thread waiting for gesture checks.
 *   **Canvas Fallback for Heavy Boards:** If DOM rendering staggers with 16+ tokens moving simultaneously, render the entire board and pawns on an HTML5 `<canvas>` using `OffscreenCanvas` (where supported) to maintain a steady 60 FPS on lower-end Android devices.
+
+
+---
+### [2026-12-26 04:38 UTC] Fair rewarded ads and coin economy design for casual board games
+
+Here are concise, actionable design notes for *Warrior Battle Ludo*:
+
+*   **Cap Rewarded Ad Frequency:** Cap players at 3–5 rewarded ads per day for soft currency (coins) to protect the economy from inflation while maintaining steady monetization.
+*   **Contextual Placements:** Trigger ad prompts only during high-frustration/high-value moments (e.g., "Watch an ad to save your captured warrior," "Double your match-win coins," or "Free daily spin when balance drops below 100").
+*   **Dynamic Coin Sinks:** Balance the economy by introducing recurring coin sinks—such as entry fees for competitive Ludo lobbies, cosmetic warrior/board unlocks, and quick-respawn power-ups.
+*   **Tiered Ad Rewards:** Scale ad rewards based on player progression or match stakes (e.g., higher-level arenas grant more coins per watched ad) to keep ads relevant as users advance.
+*   **Capacitor-Optimized Ad Loading:** Preload Rewarded Admob/Unity ads via Capacitor plugins during match transitions (not mid-gameplay) to eliminate latency and prevent drop-offs.
