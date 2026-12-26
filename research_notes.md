@@ -1333,3 +1333,15 @@ Here are concise, actionable design notes for *Warrior Battle Ludo*:
 *   **Dynamic Coin Sinks:** Balance the economy by introducing recurring coin sinks—such as entry fees for competitive Ludo lobbies, cosmetic warrior/board unlocks, and quick-respawn power-ups.
 *   **Tiered Ad Rewards:** Scale ad rewards based on player progression or match stakes (e.g., higher-level arenas grant more coins per watched ad) to keep ads relevant as users advance.
 *   **Capacitor-Optimized Ad Loading:** Preload Rewarded Admob/Unity ads via Capacitor plugins during match transitions (not mid-gameplay) to eliminate latency and prevent drop-offs.
+
+
+---
+### [2026-12-26 05:33 UTC] Online multiplayer room sync and reconnect handling with Firebase Realtime DB
+
+Here are concise, actionable notes for your Capacitor Android game:
+
+*   **Implement Exponential Backoff for Reconnects:** Capacitor apps frequently lose connection when backgrounded or switching networks. Use Firebase's `.info/connected` to detect drops, and trigger `onDisconnect()` handlers to flag player status, with a capped exponential backoff retry loop (e.g., 1s, 2s, 4s, 8s).
+*   **Use Firebase Transactions for Turn Sync:** Prevent race conditions (like simultaneous dice rolls or token moves) by wrapping game state updates in `runTransaction()`. This ensures atomicity so two players cannot execute conflicting actions at the exact same millisecond.
+*   **Persist Room State Locally via Capacitor Preferences:** Save the current `roomId`, `playerId`, and auth token to `@capacitor/preferences` immediately upon joining. If the Android app is killed by the OS or crashes, read these local keys on reboot to instantly prompt the user: *"Rejoin active match?"*
+*   **Design a 15-Second Grace Period Timer:** When a player disconnects, write a `disconnectedAt` timestamp in the RTDB room node. Start a 15-second countdown on the active players' clients. If the disconnected player doesn't send a heartbeat or rejoin within 15s, auto-forfeit them or substitute an AI bot.
+*   **Debounce Rapid UI Actions:** Mobile users often tap frantically on laggy connections. Debounce your HTML5 touch/click listeners (e.g., 300ms lockouts on the 'Roll Dice' button) to prevent spamming Firebase with redundant write requests that bloat your RTDB bandwidth.
