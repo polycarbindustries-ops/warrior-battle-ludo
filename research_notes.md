@@ -1345,3 +1345,15 @@ Here are concise, actionable notes for your Capacitor Android game:
 *   **Persist Room State Locally via Capacitor Preferences:** Save the current `roomId`, `playerId`, and auth token to `@capacitor/preferences` immediately upon joining. If the Android app is killed by the OS or crashes, read these local keys on reboot to instantly prompt the user: *"Rejoin active match?"*
 *   **Design a 15-Second Grace Period Timer:** When a player disconnects, write a `disconnectedAt` timestamp in the RTDB room node. Start a 15-second countdown on the active players' clients. If the disconnected player doesn't send a heartbeat or rejoin within 15s, auto-forfeit them or substitute an AI bot.
 *   **Debounce Rapid UI Actions:** Mobile users often tap frantically on laggy connections. Debounce your HTML5 touch/click listeners (e.g., 300ms lockouts on the 'Roll Dice' button) to prevent spamming Firebase with redundant write requests that bloat your RTDB bandwidth.
+
+
+---
+### [2026-12-26 06:39 UTC] Power-up tile balancing (Dash, Swap, Shield, Double Roll) in battle Ludo
+
+Here are concise, actionable balance notes for **Warrior Battle Ludo**:
+
+*   **Dash Tile (+3 spaces):** Cap its maximum movement per turn to prevent overshooting the Home stretch. If landing on Dash causes a player to pass an enemy, trigger an automatic 1-tile mini-knockback to reward aggression without breaking the board loop.
+*   **Swap Tile (Position exchange):** Restrict targeting to the *leader* or adjacent opponents only. Prevent swaps if the target is inside their Safe Zone or Home column to eliminate frustrating, unwinnable end-game loops.
+*   **Shield Tile (1-turn immunity):** Cap ownership to 1 active shield per pawn. When broken by an attacker's capture attempt, trigger a minor counter-effect (e.g., push the attacker back 2 spaces) to turn defense into a tactical play.
+*   **Double Roll (Bonus turn):** Limit consecutive Double Rolls to a maximum of 2 per turn to prevent infinite movement chains. If rolled a third time, forfeit the turn as an anti-cheat/anti-frustration safety measure.
+*   **Capacitor UI/UX Integration:** Add distinct, high-contrast haptic feedback (using `@capacitor/haptics`) and sound triggers for each specific tile activation. Keep particle effects lightweight to maintain 60 FPS on lower-end Android devices.
