@@ -1516,3 +1516,9 @@ Here are concise, practical tips for achieving 60 FPS board rendering and smooth
 *   **Render the Static Board on an Offscreen Canvas (or SVG):** Instead of DOM elements for every board tile, draw the static Ludo grid once onto an HTML5 `<canvas>` or use optimized SVGs. Only render dynamic elements (tokens, dice, particle effects) as interactive DOM nodes or a secondary overlay canvas.
 *   **Cap Device Pixel Ratio (DPR) to 2.0:** High-end Android devices have high-density displays (DPR 3.0+), which forces the WebView to push massive pixel counts. Constrain your canvas rendering context: `const dpr = Math.min(window.devicePixelRatio, 2);` to drastically reduce GPU fill-rate bottlenecks.
 *   **Tune Android WebView Flags via Capacitor:** Ensure hardware acceleration is explicitly enabled in your Android native wrapper (`AndroidManifest.xml` via `android:hardwareAccelerated="true"`), and use the latest system WebView by encouraging players to keep Android System WebView updated.
+
+
+---
+### [2026-12-26 20:25 UTC] Fair rewarded ads and coin economy design for casual board games
+
+Here are concise, practical design
