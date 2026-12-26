@@ -1421,3 +1421,15 @@ Here are concise, actionable tips to achieve a smooth 60 FPS for *Warrior Battle
     `getWindow().setFlags(WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED, WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED);`
 *   **Throttle Touch and Resize Listeners:** Ludo relies heavily on tap/click events for rolling and moving. Wrap your touch and pointer event handlers in `requestAnimationFrame` throttles or `lodash.throttle` to prevent main-thread bottlenecks during rapid tapping.
 *   **Minimize DOM Node Count:** Avoid complex nested HTML for the board and UI. Flatten your DOM structure, use CSS Grid/Flexbox efficiently, and pool DOM elements for floating numbers or particle effects rather than constantly creating and destroying nodes.
+
+
+---
+### [2026-12-26 12:35 UTC] Fair rewarded ads and coin economy design for casual board games
+
+Here are concise, actionable notes for **Warrior Battle Ludo**'s ads and coin economy:
+
+*   **Cap Daily Ad Views:** Limit rewarded ads to 5–7 per day per player. Prevents hyper-inflation of the coin economy and protects your eCPM (ad value) by preventing burn-out.
+*   **Tie Ads to Core Gameplay (Not Just Free Coins):** Never give coins for *nothing*. Use rewarded ads for functional progression: continuing a match after a loss, rolling a guaranteed high number once per game, or unlocking a temporary "Warrior Shield."
+*   **Balance Sink vs. Source:** Ensure coin sinks (match entry fees, custom dice/warrior upgrades) exceed coin sources. Keep base match rewards low; make players rely on skill, not just grinding, to stay wealthy.
+*   **Implement Tiered Match Entry Fees:** Group lobbies by stake levels (e.g., Novice: 100 coins, Master: 5,000 coins). This naturally drains excess coins from high-rollers while keeping casuals engaged.
+*   **Capacitor-Specific Ad Caching:** Pre-load AdMob/Unity Ads plugins on app startup via JavaScript bridges. If an ad fails to load due to shaky mobile networks, instantly fallback to a local "mini-bonus" (e.g., +50 free coins) to maintain retention without crashing the UX.
