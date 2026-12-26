@@ -1433,3 +1433,15 @@ Here are concise, actionable notes for **Warrior Battle Ludo**'s ads and coin ec
 *   **Balance Sink vs. Source:** Ensure coin sinks (match entry fees, custom dice/warrior upgrades) exceed coin sources. Keep base match rewards low; make players rely on skill, not just grinding, to stay wealthy.
 *   **Implement Tiered Match Entry Fees:** Group lobbies by stake levels (e.g., Novice: 100 coins, Master: 5,000 coins). This naturally drains excess coins from high-rollers while keeping casuals engaged.
 *   **Capacitor-Specific Ad Caching:** Pre-load AdMob/Unity Ads plugins on app startup via JavaScript bridges. If an ad fails to load due to shaky mobile networks, instantly fallback to a local "mini-bonus" (e.g., +50 free coins) to maintain retention without crashing the UX.
+
+
+---
+### [2026-12-26 13:38 UTC] Online multiplayer room sync and reconnect handling with Firebase Realtime DB
+
+Here are concise, practical notes for 'Warrior Battle Ludo' on Firebase Realtime DB sync and reconnection:
+
+*   **Implement an authoritative "Host" room state:** Designate one player (e.g., player who created the room) to write official game states (dice rolls, pawn positions) to Firebase; clients only push intents (e.g., `REQUEST_MOVE`) to prevent desyncs.
+*   **Use Firebase `onDisconnect()` for dropouts:** Call `ref.onDisconnect().update({ status: 'disconnected', lastSeen: firebase.database.ServerValue.TIMESTAMP })` immediately upon room entry so the backend automatically flags sudden app closures or network drops.
+*   **Cache local state in Capacitor App Lifecycle:** Listen to `App.addListener('appStateChange', ...)` in Capacitor. When the app is backgrounded, pause sync; when foregrounded, fetch the delta from Firebase rather than reloading the full scene.
+*   **Build a 15-second "Grace Period" overlay:** If a player disconnects, freeze the turn timer, display a "Reconnecting [Player Name]..." modal for 15 seconds, and allow automatic rejoin if their client reconnects and matches their stored auth/session token.
+*   **Store atomic transaction actions:** Use Firebase Transactions (`transaction()`) for critical actions like rolling dice or capturing pawns to prevent race conditions when two players send packets simultaneously.
