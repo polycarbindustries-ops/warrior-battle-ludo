@@ -1297,3 +1297,15 @@ Here are concise, actionable notes to juice up 'Warrior Battle Ludo' on Android:
 *   **Thematic Audio Layering:** Ditch generic UI bleeps. Pair every move with a wooden token "clack," captures with a metal "sword clash" or "gong," and home-lane entries with a triumphant fanfare to reinforce the warrior theme.
 *   **Anticipation Delays:** Add a deliberate 300-400ms pause and audio build-up (a rolling rattle) right before the dice settles. This micro-tension makes the outcome feel rewarding rather than instant and sterile.
 *   **Audio/Haptic Toggles:** Ensure immediate responsiveness by pre-loading all audio files via HTML5 Web Audio API. Always include a prominent settings toggle to disable haptics/sound for battery saving.
+
+
+---
+### [2026-12-26 02:39 UTC] Smart AI bot heuristics for Ludo (capture priority, safe tiles, home run)
+
+Here are concise, actionable AI heuristics for your Ludo bot:
+
+*   **Capture Priority (High Urgency):** Assign a high score bonus to any move that lands on an opponent's piece, sending them back to base. If multiple captures exist, prioritize the opponent closest to their home stretch.
+*   **Safe Tile Preservation:** Prefer moving pieces onto Star (safe) zones, Globus/Globe tiles, or stacked with a friendly piece (blockade). Treat moving *off* a safe tile as a penalty unless it triggers a capture or home run.
+*   **Home Run Optimization:** Calculate the exact distance to home for all active tokens. Prioritize advancing the token closest to the finish line, provided doing so doesn't leave it vulnerable on the immediate next turn.
+*   **Risk-Reward Danger Matrix:** Before moving, scan the board 1 to 6 tiles behind potential landing spots. If a landing spot puts a piece within enemy dice range (1–6) of an opponent without a safe escape, heavily down-weight that move's score.
+*   **Yard Exit Threshold:** Only deploy a token from the yard on a roll of 6 if there is at least one active token already on the board exposed to danger, or if the board is completely empty, ensuring constant tempo without over-clogging the start.
