@@ -1546,3 +1546,15 @@ Here are concise, actionable notes for balancing your power-up tiles in *Warrior
 *   **Durability-Based Shield:** Make the Shield absorb *one* hostile interaction (capture or negative tile effect) and break immediately, rather than lasting a full turn, to prevent turtling.
 *   **Risk/Reward Double Roll:** If a player rolls doubles with the Double Roll power-up, grant an extra turn, but impose a penalty (e.g., skip next turn or move backward) if they roll snake eyes (double 1s).
 *   **Capacitor Performance & UI Cues:** Render power-up tile glowing animations via CSS `transform` (GPU-accelerated) instead of heavy JS loops to maintain 60 FPS on low-end Android devices.
+
+
+---
+### [2026-12-26 23:23 UTC] Viral short-form video hooks (Reels/YouTube Shorts) for showcasing Warrior Battle Ludo
+
+Here are concise, actionable viral video hooks for **Warrior Battle Ludo**:
+
+*   **The "Betrayal" Hook:** Start a video mid-game with text overlay: *"Destroyed a 5-year friendship in 10 seconds."* Show a dramatic, close-up capture of an opponent's high-value warrior right at home base, followed by exaggerated rage/laughter audio. 
+*   **The 3-Second Rule Mechanics Showcase:** Hook viewers instantly with the text: *"Ludo, but we added RPG combat."* Quickly cut between standard boring Ludo movement and an action-packed animation where a warrior attacks and eliminates a rival piece. 
+*   **The "Impossible Comeback" Challenge:** Open with a losing board state (opponent has 3 pieces near the finish, you have none) with the caption: *"Can I clutch this impossible 1% comeback?"* Fast-forward through rolling the exact numbers needed to win, ending on a triumphant sound effect.
+*   **The "No Mercy" Trash Talk (In-Person POV):** Film two friends playing shoulder-to-shoulder on phones. One lands on the other’s piece and instantly smacks a physical "laughing crying" soundboard or reacts wildly. Caption: *"Never play this with your sibling."*
+*   **The Quick-Fire Call to Action (CTA):** End every short with a split-screen visual of the game icon and gameplay, with the bold text: *"Download Warrior Battle Ludo free on Android—link in bio to ruin friendships."*
