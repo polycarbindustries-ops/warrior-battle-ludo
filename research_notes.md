@@ -1445,3 +1445,15 @@ Here are concise, practical notes for 'Warrior Battle Ludo' on Firebase Realtime
 *   **Cache local state in Capacitor App Lifecycle:** Listen to `App.addListener('appStateChange', ...)` in Capacitor. When the app is backgrounded, pause sync; when foregrounded, fetch the delta from Firebase rather than reloading the full scene.
 *   **Build a 15-second "Grace Period" overlay:** If a player disconnects, freeze the turn timer, display a "Reconnecting [Player Name]..." modal for 15 seconds, and allow automatic rejoin if their client reconnects and matches their stored auth/session token.
 *   **Store atomic transaction actions:** Use Firebase Transactions (`transaction()`) for critical actions like rolling dice or capturing pawns to prevent race conditions when two players send packets simultaneously.
+
+
+---
+### [2026-12-26 14:25 UTC] Power-up tile balancing (Dash, Swap, Shield, Double Roll) in battle Ludo
+
+Here are concise, actionable balance notes for *Warrior Battle Ludo*:
+
+*   **Implement "Risk-Versus-Reward" Spawning:** Dynamically spawn powerful tiles (Swap, Double Roll) on higher-traffic or outer lanes, forcing players to divert from the safest path to claim them.
+*   **Cap Shield Duration & Uses:** Limit the Shield to either 1 full turn or absorption of a single-hit/knockback. Prevent stacking shields on the same token to avoid unbreakable bottlenecks.
+*   **Add Tactical Penalties to Dash:** Balance Dash by making it cost a small amount of in-game currency/energy, or make landing on a Dash tile trigger a 1-turn cooldown on that specific token to prevent runaway movement.
+*   **Introduce Rubber-Banding for Swap:** Program the Swap power-up to only target tokens that are *ahead* of the user, preventing players in the lead from griefing trailing opponents and keeping matches competitive.
+*   **Rarity-Based Drop Rates:** Adjust spawn algorithms so Double Roll and Swap appear 30% less frequently than Dash and Shield, preserving core Ludo strategy while keeping explosive plays special.
