@@ -1357,3 +1357,18 @@ Here are concise, actionable balance notes for **Warrior Battle Ludo**:
 *   **Shield Tile (1-turn immunity):** Cap ownership to 1 active shield per pawn. When broken by an attacker's capture attempt, trigger a minor counter-effect (e.g., push the attacker back 2 spaces) to turn defense into a tactical play.
 *   **Double Roll (Bonus turn):** Limit consecutive Double Rolls to a maximum of 2 per turn to prevent infinite movement chains. If rolled a third time, forfeit the turn as an anti-cheat/anti-frustration safety measure.
 *   **Capacitor UI/UX Integration:** Add distinct, high-contrast haptic feedback (using `@capacitor/haptics`) and sound triggers for each specific tile activation. Keep particle effects lightweight to maintain 60 FPS on lower-end Android devices.
+
+
+---
+### [2026-12-26 07:46 UTC] Viral short-form video hooks (Reels/YouTube Shorts) for showcasing Warrior Battle Ludo
+
+Here are concise, actionable short-form video hooks for **Warrior Battle Ludo**:
+
+*   **The "Betrayal/Rage" Hook (Relatable Drama):** 
+    *   *Idea:* Show a screen recording of a player landing on an opponent’s token right before the safe zone, sending them back to start. Overlay text: *"Friendships ended over this move 💀"* or *"POV: You just ruined a 3-year friendship in 5 seconds."* Cut to a dramatic facepalm reaction.
+*   **The "Warrior Upgrade" Flex (Visual Progression):** 
+    *   *Idea:* Fast-cut video showing a basic Ludo board transforming into the epic warrior-themed arena with particle effects and custom hero tokens. Overlay text: *"Ludo is no longer boring. Welcome to the battlefield."*
+*   **The 1-HP Comeback (High Stakes):** 
+    *   *Idea:* Highlight a clutch moment where the player has only one token left, needs an exact "6" to win, rolls it, and unleashes a warrior attack animation. Overlay text: *"1% chance to win. 99% faith."* 
+*   **The "Classic vs. Chaos" Contrast:** 
+    *   *Idea:* Split screen or fast transition. Left: boring, slow traditional Ludo. Right: *Warrior Battle Ludo* with fast-paced animations, combat effects, and power-ups. Overlay text: *"How your grandparents played Ludo vs. How YOU should play it."*
