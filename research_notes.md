@@ -1492,3 +1492,15 @@ Here are concise, practical audio, haptic, and physics "juice" notes for **Warri
 *   **Spring-Mass Dice Physics:** Implement a lightweight 2D physics engine (like Matter.js) for the dice. Give them randomized angular velocity, bounce restitution (0.6), and screen-edge friction so they tumble dynamically for 1.5 seconds before settling.
 *   **Predictive "Ghost" Traps:** When a player's piece is selected, display a pulsating translucent path. Play an anticipatory rising pitch when hovering over a capture tile to build psychological tension before the move.
 *   **Camera Shake & Particle Juice:** Add micro-interactions: a 3-frame screen shake and screen-space dust particles whenever a piece lands on a safe zone or knocks out an enemy.
+
+
+---
+### [2026-12-26 18:29 UTC] Smart AI bot heuristics for Ludo (capture priority, safe tiles, home run)
+
+Here are concise, actionable AI heuristics for *Warrior Battle Ludo*:
+
+*   **Capture Priority (High Weight):** Assign the highest score to any move that knocks an opponent back to their base. If multiple captures exist, prioritize the one closest to their home stretch to reset maximum progress.
+*   **Safe Tile Clustering:** Prioritize moving tokens onto global stars or home-column safety zones. If a safe tile is unavailable, calculate risk—prefer moving tokens that have enemy tokens directly behind them (within a 1–6 roll range) to safety.
+*   **Home Run Efficiency:** Once a token enters the home stretch, prioritize moves that advance it directly toward the finish. Avoid unnecessary looping or stalling with tokens already safe in the home column unless forced by dice rolls.
+*   **Token Spread vs. Rushing:** Balance aggression with defense. Keep at least one token actively threatening opponents (offensive pressure) while trailing safely behind with another to act as a blocker/backup.
+*   **Scoring Function (Mini-Heuristic):** Rank all legal moves per turn using this formula: `Score = (CaptureBonus * 50) + (DistanceGained * 10) + (SafeTileBonus * 20) - (VulnerabilityPenalty * 40)`. Pick the highest-scoring move.
