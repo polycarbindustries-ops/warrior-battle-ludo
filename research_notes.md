@@ -1457,3 +1457,14 @@ Here are concise, actionable balance notes for *Warrior Battle Ludo*:
 *   **Add Tactical Penalties to Dash:** Balance Dash by making it cost a small amount of in-game currency/energy, or make landing on a Dash tile trigger a 1-turn cooldown on that specific token to prevent runaway movement.
 *   **Introduce Rubber-Banding for Swap:** Program the Swap power-up to only target tokens that are *ahead* of the user, preventing players in the lead from griefing trailing opponents and keeping matches competitive.
 *   **Rarity-Based Drop Rates:** Adjust spawn algorithms so Double Roll and Swap appear 30% less frequently than Dash and Shield, preserving core Ludo strategy while keeping explosive plays special.
+
+
+---
+### [2026-12-26 15:25 UTC] Viral short-form video hooks (Reels/YouTube Shorts) for showcasing Warrior Battle Ludo
+
+Here are 4 concise, actionable hooks for *Warrior Battle Ludo* Shorts/Reels, designed for the first 3 seconds:
+
+*   **The "Betrayal/Revenge" Hook:** Show a classic Ludo rage moment. *Visual:* Player 1 lands on Player 2’s winning piece right at the finish line, followed by an over-the-top sound effect and text: *"How to ruin a 10-year friendship in 5 seconds."* 
+*   **The "Unexpected Combat" Hook:** Lean into the "Warrior" theme. *Visual:* Standard Ludo board suddenly transitions into an epic pixel-art battle animation when two tokens clash. *Text:* *"When Ludo gets personal."*
+*   **The "Last-Roll Clutch" Hook:** Fast-paced countdown. *Visual:* A screen recording needing a specific number to win with the timer running out. *Text:* *"Need a 6 or I lose my dignity."* Roll the 6 and celebrate.
+*   **The "Feature Flex" Hook:** Highlight what makes your game different. *Visual:* Show a unique power-up or combat mechanic that vanilla Ludo doesn’t have. *Text:* *"Regular Ludo is boring. Try Ludo with COMBAT."*
