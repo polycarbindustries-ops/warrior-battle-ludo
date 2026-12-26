@@ -1534,3 +1534,15 @@ Here are concise, actionable notes for your HTML5/Capacitor Android game:
 *   **Handle Capacitor Lifecycle Events:** Listen to `document.addEventListener('pause', ...)` and `resume` in your HTML5 app. On pause, persist the current room ID and player token to local storage; on resume, instantly re-establish the socket connection and fetch a diff-state from the DB.
 *   **Isolate Room State to a Flat Node:** Structure your DB as `/rooms/{roomID}/state` and `/rooms/{roomID}/players`. Use Firebase transactions for critical updates (like rolling dice or moving tokens) to prevent race conditions when two players act simultaneously.
 *   **Design a Visual Reconnect Overlay:** Build a non-blocking UI overlay triggered when `firebase.database().ref('.info/connected')` turns `false`. Show a spinner with a 15-second countdown; if time expires before reconnection, safely auto-pass the turn or trigger a bot takeover.
+
+
+---
+### [2026-12-26 22:25 UTC] Power-up tile balancing (Dash, Swap, Shield, Double Roll) in battle Ludo
+
+Here are concise, actionable notes for balancing your power-up tiles in *Warrior Battle Ludo*:
+
+*   **Cap Dash Tile (Distance Cap):** Limit Dash movement to a maximum of 6 tiles to prevent skipping entire board quadrants, or require the destination tile to be unoccupied to avoid frustrating instant-captures.
+*   **Prevent Swap Exploits (Safety Zones):** Disable the Swap power-up if either player's piece is inside Home columns or the Safe Zone to prevent unfair, undodgeable game-winning plays.
+*   **Durability-Based Shield:** Make the Shield absorb *one* hostile interaction (capture or negative tile effect) and break immediately, rather than lasting a full turn, to prevent turtling.
+*   **Risk/Reward Double Roll:** If a player rolls doubles with the Double Roll power-up, grant an extra turn, but impose a penalty (e.g., skip next turn or move backward) if they roll snake eyes (double 1s).
+*   **Capacitor Performance & UI Cues:** Render power-up tile glowing animations via CSS `transform` (GPU-accelerated) instead of heavy JS loops to maintain 60 FPS on low-end Android devices.
