@@ -1504,3 +1504,15 @@ Here are concise, actionable AI heuristics for *Warrior Battle Ludo*:
 *   **Home Run Efficiency:** Once a token enters the home stretch, prioritize moves that advance it directly toward the finish. Avoid unnecessary looping or stalling with tokens already safe in the home column unless forced by dice rolls.
 *   **Token Spread vs. Rushing:** Balance aggression with defense. Keep at least one token actively threatening opponents (offensive pressure) while trailing safely behind with another to act as a blocker/backup.
 *   **Scoring Function (Mini-Heuristic):** Rank all legal moves per turn using this formula: `Score = (CaptureBonus * 50) + (DistanceGained * 10) + (SafeTileBonus * 20) - (VulnerabilityPenalty * 40)`. Pick the highest-scoring move.
+
+
+---
+### [2026-12-26 19:29 UTC] Fast 60 FPS board rendering and animation tips for Capacitor Android WebView
+
+Here are concise, practical tips for achieving 60 FPS board rendering and smooth animations in your Capacitor Android game:
+
+*   **Force GPU Acceleration via CSS:** Force layer promotion on the game board and moving tokens using `transform: translate3d(0,0,0)` and `will-change: transform, opacity`. This offloads rendering from the CPU to the GPU, preventing layout thrashing in the Android WebView.
+*   **Animate with Web Animations API or CSS, Avoid JS Loops:** Use CSS keyframe animations or the native Web Animations API (WAAPI) instead of `setInterval` or `requestAnimationFrame` for token movement and dice rolls. Browser engines optimize native animations to run independently of the JS thread.
+*   **Render the Static Board on an Offscreen Canvas (or SVG):** Instead of DOM elements for every board tile, draw the static Ludo grid once onto an HTML5 `<canvas>` or use optimized SVGs. Only render dynamic elements (tokens, dice, particle effects) as interactive DOM nodes or a secondary overlay canvas.
+*   **Cap Device Pixel Ratio (DPR) to 2.0:** High-end Android devices have high-density displays (DPR 3.0+), which forces the WebView to push massive pixel counts. Constrain your canvas rendering context: `const dpr = Math.min(window.devicePixelRatio, 2);` to drastically reduce GPU fill-rate bottlenecks.
+*   **Tune Android WebView Flags via Capacitor:** Ensure hardware acceleration is explicitly enabled in your Android native wrapper (`AndroidManifest.xml` via `android:hardwareAccelerated="true"`), and use the latest system WebView by encouraging players to keep Android System WebView updated.
