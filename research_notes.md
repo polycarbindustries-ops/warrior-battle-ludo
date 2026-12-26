@@ -1408,3 +1408,16 @@ Here are concise, actionable AI heuristics for 'Warrior Battle Ludo' on Android:
 *   **Home Stretch Risk Management:** Once a token enters the home column, calculate the exact dice roll needed to score. If exact rolls are rare, avoid clustering multiple tokens on the same home-stretch tile to prevent getting stuck behind your own pieces.
 *   **Yard Exit Thresholds:** Don't automatically deploy a token on a rolling '6'. Only deploy if the board state warrants it—e.g., if existing tokens are safe or if deploying creates an offensive threat within the first 6 tiles. Otherwise, prioritize advancing advanced tokens.
 *   **Distance-to-Goal Weighting:** Implement a basic utility function for non-capture moves: `Score = (Tiles Moved Forward) + (Bonus if entering Home Stretch) - (Vulnerability to Capture
+
+
+---
+### [2026-12-26 11:24 UTC] Fast 60 FPS board rendering and animation tips for Capacitor Android WebView
+
+Here are concise, actionable tips to achieve a smooth 60 FPS for *Warrior Battle Ludo* on Android Capacitor WebViews:
+
+*   **Layer the DOM with CSS `will-change`:** Isolate the Ludo board (static background) from moving tokens (dynamic elements). Apply `will-change: transform` and `transform: translate3d(0,0,0)` strictly to animated token elements to force GPU hardware acceleration and prevent full-board repaints.
+*   **Enforce `requestAnimationFrame` and CSS Tweens:** Avoid JavaScript-driven setInterval/setTimeout loops for animations. Use CSS transitions/animations for sliding tokens and dice rolls, or power custom canvas/DOM loops strictly via `requestAnimationFrame`.
+*   **Optimize WebView Rendering Flags:** In your Capacitor `MainActivity.java`, enable hardware acceleration globally and experiment with disabling overscrolling to reduce layout thrashing: 
+    `getWindow().setFlags(WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED, WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED);`
+*   **Throttle Touch and Resize Listeners:** Ludo relies heavily on tap/click events for rolling and moving. Wrap your touch and pointer event handlers in `requestAnimationFrame` throttles or `lodash.throttle` to prevent main-thread bottlenecks during rapid tapping.
+*   **Minimize DOM Node Count:** Avoid complex nested HTML for the board and UI. Flatten your DOM structure, use CSS Grid/Flexbox efficiently, and pool DOM elements for floating numbers or particle effects rather than constantly creating and destroying nodes.
