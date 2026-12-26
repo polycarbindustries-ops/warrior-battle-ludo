@@ -1522,3 +1522,15 @@ Here are concise, practical tips for achieving 60 FPS board rendering and smooth
 ### [2026-12-26 20:25 UTC] Fair rewarded ads and coin economy design for casual board games
 
 Here are concise, practical design
+
+
+---
+### [2026-12-26 21:25 UTC] Online multiplayer room sync and reconnect handling with Firebase Realtime DB
+
+Here are concise, actionable notes for your HTML5/Capacitor Android game:
+
+*   **Implement Exponential Backoff with `onDisconnect()`:** Use Firebase's native `onDisconnect().update({ status: 'disconnected' })` to flag inactive players immediately, combined with a 5-to-10-second client-side debounce timer to handle brief Capacitor app-backgrounding or minor cellular drops without forfeiting the match.
+*   **Use Client-Side Timestamps (`serverValue.TIMESTAMP`):** Never rely solely on client clocks for turn timers or sync. Write Firebase's `firebase.database.ServerValue.TIMESTAMP` on actions so all clients evaluate game-state lag and expiration consistently.
+*   **Handle Capacitor Lifecycle Events:** Listen to `document.addEventListener('pause', ...)` and `resume` in your HTML5 app. On pause, persist the current room ID and player token to local storage; on resume, instantly re-establish the socket connection and fetch a diff-state from the DB.
+*   **Isolate Room State to a Flat Node:** Structure your DB as `/rooms/{roomID}/state` and `/rooms/{roomID}/players`. Use Firebase transactions for critical updates (like rolling dice or moving tokens) to prevent race conditions when two players act simultaneously.
+*   **Design a Visual Reconnect Overlay:** Build a non-blocking UI overlay triggered when `firebase.database().ref('.info/connected')` turns `false`. Show a spinner with a 15-second countdown; if time expires before reconnection, safely auto-pass the turn or trigger a bot takeover.
