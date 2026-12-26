@@ -1309,3 +1309,15 @@ Here are concise, actionable AI heuristics for your Ludo bot:
 *   **Home Run Optimization:** Calculate the exact distance to home for all active tokens. Prioritize advancing the token closest to the finish line, provided doing so doesn't leave it vulnerable on the immediate next turn.
 *   **Risk-Reward Danger Matrix:** Before moving, scan the board 1 to 6 tiles behind potential landing spots. If a landing spot puts a piece within enemy dice range (1–6) of an opponent without a safe escape, heavily down-weight that move's score.
 *   **Yard Exit Threshold:** Only deploy a token from the yard on a roll of 6 if there is at least one active token already on the board exposed to danger, or if the board is completely empty, ensuring constant tempo without over-clogging the start.
+
+
+---
+### [2026-12-26 03:37 UTC] Fast 60 FPS board rendering and animation tips for Capacitor Android WebView
+
+Here are concise, actionable notes for achieving 60 FPS in your Capacitor Android game:
+
+*   **Force GPU Acceleration:** Apply `transform: translateZ(0)` or `will-change: transform, opacity` to animated board elements (pawns, dice) to force hardware rendering layers and prevent layout recalculations.
+*   **Isolate DOM Layers:** Keep the static Ludo board background on a separate HTML canvas or lower DOM layer, and animate moving pawns on a top-layer transparent canvas or via CSS transforms to minimize DOM repaints.
+*   **Bypass the Bridge for Animations:** Avoid sending Capacitor bridge messages (`window.Capacitor`) per frame for animations. Use pure CSS keyframes, CSS transitions, or requestAnimationFrame-driven JS loops directly inside the WebView.
+*   **Optimize Touch Events:** Use `passive: true` on all touch and pointer event listeners (`canvas.addEventListener('pointerdown', handler, { passive: true })`) to prevent Android WebView from blocking the UI thread waiting for gesture checks.
+*   **Canvas Fallback for Heavy Boards:** If DOM rendering staggers with 16+ tokens moving simultaneously, render the entire board and pawns on an HTML5 `<canvas>` using `OffscreenCanvas` (where supported) to maintain a steady 60 FPS on lower-end Android devices.
