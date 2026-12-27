@@ -1580,3 +1580,15 @@ Here are concise, actionable UI/UX retention hooks inspired by Ludo King, and ho
 *   **Frictionless Rematch & "Revenge" Loops**
     *   *Ludo King:* Generic post-game lobby requiring manual navigation.
     *   *WBL Better:* Instantly display a high-contrast **"REVENGE"** button over the loser's avatar post-match. Tapping it immediately queues both players into a fast-rematch lobby via WebSockets, slashing drop-off time between matches.
+
+
+---
+### [2026-12-27 01:49 UTC] Best sound effects, haptics, and dice physics juice for mobile Ludo games
+
+Here are concise, actionable notes for **Warrior Battle Ludo**:
+
+*   **Tactile Audio Cues:** Pair every action with distinct, low-latency audio—crisp wooden/plastic "clacks" for the board, a satisfying heavy thud for capturing a piece, and an epic battle horn or coin jingle for a home-run victory. 
+*   **Layered Haptic Feedback:** Use the Capacitor Haptics plugin for subtle, contextual vibration. Trigger a light "tick" during the dice roll, a medium impact when moving a piece, and a heavy double-buzz when an opponent's piece is captured.
+*   **Juicy Dice Physics & Animation:** Implement a lightweight 2D physics engine (like Matter.js) for the dice roll. Add screen shake on the final bounce, a dynamic motion blur trail, and a brief slow-motion freeze-frame just as the winning number settles.
+*   **Dynamic Piece Movement:** Give tokens weight and personality. Add a slight squash-and-stretch animation when a piece lands, particle dust effects on footsteps, and glowing directional trails for active warrior tokens to guide the player's eye.
+*   **Juice the "Safe Zone":** When a warrior enters a star/safe square, trigger a rewarding metallic shield sound effect combined with a brief golden flash particle burst to make defensive plays feel powerful.
