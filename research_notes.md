@@ -1624,3 +1624,15 @@ Here are concise, practical notes for designing a fair rewarded ad and coin econ
 *   **Balance Match Sinks and Sources:** Ensure coin sinks (match entry fees, cosmetic unlocks, emoji/chat packs) slightly exceed passive earnings to keep the economy tight. *Implementation:* Set match entry fees based on tier; ensure losers lose their stake while winners take a 90% pot (10% system sink).
 *   **Dynamic Ad Availability (Network Resilience):** Handle offline play gracefully so players aren't frustrated by broken reward flows. *Implementation:* Check `Capacitor.Plugins.AdMob.isLoaded()` before showing buttons; if offline, gray out the ad button and display a subtle "Internet required for bonus" message.
 *   **Use Pity Timers for Gacha/Luck Mechanics:** If Ludo relies on dice rolls or chest drops, ensure players don't feel cheated by pure RNG. *Implementation:* Implement a lightweight pity system where a player gets guaranteed bonus coins or a favorable roll after 3 consecutive losses, maintaining engagement without breaking balance.
+
+
+---
+### [2026-12-27 05:37 UTC] Online multiplayer room sync and reconnect handling with Firebase Realtime DB
+
+Here are concise, practical notes for **Warrior Battle Ludo** on Firebase Realtime DB sync and reconnection:
+
+*   **Host-Driven Game State:** Route all critical Ludo actions (dice rolls, pawn moves) through a single "Host" client in the room to write to Firebase, preventing race conditions. Non-host clients only send intents and read state updates.
+*   **Presence via `onDisconnect()`:** Use Firebase’s `.onDisconnect()` to automatically set a player's status to `offline` and record a timestamp when the WebSocket drops, instantly notifying other players.
+*   **Grace Period & AI Takeover:** When a player disconnects, start a 30-second local countdown timer for all remaining clients. If the player doesn't reconnect, the host triggers an auto-roll/move so the game isn't permanently blocked.
+*   **Capacitor Lifecycle Handlers:** Listen to Android's `appStateChange` event in Capacitor. When the app goes to the background (user minimizes or takes a call), pause animations and ping Firebase to maintain the socket connection.
+*   **Idempotent State Recovery:** On app resume (`appStateChange` -> active) or reconnection, fetch the full room JSON tree once to sync the UI, and use a monotonically increasing `actionId` counter to replay any missed local actions.
