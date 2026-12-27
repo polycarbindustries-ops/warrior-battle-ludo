@@ -1604,3 +1604,11 @@ Here are concise, actionable AI heuristics for 'Warrior Battle Ludo':
 *   **Home Run Aggression:** Once a token enters the home stretch (colored column), prioritize advancing it. Prevent the AI from making suboptimal board moves if a home run move is available to secure points.
 *   **Threat Assessment Lookahead:** Before moving, scan opponent positions within a 1-6 tile radius behind the destination tile. De-prioritize moves that land the AI just short of an enemy token unless forced.
 *   **Home Yard Exit Threshold:** Don't automatically spawn a piece on a rolling a 6 if the board state has an exposed piece in high danger. Weigh spawning new risk against defending active board positions.
+
+
+---
+### [2026-12-27 03:41 UTC] Fast 60 FPS board rendering and animation tips for Capacitor Android WebView
+
+Here are concise, actionable tips to achieve 60 FPS for *Warrior Battle Ludo* on Android WebView via Capacitor:
+
+*   **Promote Layers with CSS (`will-change
