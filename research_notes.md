@@ -1774,3 +1774,15 @@ Here are concise, actionable notes for **Warrior Battle Ludo**:
 *   **Predictable Dice Physics:** Since webview physics can lag, avoid heavy 3D physics engines. Instead, use pre-rendered 2D sprite animations or lightweight CSS/Canvas spring-physics for the roll, ensuring the visual result locks in instantly to match game logic.
 *   **Dynamic UI & Board Shake:** Add juice to high-impact moments (like capturing a warrior or rolling a 6) by triggering a quick 100ms camera/board screen-shake paired with a momentary scale-bounce on the token UI.
 *   **Audio/Haptic Toggles:** Ensure immediate responsiveness by playing audio/haptics locally via Web Audio API/Capacitor before network state updates, and include easily accessible settings to mute sound or disable haptics to save battery.
+
+
+---
+### [2026-12-27 18:30 UTC] Smart AI bot heuristics for Ludo (capture priority, safe tiles, home run)
+
+Here are concise, actionable AI heuristics for your Ludo bot:
+
+*   **Prioritize Captures (Kill-First Rule):** Assign the highest score to any move that captures an opponent piece. If a bot token can land on an occupied enemy tile within 1-6 steps, force that move to set the opponent back to base and gain a psychological advantage.
+*   **Safe Tile Valorization:** Value tokens currently on Star or Globe (safe) tiles higher than vulnerable ones. When choosing between advancing two pieces, heavily favor moving a token *to* a safe zone or moving *off* a dangerous tile if an enemy is within a 6-step range behind it.
+*   **Home Run Aggression:** Once a token enters the home column (where it cannot be captured), prioritize moving it toward the goal, especially if it's the furthest advanced piece, to minimize the risk of a late-game upset.
+*   **Risk/Reward Distance Scoring:** For non-capture moves, score potential moves based on a simple formula: `Score = (Distance from Start) + (Proximity to Home) - (Danger Penalty if landing on an unsafe tile within enemy range)`. Pick the highest-scoring token.
+*   **Dynamic Roll Adaptation (Clutch Play):** If multiple tokens can move, use a simple heuristic: if a 6 was rolled, prioritize bringing a new token out of the base *only* if the path is clear of immediate capture threats; otherwise, advance the most advanced vulnerable piece to safety.
