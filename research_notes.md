@@ -1682,3 +1682,15 @@ Here are concise, actionable notes for **Warrior Battle Ludo**:
 *   **Progressive Sound Pitching:** Dynamically pitch-shift the dice-rolling and token-moving sound effects slightly upward with each consecutive turn or streak to create an organic sense of urgency and excitement.
 *   **Capacitor Vibration Patterns:** Implement specific vibration profiles via the Capacitor Haptics plugin: a double-pulse for safe-zone arrivals, and a longer, intense buzz for rolling a "6" or capturing an opponent.
 *   **Audio/Haptic Toggle Defaults:** Ensure sound effects and haptics are enabled by default but tied to a persistent `localStorage` mute toggle; mobile users will instantly churn if a Ludo game launches with unmuted, repetitive looping audio.
+
+
+---
+### [2026-12-27 10:27 UTC] Smart AI bot heuristics for Ludo (capture priority, safe tiles, home run)
+
+Here are concise, actionable AI heuristics for your Ludo bot, optimized for performance in HTML5/Capacitor:
+
+*   **Prioritize Opponent Captures (High Weight):** If a bot move can land on an opponent's tile and send them home, score this action highest. *Implementation:* Scan all possible legal moves; if `targetPosition === opponentPosition` and `!isSafeTile`, flag as priority 1 and execute immediately.
+*   **Secure Safe Tiles & Star Jumps:** Value moves that land on globe (safe) tiles or bridge jumps over exposed single pieces. *Implementation:* Assign a static array of safe-tile indices in your board grid; reward the AI state evaluator (+50 pts) for ending a turn on these indices.
+*   **Progressive Home Run & Stacking:** Prioritize moving pieces closer to the home stretch, but avoid moving a piece *inside* the home lane if it blocks a potential capture or exposes a vulnerable leader. *Implementation:* Calculate distance-to-home; award points proportionally, but heavily penalize breaking up a "double stack" (two bots on one tile) unless it secures a win.
+*   **Risk-Reward Threshold (Aggressive vs. Defensive):** Adjust bot intelligence via a random weight or personality state (e.g., 70% chance to hunt, 30% chance to flee). *Implementation:* If an enemy piece is within 1–6 tiles behind the bot, prioritize moving *out* of range rather than advancing a trailing piece. 
+*   **Keep Calculations Lightweight:** Avoid deep minimax trees (Ludo's high branching factor lags JS on low-end Android). *Implementation:* Use a fast single-ply scoring function: `Score = (DistanceTraveled * 1) + (CapturePossible ? 100 : 0) + (SafeTileBonus ? 30 : 0) - (VulnerabilityRisk * 50)`. Pick the max score instantly.
