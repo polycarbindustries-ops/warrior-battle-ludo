@@ -1804,3 +1804,15 @@ Here are concise, practical notes for **Warrior Battle Ludo** on Firebase RTDB s
 *   **Idempotent Reconnect & State Recovery:** On app resume (handling Capacitor's `AppState` plugin), fetch the room state, compare local timestamps, and silently re-sync the UI rather than re-triggering actions.
 *   **Graceful Disconnect Timer:** When a player drops, start a 30-second RTDB countdown timer. If they don't reconnect, auto-forfeit their turn, pass the dice, or replace them with an AI bot.
 *   **Capacitor Lifecycle Management:** Explicitly listen to Capacitor's `pause` and `resume` events to manually disconnect/reconnect the Firebase socket (`goOffline()` / `goOnline()`) to prevent zombie connections in the background.
+
+
+---
+### [2026-12-27 22:27 UTC] Power-up tile balancing (Dash, Swap, Shield, Double Roll) in battle Ludo
+
+Here are concise, practical balancing notes for 'Warrior Battle Ludo':
+
+*   **Rarity-Based Spawning:** Restrict *Swap* and *Shield* to outer/middle lanes (15% spawn rate); let *Dash* and *Double Roll* spawn frequently in safe zones (30% rate) to maintain game pace without overwhelming players.
+*   **Cap Shield Duration:** Limit *Shield* to 1 full turn cycle or the next incoming attack (whichever comes first). Prevent stacking shields on the same token to avoid stalemates.
+*   **Add Risk to Swap:** When a *Swap* triggers, require a quick 1-second client-side confirmation or play a visual warning animation, allowing the target player a micro-window to react if they have a counter-buff.
+*   **Balance Double Roll:** Cap *Double Roll* at a max of two extra turns per activation to prevent players from monopolizing the board and causing frustration on mobile.
+*   **Capacitor Performance Trigger:** Execute all power-up particle effects and screen shakes via CSS/WebGL optimized for Android; queue network sync callbacks strictly *after* local animation completes to prevent desyncs on lower-end devices.
