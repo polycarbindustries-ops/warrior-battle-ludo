@@ -1786,3 +1786,9 @@ Here are concise, actionable AI heuristics for your Ludo bot:
 *   **Home Run Aggression:** Once a token enters the home column (where it cannot be captured), prioritize moving it toward the goal, especially if it's the furthest advanced piece, to minimize the risk of a late-game upset.
 *   **Risk/Reward Distance Scoring:** For non-capture moves, score potential moves based on a simple formula: `Score = (Distance from Start) + (Proximity to Home) - (Danger Penalty if landing on an unsafe tile within enemy range)`. Pick the highest-scoring token.
 *   **Dynamic Roll Adaptation (Clutch Play):** If multiple tokens can move, use a simple heuristic: if a 6 was rolled, prioritize bringing a new token out of the base *only* if the path is clear of immediate capture threats; otherwise, advance the most advanced vulnerable piece to safety.
+
+
+---
+### [2026-12-27 20:25 UTC] Fair rewarded ads and coin economy design for casual board games
+
+Here are
