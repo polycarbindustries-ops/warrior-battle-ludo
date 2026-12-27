@@ -1730,3 +1730,15 @@ Here are concise, practical implementation notes for your Android game:
 *   **Capacitor App-State Resync:** Listen to Capacitor's `appStateChange` plugin events. When the app resumes from the background, immediately fetch the latest Firebase room node and reconcile local UI/state.
 *   **Room ID & Deep Linking:** Generate short 4-digit room codes for easy sharing. Use Capacitor’s App plugin to handle custom URL schemes (`warriorbattleludo://room/XYZ1`) so friends can join directly via shared invites.
 *   **Client-Side Move Buffering:** While waiting for Firebase write confirmations, play local animations (like dice rolling) to mask network latency, but strictly block next-turn inputs until the DB sync confirms.
+
+
+---
+### [2026-12-27 14:27 UTC] Power-up tile balancing (Dash, Swap, Shield, Double Roll) in battle Ludo
+
+Here are concise, actionable balancing notes for **Warrior Battle Ludo**:
+
+*   **Cap Dash Tile Spanning:** Limit Dash to a maximum of 3–4 steps ahead. Prevent it from crossing the "Home Stretch" or jumping past the final safe zone to avoid unfair, game-breaking wins.
+*   **Mitigate Swap Toxicity:** Add a 1-turn immunity to tokens that were just saved or spawned. If a player swaps an enemy token *into* their own capture trap, reward extra action points rather than an instant win.
+*   **Introduce Shield Durability:** Instead of permanent immunity, make the Shield absorb exactly *one* attack (from Dash, landing captures, or combat cards), then break. Display a visual shield icon clearly on the token.
+*   **Cap Double Roll Stacking:** Prevent infinite looping. Allow a maximum of *one* consecutive extra turn from a Double Roll tile per player turn, capping maximum movement at two rolls.
+*   **Balance via Risk/Reward Spawning:** Place high-value tiles (Swap, Double Roll) on high-traffic, vulnerable outer paths. Place defensive tiles (Shield) closer to safe zones to help lagging players catch up without breaking the meta.
