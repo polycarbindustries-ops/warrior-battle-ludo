@@ -1694,3 +1694,15 @@ Here are concise, actionable AI heuristics for your Ludo bot, optimized for perf
 *   **Progressive Home Run & Stacking:** Prioritize moving pieces closer to the home stretch, but avoid moving a piece *inside* the home lane if it blocks a potential capture or exposes a vulnerable leader. *Implementation:* Calculate distance-to-home; award points proportionally, but heavily penalize breaking up a "double stack" (two bots on one tile) unless it secures a win.
 *   **Risk-Reward Threshold (Aggressive vs. Defensive):** Adjust bot intelligence via a random weight or personality state (e.g., 70% chance to hunt, 30% chance to flee). *Implementation:* If an enemy piece is within 1–6 tiles behind the bot, prioritize moving *out* of range rather than advancing a trailing piece. 
 *   **Keep Calculations Lightweight:** Avoid deep minimax trees (Ludo's high branching factor lags JS on low-end Android). *Implementation:* Use a fast single-ply scoring function: `Score = (DistanceTraveled * 1) + (CapturePossible ? 100 : 0) + (SafeTileBonus ? 30 : 0) - (VulnerabilityRisk * 50)`. Pick the max score instantly.
+
+
+---
+### [2026-12-27 11:31 UTC] Fast 60 FPS board rendering and animation tips for Capacitor Android WebView
+
+Here are concise, actionable notes for achieving 60 FPS in your Capacitor Android game:
+
+*   **Force GPU Acceleration:** Apply `transform: translateZ(0)` or `will-change: transform, opacity` to animated board elements (pawns, dice) to force hardware rendering layers in the Android WebView.
+*   **Isolate DOM Layers:** Keep static board elements (background, grid) on a base HTML5 Canvas and render dynamic, moving pieces on top via DOM/CSS or a separate overlay canvas to minimize full-screen repaints.
+*   **Optimize CSS Animations:** Avoid animating layout properties (`width`, `height`, `top`, `left`). Stick strictly to `transform` (translate/scale) and `opacity` to run animations entirely on the compositor thread.
+*   **Throttle Touch Events:** Debounce or use `requestAnimationFrame` for touch/click listeners on the board to prevent event spam from locking up the WebView's main UI thread during dragging.
+*   **Cap Device Pixel Ratio:** Lock `window.devicePixelRatio` to a maximum of `2` in high-DPI Android devices. Rendering at native 3x or 4x resolutions heavily bottlenecks mobile GPU fill-rates.
