@@ -1636,3 +1636,15 @@ Here are concise, practical notes for **Warrior Battle Ludo** on Firebase Realti
 *   **Grace Period & AI Takeover:** When a player disconnects, start a 30-second local countdown timer for all remaining clients. If the player doesn't reconnect, the host triggers an auto-roll/move so the game isn't permanently blocked.
 *   **Capacitor Lifecycle Handlers:** Listen to Android's `appStateChange` event in Capacitor. When the app goes to the background (user minimizes or takes a call), pause animations and ping Firebase to maintain the socket connection.
 *   **Idempotent State Recovery:** On app resume (`appStateChange` -> active) or reconnection, fetch the full room JSON tree once to sync the UI, and use a monotonically increasing `actionId` counter to replay any missed local actions.
+
+
+---
+### [2026-12-27 07:46 UTC] Viral short-form video hooks (Reels/YouTube Shorts) for showcasing Warrior Battle Ludo
+
+Here are concise, actionable viral video hooks for **Warrior Battle Ludo**:
+
+*   **The "Betrayal" Hook:** Film two friends playing side-by-side. Text overlay: *"When your best friend sends your warrior back to base 1 turn before winning."* Capture the genuine scream/reaction, then show the explosive in-game combat animation. 
+*   **The "Unexpected Feature" Hook:** Start with a text hook: *"Ludo just got violent."* Show a standard classic Ludo board for 2 seconds, then transition with a glitch effect into *Warrior Battle Ludo*’s intense combat phase where pieces physically fight. 
+*   **The Rage-Quit ASMR:** Zoom in tightly on a finger aggressively tapping the screen to capture a last-second kill, amplified with hyper-realistic sword-slash and crunch sound effects. Text: *"No friendships survived this game."*
+*   **The 5-Second Challenge:** Open with a fast countdown timer and the prompt: *"Can you survive this 4-player deathmatch?"* Show rapid-fire, high-stakes clips of players dodging attacks and capturing bases right at the buzzer. 
+*   **The Dev/Indie Relatable Angle:** Show the actual Capacitor Android build running on a phone. Text: *"We added RPG combat to Ludo because classic Ludo was too peaceful."* Keep the pacing under 7 seconds with a looping edit.
