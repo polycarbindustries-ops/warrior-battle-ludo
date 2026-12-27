@@ -1718,3 +1718,15 @@ Here are concise, actionable notes for **Warrior Battle Ludo**'s ads and coin ec
 *   **Create a Soft-Currency Sink:** Implement high-value cosmetic sinks (custom dice, animated warrior avatars, board themes) to drain surplus coins and keep players motivated to watch ads or play.
 *   **Balance Match Entry Fees:** Use a tiered lobby system (e.g., Novice, Pro, Warrior) with progressive coin entry fees. Ensure the loser loses their stake, while the winner takes 90% (10% sink) to naturally regulate the in-game economy.
 *   **Use Capacitive Local Caching:** In your Capacitor/HTML5 bridge, cache ad reward states locally (using SQLite/IndexedDB) *before* granting rewards to prevent exploits if the user drops connection mid-ad.
+
+
+---
+### [2026-12-27 13:40 UTC] Online multiplayer room sync and reconnect handling with Firebase Realtime DB
+
+Here are concise, practical implementation notes for your Android game:
+
+*   **Atomic Room State & Turn Locking:** Store room data in Firebase (board state, turn, dice value) and use Firebase Transactions for any state change to prevent race conditions and double-rolls.
+*   **Presence Detection via `onDisconnect()`:** Use Firebase’s `.onDisconnect()` API to automatically flag a player as `disconnected` and start a 30-second countdown timer in the DB if their Capacitor app drops connection.
+*   **Capacitor App-State Resync:** Listen to Capacitor's `appStateChange` plugin events. When the app resumes from the background, immediately fetch the latest Firebase room node and reconcile local UI/state.
+*   **Room ID & Deep Linking:** Generate short 4-digit room codes for easy sharing. Use Capacitor’s App plugin to handle custom URL schemes (`warriorbattleludo://room/XYZ1`) so friends can join directly via shared invites.
+*   **Client-Side Move Buffering:** While waiting for Firebase write confirmations, play local animations (like dice rolling) to mask network latency, but strictly block next-turn inputs until the DB sync confirms.
