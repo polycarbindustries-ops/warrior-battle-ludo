@@ -1612,3 +1612,15 @@ Here are concise, actionable AI heuristics for 'Warrior Battle Ludo':
 Here are concise, actionable tips to achieve 60 FPS for *Warrior Battle Ludo* on Android WebView via Capacitor:
 
 *   **Promote Layers with CSS (`will-change
+
+
+---
+### [2026-12-27 04:41 UTC] Fair rewarded ads and coin economy design for casual board games
+
+Here are concise, practical notes for designing a fair rewarded ad and coin economy for *Warrior Battle Ludo*:
+
+*   **Cap Daily Ad Rewards:** Limit players to 3–5 rewarded ads per day for currency (e.g., gold coins) to prevent ad fatigue and economy inflation. *Implementation:* Track `daily_ad_count` in local storage/server; disable the ad button and show a "Come back tomorrow" timer once the cap is hit.
+*   **Tie Ads to Core Progression, Not Paywalls:** Never lock basic gameplay or match entry behind an ad. Instead, offer ads for "convenience and boosters" (e.g., rerolling a bad dice, reviving a captured token, or doubling post-match winnings). *Implementation:* Show a "Double Coins" button only on the victory screen.
+*   **Balance Match Sinks and Sources:** Ensure coin sinks (match entry fees, cosmetic unlocks, emoji/chat packs) slightly exceed passive earnings to keep the economy tight. *Implementation:* Set match entry fees based on tier; ensure losers lose their stake while winners take a 90% pot (10% system sink).
+*   **Dynamic Ad Availability (Network Resilience):** Handle offline play gracefully so players aren't frustrated by broken reward flows. *Implementation:* Check `Capacitor.Plugins.AdMob.isLoaded()` before showing buttons; if offline, gray out the ad button and display a subtle "Internet required for bonus" message.
+*   **Use Pity Timers for Gacha/Luck Mechanics:** If Ludo relies on dice rolls or chest drops, ensure players don't feel cheated by pure RNG. *Implementation:* Implement a lightweight pity system where a player gets guaranteed bonus coins or a favorable roll after 3 consecutive losses, maintaining engagement without breaking balance.
