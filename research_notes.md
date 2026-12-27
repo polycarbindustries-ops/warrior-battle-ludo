@@ -1592,3 +1592,15 @@ Here are concise, actionable notes for **Warrior Battle Ludo**:
 *   **Juicy Dice Physics & Animation:** Implement a lightweight 2D physics engine (like Matter.js) for the dice roll. Add screen shake on the final bounce, a dynamic motion blur trail, and a brief slow-motion freeze-frame just as the winning number settles.
 *   **Dynamic Piece Movement:** Give tokens weight and personality. Add a slight squash-and-stretch animation when a piece lands, particle dust effects on footsteps, and glowing directional trails for active warrior tokens to guide the player's eye.
 *   **Juice the "Safe Zone":** When a warrior enters a star/safe square, trigger a rewarding metallic shield sound effect combined with a brief golden flash particle burst to make defensive plays feel powerful.
+
+
+---
+### [2026-12-27 02:40 UTC] Smart AI bot heuristics for Ludo (capture priority, safe tiles, home run)
+
+Here are concise, actionable AI heuristics for 'Warrior Battle Ludo':
+
+*   **Prioritize Captures (Risk/Reward):** Assign a high score to moves that capture an opponent. If a capture is available within 6 steps (max die roll), the AI should take it *unless* the current piece is on a recognized safe tile.
+*   **Safe Tile Clustering:** Score positive weight for landing on Star/Globe safe tiles. Program the AI to use safe tiles as "checkpoints" to wait for trailing friendly tokens rather than rushing blindly.
+*   **Home Run Aggression:** Once a token enters the home stretch (colored column), prioritize advancing it. Prevent the AI from making suboptimal board moves if a home run move is available to secure points.
+*   **Threat Assessment Lookahead:** Before moving, scan opponent positions within a 1-6 tile radius behind the destination tile. De-prioritize moves that land the AI just short of an enemy token unless forced.
+*   **Home Yard Exit Threshold:** Don't automatically spawn a piece on a rolling a 6 if the board state has an exposed piece in high danger. Weigh spawning new risk against defending active board positions.
