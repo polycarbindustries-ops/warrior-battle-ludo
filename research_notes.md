@@ -1742,3 +1742,11 @@ Here are concise, actionable balancing notes for **Warrior Battle Ludo**:
 *   **Introduce Shield Durability:** Instead of permanent immunity, make the Shield absorb exactly *one* attack (from Dash, landing captures, or combat cards), then break. Display a visual shield icon clearly on the token.
 *   **Cap Double Roll Stacking:** Prevent infinite looping. Allow a maximum of *one* consecutive extra turn from a Double Roll tile per player turn, capping maximum movement at two rolls.
 *   **Balance via Risk/Reward Spawning:** Place high-value tiles (Swap, Double Roll) on high-traffic, vulnerable outer paths. Place defensive tiles (Shield) closer to safe zones to help lagging players catch up without breaking the meta.
+
+
+---
+### [2026-12-27 15:26 UTC] Viral short-form video hooks (Reels/YouTube Shorts) for showcasing Warrior Battle Ludo
+
+Here are concise, actionable short-form video hooks for **Warrior Battle Ludo**:
+
+*   **The "Betrayal/
