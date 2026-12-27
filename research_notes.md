@@ -1816,3 +1816,15 @@ Here are concise, practical balancing notes for 'Warrior Battle Ludo':
 *   **Add Risk to Swap:** When a *Swap* triggers, require a quick 1-second client-side confirmation or play a visual warning animation, allowing the target player a micro-window to react if they have a counter-buff.
 *   **Balance Double Roll:** Cap *Double Roll* at a max of two extra turns per activation to prevent players from monopolizing the board and causing frustration on mobile.
 *   **Capacitor Performance Trigger:** Execute all power-up particle effects and screen shakes via CSS/WebGL optimized for Android; queue network sync callbacks strictly *after* local animation completes to prevent desyncs on lower-end devices.
+
+
+---
+### [2026-12-27 23:25 UTC] Viral short-form video hooks (Reels/YouTube Shorts) for showcasing Warrior Battle Ludo
+
+Here are concise, actionable short-form video hooks for **Warrior Battle Ludo**:
+
+*   **The "Betrayal/Revenge" Hook:** Show a clip of a red piece landing on a blue piece right before the winning home stretch, overlaid with text: *"Friendships ended over this move."* Cut immediately to aggressive combat/warrior animations to highlight the game's unique twist on classic Ludo.
+*   **The "Unexpected Feature" Hook:** Start with standard Ludo gameplay, then text overlay: *"Wait, my Ludo piece just did WHAT?!"* Show the warrior characters battling on the board or using a special ability to eliminate an opponent. 
+*   **The "Nostalgia vs. Chaos" Hook:** Show side-by-side or split-screen footage of traditional boring board game Ludo vs. *Warrior Battle Ludo* with screen-shake, particle effects, and combat sound effects. Text: *"We ruined Ludo... and it’s amazing."*
+*   **The "Rage/Clutch Win" Hook:** A screen recording of a desperate, last-ditch 6 roll that triggers a battle animation to secure a win. Text overlay: *"How to lose all your friends in 10 seconds (Tutorial)."* End with a clear call-to-action: *"Download free on Android."* 
+*   **Visual-First Hook (No Text):** Start the video *mid-explosion/combat animation* on the board with zero context for 1 second. Then zoom out to show it’s a Ludo game. Text: *"Not your grandma's Ludo."*
