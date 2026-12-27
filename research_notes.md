@@ -1792,3 +1792,15 @@ Here are concise, actionable AI heuristics for your Ludo bot:
 ### [2026-12-27 20:25 UTC] Fair rewarded ads and coin economy design for casual board games
 
 Here are
+
+
+---
+### [2026-12-27 21:26 UTC] Online multiplayer room sync and reconnect handling with Firebase Realtime DB
+
+Here are concise, practical notes for **Warrior Battle Ludo** on Firebase RTDB sync and reconnect handling:
+
+*   **Heartbeat & Presence System:** Use `.info/connected` combined with a `lastOnline` timestamp updated via `onDisconnect()` to instantly flag when a player drops or closes the app.
+*   **Atomic Room State & Turn Locks:** Store game state in RTDB under `/rooms/{roomID}`. Use Firebase Transactions (`runTransaction`) for critical actions (dice rolls, pawn moves) to prevent race conditions and ensure single-turn ownership.
+*   **Idempotent Reconnect & State Recovery:** On app resume (handling Capacitor's `AppState` plugin), fetch the room state, compare local timestamps, and silently re-sync the UI rather than re-triggering actions.
+*   **Graceful Disconnect Timer:** When a player drops, start a 30-second RTDB countdown timer. If they don't reconnect, auto-forfeit their turn, pass the dice, or replace them with an AI bot.
+*   **Capacitor Lifecycle Management:** Explicitly listen to Capacitor's `pause` and `resume` events to manually disconnect/reconnect the Firebase socket (`goOffline()` / `goOnline()`) to prevent zombie connections in the background.
