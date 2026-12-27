@@ -1706,3 +1706,15 @@ Here are concise, actionable notes for achieving 60 FPS in your Capacitor Androi
 *   **Optimize CSS Animations:** Avoid animating layout properties (`width`, `height`, `top`, `left`). Stick strictly to `transform` (translate/scale) and `opacity` to run animations entirely on the compositor thread.
 *   **Throttle Touch Events:** Debounce or use `requestAnimationFrame` for touch/click listeners on the board to prevent event spam from locking up the WebView's main UI thread during dragging.
 *   **Cap Device Pixel Ratio:** Lock `window.devicePixelRatio` to a maximum of `2` in high-DPI Android devices. Rendering at native 3x or 4x resolutions heavily bottlenecks mobile GPU fill-rates.
+
+
+---
+### [2026-12-27 12:37 UTC] Fair rewarded ads and coin economy design for casual board games
+
+Here are concise, actionable notes for **Warrior Battle Ludo**'s ads and coin economy:
+
+*   **Cap Daily Ad Views:** Limit rewarded video (RV) ads to 5 per player/day. This prevents economy inflation, keeps the grind meaningful, and preserves ad value for monetization partners.
+*   **Tie Ads to Core Gameplay Loops:** Offer RVs *only* for failing forward—such as reviving a captured token, continuing a high-stakes match, or doubling the post-match winner's coin payout. Avoid forcing ads for basic progression.
+*   **Create a Soft-Currency Sink:** Implement high-value cosmetic sinks (custom dice, animated warrior avatars, board themes) to drain surplus coins and keep players motivated to watch ads or play.
+*   **Balance Match Entry Fees:** Use a tiered lobby system (e.g., Novice, Pro, Warrior) with progressive coin entry fees. Ensure the loser loses their stake, while the winner takes 90% (10% sink) to naturally regulate the in-game economy.
+*   **Use Capacitive Local Caching:** In your Capacitor/HTML5 bridge, cache ad reward states locally (using SQLite/IndexedDB) *before* granting rewards to prevent exploits if the user drops connection mid-ad.
