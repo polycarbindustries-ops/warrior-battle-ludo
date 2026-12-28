@@ -1886,3 +1886,15 @@ Here are concise, practical notes for designing a fair rewarded ad and coin econ
 *   **Balance Sink vs. Faucet (The Economy Loop):** Set up consistent coin sinks—like entry fees for higher-tier online boards, cosmetic dice skins, and character upgrades—so players always have a reason to spend the coins they earn.
 *   **Implement Smart Pacing Triggers:** Prompt a rewarded ad only when the player's balance drops below the minimum entry fee for their preferred game mode, solving an immediate pain point without feeling intrusive.
 *   **Leverage Capacitor Local Notifications:** If a player runs out of coins and hits the daily ad cap, trigger a Capacitor local notification 4 hours later offering a "Daily Free Bonus Pack" to drive retargeting without spamming push notifications.
+
+
+---
+### [2026-12-28 05:58 UTC] Online multiplayer room sync and reconnect handling with Firebase Realtime DB
+
+Here are concise, practical notes for handling room sync and reconnects in *Warrior Battle Ludo* using Firebase Realtime DB (FRD) and Capacitor:
+
+*   **Implement Server-Authoritative Presence:** Use FRD's `.info/connected` combined with `onDisconnect()` to set a player's state to `offline` and start a 30-second reconnection timer in the room node. If the timer expires, forfeit their turn or kick them.
+*   **Use Optimistic UI with Transactional Rolls:** Wrap dice rolls and pawn movements in `firebase.database().ref().transaction()` to prevent race conditions. Update the local UI instantly, but roll back if the transaction fails due to network latency.
+*   **Persist Session Tokens in Native Storage:** Use `@capacitor/preferences` to save a unique `player_id` and active `room_id` locally. On app restart (or after an Android memory-kill), read these keys to automatically prompt the user to rejoin their active match.
+*   **Debounce Rapid State Writes:** Ludo generates rapid state changes (e.g., sliding pawns). Throttle non-critical sync data (like animations or chat) using local queues, reserving direct Firebase writes strictly for critical game-state mutations (turn end, dice roll).
+*   **Handle Android Lifecycle Events:** Listen to Capacitor's `appStateChange` event. When the app goes to the background (user switches apps or takes a call), pause animations and ping the DB to keep the socket alive; aggressively re-sync the full room state via `once('value')` on `resume`.
