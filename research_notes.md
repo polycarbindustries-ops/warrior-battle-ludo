@@ -1874,3 +1874,15 @@ Here are concise, actionable AI heuristics for 'Warrior Battle Ludo' on Android:
 *   **Incentivize Home Run / Goal Progression:** Give incremental scoring weight to tokens advancing closer to the home stretch. Once a token enters the home column, make pushing it to the finish line the absolute priority to secure points and free up board maneuverability.
 *   **Form Blockades & Protect Trailers:** Award bonus points for pairing two AI tokens on the same tile to create a blockade (if game rules permit). If no blockade is possible, prioritize moving your *trailing* token to catch up rather than over-extending the leader.
 *   **Risk-Reward Dice Roll Mapping:** When rolling multiple tokens, use a simple minimax or weighted-sum function: `Score = (CaptureValue * 5) + (SafeTileBonus * 3) + (HomeProgress * 2) - (ExposureRisk * 4)`. Pick the token yielding the highest score for the current die value.
+
+
+---
+### [2026-12-28 04:58 UTC] Fair rewarded ads and coin economy design for casual board games
+
+Here are concise, practical notes for designing a fair rewarded ad and coin economy for *Warrior Battle Ludo*:
+
+*   **Cap Daily Ad Rewards:** Limit rewarded ads to 3–5 per player per day (e.g., watch an ad for +500 coins). This prevents economy inflation, protects your eCPM, and maintains value perception.
+*   **Tie Ads to Core Gameplay Loops, Not Paywalls:** Offer ads for "continue after loss," "double match win earnings," or "reroll bad dice once per match." Never block basic progression or core board matches behind a forced ad.
+*   **Balance Sink vs. Faucet (The Economy Loop):** Set up consistent coin sinks—like entry fees for higher-tier online boards, cosmetic dice skins, and character upgrades—so players always have a reason to spend the coins they earn.
+*   **Implement Smart Pacing Triggers:** Prompt a rewarded ad only when the player's balance drops below the minimum entry fee for their preferred game mode, solving an immediate pain point without feeling intrusive.
+*   **Leverage Capacitor Local Notifications:** If a player runs out of coins and hits the daily ad cap, trigger a Capacitor local notification 4 hours later offering a "Daily Free Bonus Pack" to drive retargeting without spamming push notifications.
