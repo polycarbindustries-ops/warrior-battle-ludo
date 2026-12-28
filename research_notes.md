@@ -2091,3 +2091,11 @@ Here are concise, actionable balance notes for *Warrior Battle Ludo*:
 *   **Shield Tile (Defense):** Limit the shield to a single hit or 1 turn duration to prevent stalemates, while visually signaling activation clearly for Capacitor/mobile performance (e.g., a simple pulsing CSS glow rather than heavy particle effects).
 *   **Double Roll Tile (Momentum):** Grant an immediate extra turn with a locked second die roll, but implement diminishing returns if chained (e.g., max 2 consecutive double rolls per pawn per lap) to prevent infinite turn loops.
 *   **Global Economy & RNG Mitigation:** Ensure power-up tiles dynamically spawn more frequently behind trailing players (via a rubber-banding spawn algorithm) to maintain high tension and dramatic comebacks in mobile play sessions.
+
+
+---
+### [2026-12-28 23:31 UTC] Viral short-form video hooks (Reels/YouTube Shorts) for showcasing Warrior Battle Ludo
+
+Here are concise, actionable short-form video hooks for **Warrior Battle Ludo**:
+
+*   **The "Betrayal/Revenge" Hook:** Start mid-game with text overlay: *"When your best friend sends your max-level warrior back to base on the final tile."* Cut to real-life face
