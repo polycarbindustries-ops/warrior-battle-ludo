@@ -2079,3 +2079,15 @@ Here are concise, practical implementation notes for *Warrior Battle Ludo* on An
 *   **Robust Reconnect & State Recovery:** Wrap the Android app lifecycle (Capacitor `pause`/`resume` events). On resume, immediately re-fetch `/rooms/{roomId}` and compare the local board state with the server; if the player’s turn was skipped due to timeout, automatically trigger a graceful pass.
 *   **Handle Lifecycle with `.onDisconnect()`:** Bind connection status to `/status/{uid}` using `.onDisconnect().set({ state: 'offline', lastSeen: ServerValue.TIMESTAMP })`. If a player drops, show a "Reconnecting..." banner for 15 seconds before replacing them with an AI bot or forfeiting.
 *   **Optimize Bandwidth with Atomic Patches:** Avoid syncing the entire board state on every dice roll. Send granular updates like `/rooms/{roomId}/players/{uid}/tokens/{tokenId}` to minimize payload size and reduce latency over unstable mobile data networks.
+
+
+---
+### [2026-12-28 22:31 UTC] Power-up tile balancing (Dash, Swap, Shield, Double Roll) in battle Ludo
+
+Here are concise, actionable balance notes for *Warrior Battle Ludo*:
+
+*   **Dash Tile (Offense):** Cap movement boost at 3–5 squares to prevent over-extension; landing on an enemy resets their progress to the start, but leaves the Dashing player vulnerable to a counter-attack if they land on an active trap tile.
+*   **Swap Tile (Tactical Disruption):** Restrict swaps to targets within a 10-tile radius and forbid swapping with opponents who currently have an active *Shield*, ensuring it remains a calculated risk rather than an unavoidable game-breaker.
+*   **Shield Tile (Defense):** Limit the shield to a single hit or 1 turn duration to prevent stalemates, while visually signaling activation clearly for Capacitor/mobile performance (e.g., a simple pulsing CSS glow rather than heavy particle effects).
+*   **Double Roll Tile (Momentum):** Grant an immediate extra turn with a locked second die roll, but implement diminishing returns if chained (e.g., max 2 consecutive double rolls per pawn per lap) to prevent infinite turn loops.
+*   **Global Economy & RNG Mitigation:** Ensure power-up tiles dynamically spawn more frequently behind trailing players (via a rubber-banding spawn algorithm) to maintain high tension and dramatic comebacks in mobile play sessions.
