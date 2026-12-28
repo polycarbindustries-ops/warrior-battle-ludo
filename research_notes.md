@@ -2045,3 +2045,13 @@ Here are concise, actionable AI heuristics for 'Warrior Battle Ludo' on Android:
 *   **Risk-Reward Distance Calculation:** For standard moves, calculate the danger index of landing squares (number of opposing pieces 1–6 tiles behind). Prefer moving pieces that are already safe or far ahead over vulnerable pieces just leaving the yard.
 *   **Aggressive Yard Exiting:** Only trigger bringing a new piece out of the base on a roll of 6 *unless* the AI currently has zero pieces on the active board, in which case exiting base becomes absolute top priority.
 *   **Home Run Optimization:** Once a piece enters the home column, calculate exact-roll requirements strictly. Avoid wasting turns moving pieces past the home stretch if a closer piece can safely secure a winning point.
+
+
+---
+### [2026-12-28 19:41 UTC] Fast 60 FPS board rendering and animation tips for Capacitor Android WebView
+
+* **Force GPU Acceleration:** Apply `transform: translateZ(0)` or `will-change: transform` to the game board and moving tokens to promote them to dedicated GPU layers, preventing CPU layout repaints.
+* **Optimize DOM vs. Canvas:** If using DOM elements for pieces, limit total nodes and batch DOM reads/writes. For complex movement animations, render the board and tokens via a single HTML5 `<canvas>` or WebGL context to bypass WebView DOM overhead.
+* **Throttle Touch/Pointer Events:** Use `requestAnimationFrame` to batch touch move inputs instead of handling them directly on every `pointermove` event to prevent main-thread jank during drag actions.
+* **Simplify CSS & Shadows:** Avoid expensive CSS properties like `box-shadow`, `border-radius`, and heavy filters during active animations; bake shadows into static sprite assets instead.
+* **Lock WebView FPS:** Ensure your game loop relies on `requestAnimationFrame` and disable unnecessary background sync/timers to maintain a steady 60 FPS tick rate within the Android WebView.
