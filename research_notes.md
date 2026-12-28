@@ -2067,3 +2067,15 @@ Here are concise, practical notes for designing a fair rewarded ad and coin econ
 *   **Dynamic Coin Sinks:** Balance the economy by introducing regular coin sinks—such as entry fees for higher-tier multiplayer boards, character upgrades, and cosmetic dice skins—so coins maintain real utility.
 *   **Capacitor AdMob Integration:** Use the `@capacitor-community/admob` plugin to preload rewarded ads during gameplay. Ensure offline fallback handling so the game doesn’t freeze if the player loses connection.
 *   **Fair-Value Exchange Formula:** Base ad rewards on gameplay time; 30 seconds of watching an ad should equal roughly 50-70% of the coins earned from winning an average match, keeping gameplay grind-free yet rewarding.
+
+
+---
+### [2026-12-28 21:30 UTC] Online multiplayer room sync and reconnect handling with Firebase Realtime DB
+
+Here are concise, practical implementation notes for *Warrior Battle Ludo* on Android using Firebase Realtime DB:
+
+*   **Implement Hostless Room State:** Store room data at `/rooms/{roomId}` with an explicit `hostUid`. If the host disconnects, use Firebase `.onDisconnect()` to trigger a Cloud Function or client-side transaction that assigns a new host within 5 seconds to manage turn timers.
+*   **Use Server-Authoritative Timestamps:** Do not rely on local device clocks for Ludo turn timers. Use `firebase.database.ServerValue.TIMESTAMP` when writing turn start times to prevent device-skew cheating and ensure accurate disconnect detection.
+*   **Robust Reconnect & State Recovery:** Wrap the Android app lifecycle (Capacitor `pause`/`resume` events). On resume, immediately re-fetch `/rooms/{roomId}` and compare the local board state with the server; if the player’s turn was skipped due to timeout, automatically trigger a graceful pass.
+*   **Handle Lifecycle with `.onDisconnect()`:** Bind connection status to `/status/{uid}` using `.onDisconnect().set({ state: 'offline', lastSeen: ServerValue.TIMESTAMP })`. If a player drops, show a "Reconnecting..." banner for 15 seconds before replacing them with an AI bot or forfeiting.
+*   **Optimize Bandwidth with Atomic Patches:** Avoid syncing the entire board state on every dice roll. Send granular updates like `/rooms/{roomId}/players/{uid}/tokens/{tokenId}` to minimize payload size and reduce latency over unstable mobile data networks.
