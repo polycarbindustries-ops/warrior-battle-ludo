@@ -1898,3 +1898,30 @@ Here are concise, practical notes for handling room sync and reconnects in *Warr
 *   **Persist Session Tokens in Native Storage:** Use `@capacitor/preferences` to save a unique `player_id` and active `room_id` locally. On app restart (or after an Android memory-kill), read these keys to automatically prompt the user to rejoin their active match.
 *   **Debounce Rapid State Writes:** Ludo generates rapid state changes (e.g., sliding pawns). Throttle non-critical sync data (like animations or chat) using local queues, reserving direct Firebase writes strictly for critical game-state mutations (turn end, dice roll).
 *   **Handle Android Lifecycle Events:** Listen to Capacitor's `appStateChange` event. When the app goes to the background (user switches apps or takes a call), pause animations and ping the DB to keep the socket alive; aggressively re-sync the full room state via `once('value')` on `resume`.
+
+
+---
+### [2026-12-28 07:18 UTC] Viral short-form video hooks (Reels/YouTube Shorts) for showcasing Warrior Battle Ludo
+
+Here are 5 concise, actionable short-form video hooks for *Warrior Battle Ludo*:
+
+*   **The "Betrayal/Rage" Hook (Relatable Drama):**
+    *   *Visual:* Split-screen showing a player capturing an opponent's piece right before the winning home stretch, matched with exaggerated rage/laughing audio.
+    *   *Text Overlay:* "When your best friend destroys a 10-year friendship over Ludo."
+    *   *Action:* Show the immediate counter-attack and victory emote to drive competitive spirit.
+*   **The "Unexpected Mechanic" Hook (Curiosity):**
+    *   *Visual:* Fast-paced gameplay showing a unique combat or power-up mechanic exclusive to *Warrior Battle Ludo* (not in classic Ludo).
+    *   *Text Overlay:* "Bro, they added RPG combat to Ludo?? 🤯"
+    *   *Action:* Keep the clip under 7 seconds to force loop views and boost algorithm ranking.
+*   **The "Impossible Comeback" Hook (High Stakes):**
+    *   *Visual:* A player down to their last piece against three opponents, rolling the exact number needed to wipe the board.
+    *   *Text Overlay:* "1% chance to win. Watch what happens next."
+    *   *Action:* End right as the winning move lands, prompting viewers to check comments or download to try the odds.
+*   **The "Developer/Behind the Scenes" Hook (Authenticity):**
+    *   *Visual:* Developer holding a phone playing the game, pointing at the screen: "We got tired of boring Ludo, so we added warriors."
+    *   *Text Overlay:* "Making an indie game vs. playing it."
+    *   *Action:* Quick cuts of coding/bugs transitioning into smooth gameplay to build indie-dev support.
+*   **The "Challenge a Friend" Hook (Direct Call-to-Action):**
+    *   *Visual:* Screen recording of a close multiplayer match with a bright arrow pointing to the share button.
+    *   *Text Overlay:* "Tag the friend who is too scared to 1v1 you in Warrior Ludo."
+    *   *Action:* Leverage the comment section for algorithmic engagement as tagged friends reply.
