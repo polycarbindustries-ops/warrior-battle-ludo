@@ -1862,3 +1862,15 @@ Here are concise, actionable notes to juice up *Warrior Battle Ludo* for Android
 *   **Juicy Dice Physics:** Use a lightweight 2D/3D physics engine (like Matter.js or Cannon.js) rather than canned animations. Allow players to swipe-to-throw with variable velocity, adding random torque so bounces feel genuinely unpredictable and physical.
 *   **Anticipation & Screen Shake:** When a token is about to capture an enemy or a 6 is rolled, trigger a micro-screen shake (translate canvas by ±3px for 150ms) combined with a pitch-bend audio riser to spike player adrenaline.
 *   **Dynamic Soundscapes:** Implement a subtle, epic war-drum loop for background music that intensifies (higher tempo/more layers) only when a player's token enters the home stretch or is locked in a multi-capture battle zone.
+
+
+---
+### [2026-12-28 02:50 UTC] Smart AI bot heuristics for Ludo (capture priority, safe tiles, home run)
+
+Here are concise, actionable AI heuristics for 'Warrior Battle Ludo' on Android:
+
+*   **Prioritize Opponent Captures (Aggression Score):** Assign a high heuristic weight to moves that knock an enemy token back to base. If a capture is possible within 1–6 steps, execute it unless moving a home-run token is strictly necessary for a win.
+*   **Prioritize Safe Tile / Star Occupancy:** When multiple tokens can move, favor landing on global safe zones (stars/globes). If unavailable, calculate risk: prefer moves that end on normal tiles *behind* enemy blockade thresholds rather than exposed ones.
+*   **Incentivize Home Run / Goal Progression:** Give incremental scoring weight to tokens advancing closer to the home stretch. Once a token enters the home column, make pushing it to the finish line the absolute priority to secure points and free up board maneuverability.
+*   **Form Blockades & Protect Trailers:** Award bonus points for pairing two AI tokens on the same tile to create a blockade (if game rules permit). If no blockade is possible, prioritize moving your *trailing* token to catch up rather than over-extending the leader.
+*   **Risk-Reward Dice Roll Mapping:** When rolling multiple tokens, use a simple minimax or weighted-sum function: `Score = (CaptureValue * 5) + (SafeTileBonus * 3) + (HomeProgress * 2) - (ExposureRisk * 4)`. Pick the token yielding the highest score for the current die value.
