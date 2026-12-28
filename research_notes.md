@@ -2012,3 +2012,12 @@ Here are concise, actionable short-form video hooks for **Warrior Battle Ludo**:
     *   *Visual:* Zooming in on a specific character ability or special board tile.
     *   *Text Overlay:* "Most players don't know this Warrior Battle Ludo trick..."
     *   *Action:* Quickly demonstrate a hidden strategy (e.g., specific placement to block opponents or combo attacks) in under 5 seconds to boost retention and replay loops.
+
+
+---
+### [2026-12-28 16:43 UTC] Ludo King UI/UX retention hooks and how Warrior Battle Ludo can do them better
+
+Here are concise, actionable UI/UX retention hooks inspired by Ludo King, tailored to elevate *Warrior Battle Ludo* on Android using HTML5/Capacitor:
+
+*   **Implement "Win Streaks" & Progressive Daily Rewards**
+    *   *
