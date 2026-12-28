@@ -1973,3 +1973,15 @@ Here are concise, practical implementation notes for **Warrior Battle Ludo** usi
 *   **Implement Room Presence via `.info/connected`:** Track player connectivity directly in the database using `/rooms/{roomId}/players/{uid}/isOnline`. Set `onDisconnect().set(false)` upon joining so dropped players or app crashes instantly flag as disconnected for UI updates.
 *   **Atomic State Updates with Transactions:** Avoid race conditions when two players roll or capture a piece simultaneously. Use `database.ref('rooms/' + roomId).transaction(currentData => { ... })` for core game moves to ensure data integrity.
 *   **Lightweight Local Reconnect Queue:** Cache critical outgoing actions (like dice rolls or moves) in local storage if the network drops. Upon reconnect (`.info/connected` turning true), push the missing state delta to sync the board before accepting new inputs.
+
+
+---
+### [2026-12-28 14:48 UTC] Power-up tile balancing (Dash, Swap, Shield, Double Roll) in battle Ludo
+
+Here are concise, actionable balance notes for **Warrior Battle Ludo**:
+
+*   **Dash Tile (+3 Steps):** Limit to forward movement only and restrict activation if it overshoots the home zone by more than 1 tile to prevent frustrating, unavoidable bounces.
+*   **Swap Tile (Position Exchange):** Prevent swapping with tokens currently protected by a Shield or resting in the safe Home stretch to avoid griefing loops.
+*   **Shield Tile (1-Turn Invulnerability):** Cap the shield duration strictly to the *next incoming attack* or the player's next turn (whichever comes first) to prevent stalling the board.
+*   **Double Roll (Extra Turn):** Cap consecutive triggers to a maximum of 2 per turn; grant the extra roll *after* movement resolves to prevent physics/state-machine glitches in Capacitor.
+*   **Capacitor/Mobile Performance:** Queue power-up animation triggers locally via CSS/JS before syncing game state to the server/storage to ensure zero-lag touch response on low-end Android devices.
