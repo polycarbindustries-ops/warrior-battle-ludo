@@ -1937,3 +1937,15 @@ Here are concise, actionable UI/UX retention hooks inspired by Ludo King, tailor
 *   **Actionable Social "Taunts" & Quick Emotes:** Ludo King thrives on competitive friction via emojis. Integrate a floating, low-latency WebSockets/Capacitor-friendly quick-emote wheel featuring warrior battle cries and rage icons, making losses feel personal and wins intensely rewarding.
 *   **Quest-Driven Battle Pass (Warrior Path):** Instead of static achievements, use a seasonal, dual-track (free/premium) pass with visible milestones on the home screen. Reward players with unique dice skins, token effects, and avatar frames to artificially boost 7-day retention.
 *   **Aggressive "Quick Rematch" & Ghost Lobbies:** Friction kills retention. Post-match, instantly trigger a pulsing "Rematch" button alongside an automated bot-fill countdown if human opponents don't accept within 5 seconds, keeping HTML5 load times virtually zero.
+
+
+---
+### [2026-12-28 11:40 UTC] Fast 60 FPS board rendering and animation tips for Capacitor Android WebView
+
+Here are concise, actionable notes for achieving 60 FPS in your Capacitor Android game:
+
+*   **Force GPU Acceleration:** Apply `transform: translateZ(0)` or `will-change: transform, opacity` to animated board elements (pawns, dice) to force hardware rendering and keep work off the main thread.
+*   **Isolate DOM Layers:** Wrap moving pawns and static board components in separate container divs with `position: absolute` and `contain: strict`. This ensures Android's WebView only repaints the moving tokens, not the entire board.
+*   **Optimize CSS Transitions vs. JS:** Use CSS `transform` and `opacity` for smooth pawn movement and dice rolls. Avoid JavaScript-based animations (`setInterval`/`requestAnimationFrame` style DOM manipulation) to prevent UI thread blocking.
+*   **Downscale DOM/Canvas Resolution:** If rendering the board via HTML5 Canvas, explicitly set `canvas.width`/`height` to match CSS pixels multiplied by `window.devicePixelRatio` (capped at `2.0`), avoiding massive overdraw on high-density Android screens.
+*   **Eliminate Touch Latency:** Add `touch-action: manipulation;` to your CSS globally to remove the 300ms tap delay in Android WebViews, making piece movement feel instantaneous.
