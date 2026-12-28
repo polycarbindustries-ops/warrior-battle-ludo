@@ -1985,3 +1985,30 @@ Here are concise, actionable balance notes for **Warrior Battle Ludo**:
 *   **Shield Tile (1-Turn Invulnerability):** Cap the shield duration strictly to the *next incoming attack* or the player's next turn (whichever comes first) to prevent stalling the board.
 *   **Double Roll (Extra Turn):** Cap consecutive triggers to a maximum of 2 per turn; grant the extra roll *after* movement resolves to prevent physics/state-machine glitches in Capacitor.
 *   **Capacitor/Mobile Performance:** Queue power-up animation triggers locally via CSS/JS before syncing game state to the server/storage to ensure zero-lag touch response on low-end Android devices.
+
+
+---
+### [2026-12-28 15:41 UTC] Viral short-form video hooks (Reels/YouTube Shorts) for showcasing Warrior Battle Ludo
+
+Here are concise, actionable short-form video hooks for **Warrior Battle Ludo**:
+
+*   **The "Betrayal/Rage" Hook (Relatable Drama):**
+    *   *Visual:* Split-screen gameplay with dramatic sound effects. 
+    *   *Text Overlay:* "POV: Your best friend hits your main warrior right before the finish line." 
+    *   *Action:* Show the capture animation, followed by a quick camera pan to an exaggerated angry face or head-in-hands reaction.
+*   **The "Flex" Hook (High-Stakes Comeback):**
+    *   *Visual:* A 1% win-rate scenario.
+    *   *Text Overlay:* "They thought they won. Watch this 200 IQ Warrior Battle."
+    *   *Action:* Rapidly cut through a sequence where you roll the exact number needed, wipe out three opponents in a row, and capture the crown.
+*   **The "Nostalgia vs. Chaos" Hook (Quick Comparison):**
+    *   *Visual:* Fast text flashing on screen.
+    *   *Text Overlay:* "Regular Ludo is boring. Try Ludo with *combat*."
+    *   *Action:* Showcase a standard Ludo movement side-by-side with a Warrior Battle Ludo combat/ability clash to instantly highlight the unique selling proposition (USP).
+*   **The "Challenge" Hook (Community Engagement):**
+    *   *Visual:* Direct-to-camera or gameplay background.
+    *   *Text Overlay:* "I bet you can't beat this impossible bot/level in Warrior Battle Ludo."
+    *   *Action:* Play a tense, fast-paced endgame. End the video abruptly right before the final roll, prompting users to comment "I can" or download the game to try it.
+*   **The "Secret Mechanic" Hook (Curiosity):**
+    *   *Visual:* Zooming in on a specific character ability or special board tile.
+    *   *Text Overlay:* "Most players don't know this Warrior Battle Ludo trick..."
+    *   *Action:* Quickly demonstrate a hidden strategy (e.g., specific placement to block opponents or combo attacks) in under 5 seconds to boost retention and replay loops.
