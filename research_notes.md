@@ -1828,3 +1828,25 @@ Here are concise, actionable short-form video hooks for **Warrior Battle Ludo**:
 *   **The "Nostalgia vs. Chaos" Hook:** Show side-by-side or split-screen footage of traditional boring board game Ludo vs. *Warrior Battle Ludo* with screen-shake, particle effects, and combat sound effects. Text: *"We ruined Ludo... and it’s amazing."*
 *   **The "Rage/Clutch Win" Hook:** A screen recording of a desperate, last-ditch 6 roll that triggers a battle animation to secure a win. Text overlay: *"How to lose all your friends in 10 seconds (Tutorial)."* End with a clear call-to-action: *"Download free on Android."* 
 *   **Visual-First Hook (No Text):** Start the video *mid-explosion/combat animation* on the board with zero context for 1 second. Then zoom out to show it’s a Ludo game. Text: *"Not your grandma's Ludo."*
+
+
+---
+### [2026-12-28 00:42 UTC] Ludo King UI/UX retention hooks and how Warrior Battle Ludo can do them better
+
+Here are concise, actionable notes for **Warrior Battle Ludo** to adopt and improve upon Ludo King's retention hooks:
+
+*   **Implement Tiered Daily Login Streaks with "Warrior" Lore**
+    *   *Ludo King hook:* Basic coin/dice roll calendar.
+    *   *Warrior Battle Ludo upgrade:* Tie streaks to character progression. Day 1 = Basic Shield, Day 7 = Epic Hero Fragment. Add a 30-day "Battle Pass" track to force daily habit loops.
+*   **Add "Quick-Revenge" Push Notifications & Reminders**
+    *   *Ludo King hook:* Generic "Your turn!" alerts.
+    *   *Warrior Battle Ludo upgrade:* Use character-driven, competitive push copy: *"OrcLord is destroying your base in Ludo Arena! Defend your rank now!"* Include Android 13 actionable notification buttons ("Rematch" / "Roll Now").
+*   **Gamify the Waiting State with Mini-Battles**
+    *   *Ludo King hook:* Dead air or static ads while waiting for matchmaking/opponents.
+    *   *Warrior Battle Ludo upgrade:* Allow players to tap a "Training Dummy" during matchmaking to earn bonus gold, or spin a quick "Loot Wheel" when an opponent takes too long on their turn.
+*   **Introduce "Clan Wars" & Async Guild Buffs**
+    *   *Ludo King hook:* Basic friend lists and private rooms.
+    *   *Warrior Battle Ludo upgrade:* Form Factions (Knights vs. Orcs). Give weekly rewards for the faction with the most wins, creating social pressure and FOMO to keep playing.
+*   **Leverage Haptic Feedback & Audio Stings for Near-Misses**
+    *   *Ludo King hook:* Standard digital sounds.
+    *   *Warrior Battle Ludo upgrade:* Use Capacitor's haptic plugin to deliver distinct heavy vibrations when a pawn is captured or barely escapes capture, maximizing the dopamine hit of high-stakes dice rolls.
