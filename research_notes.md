@@ -2021,3 +2021,15 @@ Here are concise, actionable UI/UX retention hooks inspired by Ludo King, tailor
 
 *   **Implement "Win Streaks" & Progressive Daily Rewards**
     *   *
+
+
+---
+### [2026-12-28 17:39 UTC] Best sound effects, haptics, and dice physics juice for mobile Ludo games
+
+Here are concise, actionable notes for *Warrior Battle Ludo* on Android:
+
+*   **Tactile Dice Rolls:** Trigger a short, sharp haptic tick (`Haptics.impact({ style: ImpactStyle.Light })`) every time the 3D dice bounding box collides with the board, culminating in a heavy thud (`ImpactStyle.Heavy`) on the final rest.
+*   **Procedural Audio Pitch Shifting:** Don't use a static token-move sound. Slightly randomize the pitch (±10%) of wood/stone thuds on each step to eliminate audio fatigue during rapid gameplay.
+*   **Juicy Capture & Combat SFX:** Pair token captures with a heavy bass drop combined with a sword-clash SFX and a medium-to-heavy haptic vibration to make defeating opponents feel genuinely rewarding.
+*   **Anticipation Slow-Mo:** When the dice is tumbling toward a winning move or home stretch, subtly slow the physics timestep by 20% for the final 0.5 seconds to build psychological tension.
+*   **Capacitor Optimization:** Preload all audio assets using HTML5 Web Audio API (avoiding DOM audio lag) and keep haptic triggers strictly throttled to prevent UI thread blocking on lower-end Android devices.
