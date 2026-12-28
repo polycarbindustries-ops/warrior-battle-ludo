@@ -1949,3 +1949,15 @@ Here are concise, actionable notes for achieving 60 FPS in your Capacitor Androi
 *   **Optimize CSS Transitions vs. JS:** Use CSS `transform` and `opacity` for smooth pawn movement and dice rolls. Avoid JavaScript-based animations (`setInterval`/`requestAnimationFrame` style DOM manipulation) to prevent UI thread blocking.
 *   **Downscale DOM/Canvas Resolution:** If rendering the board via HTML5 Canvas, explicitly set `canvas.width`/`height` to match CSS pixels multiplied by `window.devicePixelRatio` (capped at `2.0`), avoiding massive overdraw on high-density Android screens.
 *   **Eliminate Touch Latency:** Add `touch-action: manipulation;` to your CSS globally to remove the 300ms tap delay in Android WebViews, making piece movement feel instantaneous.
+
+
+---
+### [2026-12-28 12:47 UTC] Fair rewarded ads and coin economy design for casual board games
+
+Here are concise, actionable notes for designing a fair rewarded ad and coin economy for *Warrior Battle Ludo*:
+
+*   **Cap Daily Rewarded Ads (Cap at 3-5/day):** Limit players to 3 to 5 rewarded ads per day for soft currency (coins) to prevent economy inflation and burnout. Tie high-value rewards (e.g., entry fees for special "Warrior Tournaments") directly to ad views to maintain high perceived value.
+*   **Implement Dynamic Ad Pricing:** Scale coin rewards based on the player’s current balance or match stakes. For example, if a standard match costs 100 coins, reward 50 coins for an ad. If the player is completely broke, offer a "Bailout Bonus" (just enough for one standard match) to retain them without breaking the macro-economy.
+*   **Balance Soft Currency Sinks:** Ensure your coin sinks scale faster than generation. Balance the economy so coins are consistently drained through match entry fees, custom dice/token skins, and quick-respawn or "undo move" power-ups, preventing players from hoarding endless wealth.
+*   **Guarantee No Forced Interstitials Mid-Game:** Keep Ludo matches completely ad-free. Never trigger unskippable interstitial ads during gameplay or right after a high-tension win/loss, as this destroys the casual board game vibe. Only serve interstitials during menu transitions, capped at once every 10–15 minutes.
+*   **Use Capacitor-Ready Ad Plugins:** Integrate `capacitor-community/admob` for native Android deployment. Set up fallback logic: if a rewarded video fails to load due to poor connection (common on mobile), gracefully fallback to an offline soft-currency reward or a retry prompt rather than crashing the UI.
