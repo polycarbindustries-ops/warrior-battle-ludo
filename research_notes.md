@@ -1961,3 +1961,15 @@ Here are concise, actionable notes for designing a fair rewarded ad and coin eco
 *   **Balance Soft Currency Sinks:** Ensure your coin sinks scale faster than generation. Balance the economy so coins are consistently drained through match entry fees, custom dice/token skins, and quick-respawn or "undo move" power-ups, preventing players from hoarding endless wealth.
 *   **Guarantee No Forced Interstitials Mid-Game:** Keep Ludo matches completely ad-free. Never trigger unskippable interstitial ads during gameplay or right after a high-tension win/loss, as this destroys the casual board game vibe. Only serve interstitials during menu transitions, capped at once every 10–15 minutes.
 *   **Use Capacitor-Ready Ad Plugins:** Integrate `capacitor-community/admob` for native Android deployment. Set up fallback logic: if a rewarded video fails to load due to poor connection (common on mobile), gracefully fallback to an offline soft-currency reward or a retry prompt rather than crashing the UI.
+
+
+---
+### [2026-12-28 13:56 UTC] Online multiplayer room sync and reconnect handling with Firebase Realtime DB
+
+Here are concise, practical implementation notes for **Warrior Battle Ludo** using Firebase Realtime DB on Android via Capacitor:
+
+*   **Handle Mobile Lifecycle Drops:** Capacitor app states (`pause`/`resume`) and Android dozing kill WebSocket connections. Implement `firebase.database().goOffline()` and `goOnline()` inside Capacitor's App Plugin listeners to cleanly drop and re-establish sync.
+*   **Use Server Timestamps for Turn Timeouts:** Don't trust local device clocks. Store `lastActionTime: firebase.database.ServerValue.TIMESTAMP` in the room node. Evaluate timeouts via Firebase Cloud Functions or when any client reads the state to prevent cheating and auto-skip inactive players.
+*   **Implement Room Presence via `.info/connected`:** Track player connectivity directly in the database using `/rooms/{roomId}/players/{uid}/isOnline`. Set `onDisconnect().set(false)` upon joining so dropped players or app crashes instantly flag as disconnected for UI updates.
+*   **Atomic State Updates with Transactions:** Avoid race conditions when two players roll or capture a piece simultaneously. Use `database.ref('rooms/' + roomId).transaction(currentData => { ... })` for core game moves to ensure data integrity.
+*   **Lightweight Local Reconnect Queue:** Cache critical outgoing actions (like dice rolls or moves) in local storage if the network drops. Upon reconnect (`.info/connected` turning true), push the missing state delta to sync the board before accepting new inputs.
