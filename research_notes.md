@@ -2055,3 +2055,15 @@ Here are concise, actionable AI heuristics for 'Warrior Battle Ludo' on Android:
 * **Throttle Touch/Pointer Events:** Use `requestAnimationFrame` to batch touch move inputs instead of handling them directly on every `pointermove` event to prevent main-thread jank during drag actions.
 * **Simplify CSS & Shadows:** Avoid expensive CSS properties like `box-shadow`, `border-radius`, and heavy filters during active animations; bake shadows into static sprite assets instead.
 * **Lock WebView FPS:** Ensure your game loop relies on `requestAnimationFrame` and disable unnecessary background sync/timers to maintain a steady 60 FPS tick rate within the Android WebView.
+
+
+---
+### [2026-12-28 20:30 UTC] Fair rewarded ads and coin economy design for casual board games
+
+Here are concise, practical notes for designing a fair rewarded ad and coin economy for *Warrior Battle Ludo*:
+
+*   **Cap Daily Ad Rewards:** Limit players to 3–5 rewarded ads per day for currency (e.g., gold coins) to prevent ad fatigue and protect your in-app purchase (IAP) value.
+*   **Contextual Ad Triggers:** Offer high-value ad rewards only when players *need* them (e.g., bankrupt after a match, doubling a win streak, or unlocking a "Warrior" skin trial), rather than forcing pop-ups.
+*   **Dynamic Coin Sinks:** Balance the economy by introducing regular coin sinks—such as entry fees for higher-tier multiplayer boards, character upgrades, and cosmetic dice skins—so coins maintain real utility.
+*   **Capacitor AdMob Integration:** Use the `@capacitor-community/admob` plugin to preload rewarded ads during gameplay. Ensure offline fallback handling so the game doesn’t freeze if the player loses connection.
+*   **Fair-Value Exchange Formula:** Base ad rewards on gameplay time; 30 seconds of watching an ad should equal roughly 50-70% of the coins earned from winning an average match, keeping gameplay grind-free yet rewarding.
