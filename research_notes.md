@@ -2033,3 +2033,15 @@ Here are concise, actionable notes for *Warrior Battle Ludo* on Android:
 *   **Juicy Capture & Combat SFX:** Pair token captures with a heavy bass drop combined with a sword-clash SFX and a medium-to-heavy haptic vibration to make defeating opponents feel genuinely rewarding.
 *   **Anticipation Slow-Mo:** When the dice is tumbling toward a winning move or home stretch, subtly slow the physics timestep by 20% for the final 0.5 seconds to build psychological tension.
 *   **Capacitor Optimization:** Preload all audio assets using HTML5 Web Audio API (avoiding DOM audio lag) and keep haptic triggers strictly throttled to prevent UI thread blocking on lower-end Android devices.
+
+
+---
+### [2026-12-28 18:39 UTC] Smart AI bot heuristics for Ludo (capture priority, safe tiles, home run)
+
+Here are concise, actionable AI heuristics for 'Warrior Battle Ludo' on Android:
+
+*   **Prioritize Capturing Over Advancing:** Assign a high heuristic score to any move that knocks an opponent's piece back to base. If a capture is available within 1–6 steps, the AI should almost always take it to disrupt the player.
+*   **Safe Tile Stacking & Clustered Defense:** Value moves that land on designated Star/Globe safe tiles. If multiple AI pieces can group together to form a block (if your rules allow), prioritize that to create a choke point.
+*   **Risk-Reward Distance Calculation:** For standard moves, calculate the danger index of landing squares (number of opposing pieces 1–6 tiles behind). Prefer moving pieces that are already safe or far ahead over vulnerable pieces just leaving the yard.
+*   **Aggressive Yard Exiting:** Only trigger bringing a new piece out of the base on a roll of 6 *unless* the AI currently has zero pieces on the active board, in which case exiting base becomes absolute top priority.
+*   **Home Run Optimization:** Once a piece enters the home column, calculate exact-roll requirements strictly. Avoid wasting turns moving pieces past the home stretch if a closer piece can safely secure a winning point.
