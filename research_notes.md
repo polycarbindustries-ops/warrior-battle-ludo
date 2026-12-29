@@ -2208,3 +2208,15 @@ Here are concise, actionable balancing notes for **Warrior Battle Ludo**:
 *   **Swap Tile (Tactical Disruption):** Add a minimum distance threshold to prevent early-game griefing. *Implementation:* Only trigger if the target enemy is at least 8 tiles away from your start; otherwise, convert the tile to a standard Roll Boost (+2).
 *   **Shield Tile (Defense):** Introduce durability instead of permanent immunity. *Implementation:* Shield absorbs exactly *one* hostile interaction (Dash/Swap/Capture) before breaking and playing a shatter SFX.
 *   **Double Roll Tile (Economy):** Prevent infinite chaining loops. *Implementation:* Landing on a Double Roll grants an extra turn, but explicitly flag the subsequent roll as "immune
+
+
+---
+### [2026-12-29 15:41 UTC] Viral short-form video hooks (Reels/YouTube Shorts) for showcasing Warrior Battle Ludo
+
+Here are concise, actionable viral video hooks for **Warrior Battle Ludo**:
+
+*   **The 3-Second Rage Quit:** Open mid-game with a player landing on your main character’s winning tile, capturing your piece, and laughing. Overlay text: *"Friendship ended over a Ludo board."* Cut immediately to your real-life or animated counter-attack.
+*   **The "Unfair" Advantage Flex:** Show a clip of a standard Ludo match where someone is trapped in base. Suddenly, transition to your warrior character using a special skill/power-up to bust out. Caption: *"Normal Ludo is boring. We added combat."*
+*   **Split-Screen Expectation vs. Reality:** Top half: Classic Ludo gameplay (slow, frustrating dice rolls). Bottom half: *Warrior Battle Ludo* action (fast-paced battles, hero abilities, animations). Text: *"Stop playing the 150-year-old version."*
+*   **The Audio-Driven "Betrayal":** Use a trending dramatic audio track (e.g., intense boss music or a funny gasp sound effect). Show a close-up of a high-stakes capture right before the finish line, followed by the opponent's immediate retaliation. 
+*   **Developer Challenge Hook:** Look at the camera holding your phone running the game: *"I bet you can't beat my custom Warrior in under 2 minutes. Prove me wrong."* Drive direct app-store/download clicks in the comments.
