@@ -2135,3 +2135,15 @@ Here are concise, practical notes for implementing robust online multiplayer roo
 *   **Grace Period Reconnect Timer:** When a player disconnects, start a 30-second local/server countdown. Show a "Reconnecting..." banner to opponents. If the player returns and re-syncs state via `once()`, clear the timer; otherwise, forfeit them.
 *   **Idempotent State Sync:** Store the authoritative game state (board positions, current turn) in Firebase. When reconnecting, the Capacitor app should pull the latest state JSON once and rebuild the local UI instantly rather than replaying missed events.
 *   **Capacitor Lifecycle Integration:** Listen to `@capacitor/app` `appStateChange` events. When the app resumes from the background, immediately force a Firebase connection check (`database().goOnline()`) and re-verify room membership to handle stale sockets.
+
+
+---
+### [2026-12-29 07:06 UTC] Viral short-form video hooks (Reels/YouTube Shorts) for showcasing Warrior Battle Ludo
+
+Here are concise, actionable viral video hooks for **Warrior Battle Ludo**:
+
+*   **The "Betrayal" Hook:** Show split-screen gameplay of a intense 4-player match. Text overlay: *"When your best friend sends your general back to base 1 tile before victory."* Capture genuine rage/laughter reaction audio to drive comments and shares.
+*   **The "Feature Flex" Hook:** Highlight the combat/dice hybrid mechanic. Text: *"Regular Ludo is boring. In Warrior Battle Ludo, you HUNT your opponent's pieces."* Quick 3-second cut showing a dramatic capture animation and sound effect.
+*   **The "Unexpected Comeback" Hook:** Start with a losing board state (one piece cornered). Text: *"They thought I lost... watch this 200IQ play."* Fast-forward through a lucky high roll and a multi-kill sweep to win the match.
+*   **The "Local Multiplayer Chaos" Hook:** Film two people sitting on a couch playing on phones, knee-slapping or trash-talking. Text: *"Friendships are officially ending tonight."* Transition smoothly into the actual game UI showing real-time multiplayer action.
+*   **The "Nostalgia Twist" Hook:** Show an old-school physical Ludo board fading into the digital mobile screen. Text: *"We upgraded your childhood board game. Are you ready for war?"* End with a clear Call-to-Action (CTA): *"Download free on Android."*
