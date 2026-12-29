@@ -2169,3 +2169,11 @@ Here are concise, actionable UI/UX retention hooks inspired by Ludo King, and ho
 *   **Tactical Power-Up Progression (The "Warrior" Twist):**
     *   *Ludo King hook:* Strictly luck-based traditional gameplay.
     *   *WBL upgrade:* Introduce temporary, tactical skills tied to player level (e.g., "Shield Roll" or "Dash"). Display unlockable skill trees prominently on the pre-game lobby to drive long-term progression.
+
+
+---
+### [2026-12-29 10:43 UTC] Smart AI bot heuristics for Ludo (capture priority, safe tiles, home run)
+
+Here are concise, actionable AI heuristics for *Warrior Battle Ludo*:
+
+*   **Prioritize Captures (High
