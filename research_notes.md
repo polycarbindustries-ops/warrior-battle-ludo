@@ -2099,3 +2099,15 @@ Here are concise, actionable balance notes for *Warrior Battle Ludo*:
 Here are concise, actionable short-form video hooks for **Warrior Battle Ludo**:
 
 *   **The "Betrayal/Revenge" Hook:** Start mid-game with text overlay: *"When your best friend sends your max-level warrior back to base on the final tile."* Cut to real-life face
+
+
+---
+### [2026-12-29 01:07 UTC] Best sound effects, haptics, and dice physics juice for mobile Ludo games
+
+Here are concise, actionable audio, haptic, and juice notes for *Warrior Battle Ludo*:
+
+*   **Tactile Dice Rolls:** Trigger low-latency haptic ticks (e.g., Android `VibrationEffect.createPredefined(EFFECT_TICK)`) synchronized *every time* the 3D dice mesh collides with the board or walls during the physics roll.
+*   **Combat Audio Stings:** Layer audio: play a heavy wooden "clack" for normal moves, but trigger a sharp sword-clash and metallic echo when a warrior captures/kills an opponent token.
+*   **Anticipation Bounce (Juice):** Scale up the active token’s sprite by 115% with a quick ease-out bounce loop while waiting for the player to move, signaling it's their turn without cluttering the UI.
+*   **Procedural Shake on Six:** Fire a medium-strength device vibration and apply a 0.2-second screen-shake to the HTML5 canvas container whenever a player rolls a 6 or lands a safe-zone capture.
+*   **Audio Ducking for Background Music:** Keep the whimsical battle theme at 30% volume, instantly ducking it lower when high-priority events (dice rolls, kills, winning jingles) fire to keep SFX punchy on mobile speakers.
