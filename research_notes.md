@@ -2266,3 +2266,15 @@ Here are concise, actionable notes for 'Warrior Battle Ludo' on Firebase Realtim
 *   **Configure an Aggressive Reconnect Window:** Give disconnected players a 15-second grace period. Use Firebase `.info/connected` combined with `onDisconnect()` triggers to automatically update status if the WebSocket drops unexpectedly.
 *   **Enforce Turn-Skipping via Cloud Functions:** If a player's reconnect timer expires, trigger a Firebase Cloud Function to safely skip their turn, update the active player index, and push the updated state to keep the match moving.
 *   **Resync State on Foreground/Reconnect:** When the Capacitor app fires `resume` or reconnects to the network, immediately fetch the latest `/rooms/{roomCode}` snapshot and reconcile local Redux/State to prevent out-of-sync board states.
+
+
+---
+### [2026-12-29 22:27 UTC] Power-up tile balancing (Dash, Swap, Shield, Double Roll) in battle Ludo
+
+Here are concise, actionable balance notes for **Warrior Battle Ludo**:
+
+*   **Cap Dash Tile Range to 2–3 Spaces:** Prevent board-breaking skips by limiting Dash movement, ensuring players can't consistently bypass high-stakes choke points or combat zones.
+*   **Add a 1-Turn "Stun" to Swap:** Force the player who initiates a Swap to lose their next turn or combat advantage, balancing the sudden positional dominance with a tactical cooldown.
+*   **Implement Durability on Shield:** Make Shields absorb *one* hostile attack, debuff, or displacement effect rather than lasting indefinitely, preventing camping and unbreakable defenses.
+*   **Cap Double Roll to Single Stack:** Restrict players from hoarding or stacking multiple Double Rolls in a single turn to eliminate runaway RNG blowouts and unfair multi-kills.
+*   **Trigger Animations under 400ms:** Optimize all power-up visual triggers for Capacitor/Android to ensure snappy 60fps performance, preventing input lag during chaotic multi-player turns.
