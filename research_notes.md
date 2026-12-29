@@ -2189,3 +2189,11 @@ Here are concise, actionable notes for **Warrior Battle Ludo**:
 *   **Loss-Mitigation "Revives":** Allow players to watch an ad to undo a catastrophic move (e.g., getting sent back to the yard) once per match. This ties ad viewing directly to high emotional value.
 *   **Inflation-Proof Sinks:** Price premium cosmetic dice skins and "Warrior" avatars in millions of coins, but tie daily upkeep or "tournament entry fees" to smaller amounts to continuously drain the economy.
 *   **Capacitor Admob/Plugin Reliability:** Implement a fallback handler in your Capacitor bridge (like `@capacitor-community/admob`) so if a rewarded ad fails to load, players instantly receive a fallback micro-reward (e.g., 50 soft coins) to maintain trust and engagement.
+
+
+---
+### [2026-12-29 13:53 UTC] Online multiplayer room sync and reconnect handling with Firebase Realtime DB
+
+Here are concise, actionable notes for your HTML5/Capacitor Android game:
+
+*   **Atomic State & Presence:** Use Firebase Realtime Database (FRD) `.info
