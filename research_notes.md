@@ -2111,3 +2111,15 @@ Here are concise, actionable audio, haptic, and juice notes for *Warrior Battle 
 *   **Anticipation Bounce (Juice):** Scale up the active token’s sprite by 115% with a quick ease-out bounce loop while waiting for the player to move, signaling it's their turn without cluttering the UI.
 *   **Procedural Shake on Six:** Fire a medium-strength device vibration and apply a 0.2-second screen-shake to the HTML5 canvas container whenever a player rolls a 6 or lands a safe-zone capture.
 *   **Audio Ducking for Background Music:** Keep the whimsical battle theme at 30% volume, instantly ducking it lower when high-priority events (dice rolls, kills, winning jingles) fire to keep SFX punchy on mobile speakers.
+
+
+---
+### [2026-12-29 03:55 UTC] Fast 60 FPS board rendering and animation tips for Capacitor Android WebView
+
+Here are concise, practical tips for smooth 60 FPS rendering and animation in your Capacitor Android game:
+
+*   **Enforce Hardware Acceleration:** Force the WebView to use the GPU for all movements and scaling by applying `transform: translate3d(0,0,0)` or `will-change: transform, opacity` to the game board and moving tokens.
+*   **Use CSS/JS Animations Over DOM Repaints:** Animate board elements strictly via CSS transitions/animations or Web Animations API (`transform`, `opacity`). Never animate layout properties like `top`, `left`, `width`, or `height`, which trigger costly layout reflows.
+*   **Render the Board on a HTML5 Canvas:** If DOM node counts are high (dice, tokens, UI overlays), render the static Ludo board and background to a 2D Canvas (or WebGL), and reserve DOM elements only for interactive touch targets.
+*   **Throttle Touch & Animation Frames:** Always wrap continuous animations in `requestAnimationFrame()` instead of `setInterval` or `setTimeout`. Debounce touch inputs on the Android WebView to prevent event-queue clogging during fast dice rolls.
+*   **Disable Overscroll & Tap Highlights:** Prevent Android WebView default touch behaviors—
