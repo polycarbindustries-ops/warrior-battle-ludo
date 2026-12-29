@@ -2278,3 +2278,15 @@ Here are concise, actionable balance notes for **Warrior Battle Ludo**:
 *   **Implement Durability on Shield:** Make Shields absorb *one* hostile attack, debuff, or displacement effect rather than lasting indefinitely, preventing camping and unbreakable defenses.
 *   **Cap Double Roll to Single Stack:** Restrict players from hoarding or stacking multiple Double Rolls in a single turn to eliminate runaway RNG blowouts and unfair multi-kills.
 *   **Trigger Animations under 400ms:** Optimize all power-up visual triggers for Capacitor/Android to ensure snappy 60fps performance, preventing input lag during chaotic multi-player turns.
+
+
+---
+### [2026-12-29 23:27 UTC] Viral short-form video hooks (Reels/YouTube Shorts) for showcasing Warrior Battle Ludo
+
+Here are concise, actionable viral video hooks for **Warrior Battle Ludo**:
+
+*   **The "Betrayal/Revenge" Hook:** Show a clip of a player capturing an opponent's safe piece right before the finish line, overlaid with text: *"Friendships ended over this move."* Use dramatic sound effects to amplify the betrayal.
+*   **The "Unexpected Comeback" Hook:** Start with a board state showing one player losing badly (e.g., all pieces at the start), cut quickly to a lucky 6 roll and a decisive multi-kill. Caption: *"Never give up in Warrior Battle Ludo."*
+*   **The "Real-Life vs. Digital" Split-Screen:** Show two friends playing side-by-side on their phones, screaming and laughing at each other, cut with gameplay footage of the exact moment a piece gets slashed. Caption: *"Board game night is dead. Do this instead."*
+*   **The "ASMR/Satisfying Sound" Hook:** Mute the background music and crank up the audio design—focus purely on the crisp sounds of dice rolling, sword slashes, and coin drops. Caption: *"The most satisfying sound on mobile."*
+*   **The "Challenge a Friend" CTA Hook:** Showcase a fast-paced 4-player chaotic moment and end the 7-second video with on-screen text: *"Tag the 3 friends who would ruin your winning streak."* (Drives comments and algorithm push).
