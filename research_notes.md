@@ -2197,3 +2197,14 @@ Here are concise, actionable notes for **Warrior Battle Ludo**:
 Here are concise, actionable notes for your HTML5/Capacitor Android game:
 
 *   **Atomic State & Presence:** Use Firebase Realtime Database (FRD) `.info
+
+
+---
+### [2026-12-29 14:41 UTC] Power-up tile balancing (Dash, Swap, Shield, Double Roll) in battle Ludo
+
+Here are concise, actionable balancing notes for **Warrior Battle Ludo**:
+
+*   **Dash Tile (Offense/Mobility):** Cap movement to +6 steps max or cap at the next corner/opponent. *Implementation:* If rolled value is $X$, move $X + 3$ (capped at board safety limits to prevent accidental overshooting home).
+*   **Swap Tile (Tactical Disruption):** Add a minimum distance threshold to prevent early-game griefing. *Implementation:* Only trigger if the target enemy is at least 8 tiles away from your start; otherwise, convert the tile to a standard Roll Boost (+2).
+*   **Shield Tile (Defense):** Introduce durability instead of permanent immunity. *Implementation:* Shield absorbs exactly *one* hostile interaction (Dash/Swap/Capture) before breaking and playing a shatter SFX.
+*   **Double Roll Tile (Economy):** Prevent infinite chaining loops. *Implementation:* Landing on a Double Roll grants an extra turn, but explicitly flag the subsequent roll as "immune
