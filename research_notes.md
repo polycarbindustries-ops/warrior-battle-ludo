@@ -2123,3 +2123,15 @@ Here are concise, practical tips for smooth 60 FPS rendering and animation in yo
 *   **Render the Board on a HTML5 Canvas:** If DOM node counts are high (dice, tokens, UI overlays), render the static Ludo board and background to a 2D Canvas (or WebGL), and reserve DOM elements only for interactive touch targets.
 *   **Throttle Touch & Animation Frames:** Always wrap continuous animations in `requestAnimationFrame()` instead of `setInterval` or `setTimeout`. Debounce touch inputs on the Android WebView to prevent event-queue clogging during fast dice rolls.
 *   **Disable Overscroll & Tap Highlights:** Prevent Android WebView default touch behaviors—
+
+
+---
+### [2026-12-29 05:44 UTC] Online multiplayer room sync and reconnect handling with Firebase Realtime DB
+
+Here are concise, practical notes for implementing robust online multiplayer room sync and reconnect handling in *Warrior Battle Ludo* using Firebase Realtime Database:
+
+*   **Database Path Structure:** Organize data cleanly: `/rooms/{roomId}/state` for game turns/dice rolls, and `/rooms/{roomId}/players/{uid}` for connection status (`connected: true/false` and `lastActive: timestamp`).
+*   **Heartbeat & Disconnect Handling (`onDisconnect()`):** Use Firebase's `onDisconnect()` to automatically set a player’s `connected` flag to `false` and update `lastActive` when the app goes to the background or loses internet.
+*   **Grace Period Reconnect Timer:** When a player disconnects, start a 30-second local/server countdown. Show a "Reconnecting..." banner to opponents. If the player returns and re-syncs state via `once()`, clear the timer; otherwise, forfeit them.
+*   **Idempotent State Sync:** Store the authoritative game state (board positions, current turn) in Firebase. When reconnecting, the Capacitor app should pull the latest state JSON once and rebuild the local UI instantly rather than replaying missed events.
+*   **Capacitor Lifecycle Integration:** Listen to `@capacitor/app` `appStateChange` events. When the app resumes from the background, immediately force a Firebase connection check (`database().goOnline()`) and re-verify room membership to handle stale sockets.
