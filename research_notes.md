@@ -2254,3 +2254,15 @@ Here are concise, actionable tips to achieve 60 FPS for *Warrior Battle Ludo* on
 *   **Promote Layers (`will-change`):** Apply `will-change: transform;` and `transform: translateZ(0)` to moving pawns and dice in CSS to force GPU hardware acceleration and prevent CPU repaint bottlenecks.
 *   **Offscreen Canvas for the Board:** Render the static Ludo board grid and background once to an offscreen HTML5 `<canvas>` (or SVG), then treat it as a single static image layer. Only redraw the active pawn and dice layer during animations.
 *   **Decouple Logic from Render (`requestAnimationFrame`):** Never run game state loops with `setInterval` or `setTimeout`. Use `requestAnimationFrame` for all pawn movement animations to
+
+
+---
+### [2026-12-29 21:32 UTC] Online multiplayer room sync and reconnect handling with Firebase Realtime DB
+
+Here are concise, actionable notes for 'Warrior Battle Ludo' on Firebase Realtime DB sync and reconnection:
+
+*   **Implement Room State Architectures:** Structure DB paths as `/rooms/{roomCode}/` containing `gameState` (board state, current turn, dice value) and `/players/{uid}/` containing connection status (`online`, `lastPing`). 
+*   **Handle App Lifecycle & Background Drops:** Use Capacitor's `AppState` plugin to detect when the app is backgrounded/minimized. On `pause`, write `{ online: false, lastPing: firebase.database.ServerValue.TIMESTAMP }` to the player's node.
+*   **Configure an Aggressive Reconnect Window:** Give disconnected players a 15-second grace period. Use Firebase `.info/connected` combined with `onDisconnect()` triggers to automatically update status if the WebSocket drops unexpectedly.
+*   **Enforce Turn-Skipping via Cloud Functions:** If a player's reconnect timer expires, trigger a Firebase Cloud Function to safely skip their turn, update the active player index, and push the updated state to keep the match moving.
+*   **Resync State on Foreground/Reconnect:** When the Capacitor app fires `resume` or reconnects to the network, immediately fetch the latest `/rooms/{roomCode}` snapshot and reconcile local Redux/State to prevent out-of-sync board states.
