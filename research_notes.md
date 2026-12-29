@@ -2244,3 +2244,13 @@ Here are concise, actionable notes for **Warrior Battle Ludo**:
 *   **Predictable, Fast Physics:** Don't use heavy, slow 3D physics for the dice. Use lightweight 2D rigidbodies with pre-set bounce animations and randomized final rotations so rolls feel fast, snappy, and responsive on low-end Android devices.
 *   **Anticipation Ticks:** As the dice tumble or a timer ticks down before a forced move, play a rapid series of high-pitched wooden clicks paired with faint micro-haptics to spike player tension.
 *   **Dynamic Audio Layering:** Duck background combat music by 30% whenever a player rolls a six or triggers a capture event, ensuring crucial game-state audio cues cut cleanly through the mix.
+
+
+---
+### [2026-12-29 19:43 UTC] Fast 60 FPS board rendering and animation tips for Capacitor Android WebView
+
+Here are concise, actionable tips to achieve 60 FPS for *Warrior Battle Ludo* on Android WebView via Capacitor:
+
+*   **Promote Layers (`will-change`):** Apply `will-change: transform;` and `transform: translateZ(0)` to moving pawns and dice in CSS to force GPU hardware acceleration and prevent CPU repaint bottlenecks.
+*   **Offscreen Canvas for the Board:** Render the static Ludo board grid and background once to an offscreen HTML5 `<canvas>` (or SVG), then treat it as a single static image layer. Only redraw the active pawn and dice layer during animations.
+*   **Decouple Logic from Render (`requestAnimationFrame`):** Never run game state loops with `setInterval` or `setTimeout`. Use `requestAnimationFrame` for all pawn movement animations to
