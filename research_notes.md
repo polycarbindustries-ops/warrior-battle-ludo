@@ -2177,3 +2177,15 @@ Here are concise, actionable UI/UX retention hooks inspired by Ludo King, and ho
 Here are concise, actionable AI heuristics for *Warrior Battle Ludo*:
 
 *   **Prioritize Captures (High
+
+
+---
+### [2026-12-29 12:45 UTC] Fair rewarded ads and coin economy design for casual board games
+
+Here are concise, actionable notes for **Warrior Battle Ludo**:
+
+*   **Cap Capped Daily Ad Revenue:** Limit rewarded ads to 5 per player/day to prevent currency inflation and game fatigue. Use Firebase Remote Config to adjust this dynamically without app updates.
+*   **Skill-Gated Ad Multipliers:** Offer a 2x coin multiplier *only* after a win, but make it contingent on a quick tactical choice or mini-board interaction, preventing "idle ad-farming."
+*   **Loss-Mitigation "Revives":** Allow players to watch an ad to undo a catastrophic move (e.g., getting sent back to the yard) once per match. This ties ad viewing directly to high emotional value.
+*   **Inflation-Proof Sinks:** Price premium cosmetic dice skins and "Warrior" avatars in millions of coins, but tie daily upkeep or "tournament entry fees" to smaller amounts to continuously drain the economy.
+*   **Capacitor Admob/Plugin Reliability:** Implement a fallback handler in your Capacitor bridge (like `@capacitor-community/admob`) so if a rewarded ad fails to load, players instantly receive a fallback micro-reward (e.g., 50 soft coins) to maintain trust and engagement.
