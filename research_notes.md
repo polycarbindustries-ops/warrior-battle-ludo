@@ -2408,3 +2408,15 @@ Here are concise, actionable notes on how *Warrior Battle Ludo* can adapt and im
 *   **Haptic & Visual "Juice" on Critical Rolls:**
     *   *Ludo King:* Standard UI feedback.
     *   *Warrior Battle Ludo:* Leverage Capacitor’s `Haptics` plugin for heavy vibration on rolling a 6 or capturing an enemy, paired with quick particle effects. Sensory reinforcement makes winning feel immensely satisfying, driving the "one more game" loop.
+
+
+---
+### [2026-12-30 09:43 UTC] Best sound effects, haptics, and dice physics juice for mobile Ludo games
+
+Here are concise, actionable notes for *Warrior Battle Ludo* on Android:
+
+*   **Tactile Dice Rolls:** Trigger a short, crisp haptic `light` tick on every bounce off the board walls, and a heavier `medium` impact thud when the dice finally settles to sell the physical weight.
+*   **Procedural Audio Pitch-Shifting:** Avoid audio fatigue by slightly randomizing the pitch (±10%) of wood-clack token moves and dice rolls so repetitive sounds never grate on the player's ears.
+*   **Anticipation "Juice":** Freeze the physics engine for 150ms right before the dice stops, accompanied by a rising pitch sweep and a `heavy` heartbeat haptic to maximize tension on critical rolls.
+*   **Combat Audio Stings:** Layer a satisfying metallic "clash" or fantasy sword-hit sound over the standard token capture sound effect whenever a warrior knocks an opponent back to base.
+*   **Lightweight Physics Tuning:** Use Matter.js or Cannon.js with a capped frame rate (60fps) for the dice roll; pre-calculate simple bounce trajectories if mobile performance dips, masking the shortcut with instant particle dust puffs.
