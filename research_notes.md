@@ -2375,3 +2375,14 @@ Here are concise, actionable balance notes for **Warrior Battle Ludo**:
 *   **Durability-Based Shielding:** Limit the Shield to absorb *one* hostile effect (e.g., a capture or another swap) rather than permanent immunity, preventing stalemates in the endgame.
 *   **Mitigate Double Roll RNG:** Pair Double Roll with a tactical trade-off—e.g., movement speed is doubled, but landing on any tile triggers its negative effect automatically, or the second move cannot capture enemy tokens.
 *   **Dynamic Tile Spawns via Match Timer:** Prevent camping on OP tiles by having power-up squares shift positions or expire every 5 turns, forcing constant player movement and mobile-friendly pacing.
+
+
+---
+### [2026-12-30 07:59 UTC] Viral short-form video hooks (Reels/YouTube Shorts) for showcasing Warrior Battle Ludo
+
+Here are concise, practical video hooks for **Warrior Battle Ludo** tailored for Reels/Shorts:
+
+*   **The "Betrayal/Revenge" Hook:** Show a clip of a player getting knocked home right before winning, overlaid with text: *"Never trust your best friend in Warrior Battle Ludo."* Cut immediately to rolling a 6 and destroying their piece.
+*   **The "Unexpected Mechanic" Hook:** Highlight the game's unique combat/action elements (not standard Ludo). Hook text: *"Ludo, but your tokens actually fight back."* Show a quick battle animation or special ability triggering.
+*   **The "Last-Second Comeback" Hook:** Start mid-game with the player losing badly (only 1 piece left vs. opponent's full board). Text: *"Down to my last life… watch this insane comeback."* Show the winning roll and execution.
+*   **The "Rage vs. Victory" Split Screen:** Use a split-screen format. Top half: A streamer/player yelling in mock rage at a L
