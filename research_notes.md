@@ -2537,3 +2537,15 @@ Here are concise, actionable notes for designing a fair rewarded ad and coin eco
 *   **Tie Coins to Progression, Not P2W:** Make coins essential for cosmetic unlocks (custom dice, warrior skins, boards) and entry fees for high-stakes matches, keeping core gameplay strictly skill-based (pay-to-customize, free-to-win).
 *   **Capacitor AdMob Integration Strategy:** Implement pre-loading via `capacitor-community/admob` plugins during menu navigation so ads serve instantly without causing lag spikes on lower-end Android devices.
 *   **Daily Login Streak Multiplier:** Reward consistent daily logins with escalating coin bonuses, but require a quick 15-second video ad to claim a "2x Mega Bonus" to drive daily active users (DAU) and ad impressions naturally.
+
+
+---
+### [2026-12-30 21:31 UTC] Online multiplayer room sync and reconnect handling with Firebase Realtime DB
+
+Here are concise, practical notes for **Warrior Battle Ludo** using Firebase Realtime DB on Android/Capacitor:
+
+*   **Atomic Room Creation & Joining:** Use Firebase transactions (`runTransaction`) when a player joins a room to prevent race conditions and over-filling (e.g., max 4 players) in the `/rooms/{roomId}` node.
+*   **Capacitor App State Handling:** Listen to Capacitor's `AppState` plugin (`isActive`). When the app goes to the background, update `/rooms/{roomId}/players/{uid}/isOnline = false` and start a 30-second disconnect countdown.
+*   **Presence via `onDisconnect()`:** Set up Firebase `onDisconnect()` triggers for each player's status and connection timestamp immediately upon joining, ensuring abandoned games are cleaned up if the app crashes or loses signal.
+*   **Idempotent Move Queue:** Store game moves in an append-only `/rooms/{roomId}/moves` list. Clients read this list sequentially to rebuild state, preventing sync drift if a player drops packets and reconnects.
+*   **Local State Caching:** Cache the last known valid board state locally via Capacitor Preferences. On reconnect, fetch the latest Firebase delta and apply it over the local cache to instantly restore the UI without waiting for a full asset reload.
