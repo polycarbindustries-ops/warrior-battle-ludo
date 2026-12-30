@@ -2319,3 +2319,15 @@ Here are concise, actionable notes for *Warrior Battle Ludo*:
 *   **Weighted Dice Juice (Physics):** Implement a snappy spring-physics roll animation (duration: 600-800ms) with a 3D tumble effect. Never tie the visual result to true randomness; pre-determine the server/RNG result, then animate the physics to match it.
 *   **Screen-Shake on Combat:** When a warrior token is captured, apply a 150ms screen-shake (CSS transform translate) paired with a low-frequency heavy thud sound to emphasize the impact.
 *   **Juicy Movement Trails:** Add a glowing particle trail or dust puff beneath tokens during movement steps, coupled with a pitch-ascending "pop" sound for each tile traversed to reward progression.
+
+
+---
+### [2026-12-30 02:43 UTC] Smart AI bot heuristics for Ludo (capture priority, safe tiles, home run)
+
+Here are concise, practical heuristics for your Ludo AI bot, optimized for performance in HTML5/Capacitor:
+
+*   **Prioritize Opponent Captures (High Weight):** If a bot move can land on an opponent's tile, assign it maximum score. *Implementation:* Scan valid moves; if `destination == enemyPosition` and `destination` is not a Star/Globe (safe tile), execute immediately.
+*   **Prioritize Home Path Entry:** Moving pieces off the main board into the home stretch reduces vulnerability. *Implementation:* Give a flat score bonus for any move that transitions a piece from the outer track into the colored home column.
+*   **Safe Tile Clustering & Defense:** Prefer ending turns on Globe (safe) or Star tiles, especially when trailing. *Implementation:* Maintain an array of safe-tile indices; add a heuristic bonus if `destination` is in this array and an enemy is within 6 tiles behind (threat range).
+*   **Base-Exit Efficiency:** Don't hoard 6s if pieces are stuck in the yard. *Implementation:* If rolled a 6 and pieces are in base, calculate risk vs. reward: if the board is empty or enemies are distant, prioritize spawning a new piece.
+*   **Progressive Distance Scoring (Fallback):** When no tactical captures or safe moves exist, push the piece closest to home. *Implementation:* Score moves based strictly on `currentPathIndex + dieRoll`, favoring pieces furthest along the track to maintain offensive pressure.
