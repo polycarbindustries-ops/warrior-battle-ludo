@@ -2478,3 +2478,26 @@ Here are concise, actionable balancing notes for **Warrior Battle Ludo**:
     *   *Dash:* Allow a Dashing token to be captured if it lands *directly* on an enemy trap, rather than bypassing all board interactions.
     *   *Swap:* Prevent Swapping with a token currently protected by a Shield, forcing players to waste the Swap or target a different opponent.
 *   **Introduce Dynamic Diminishing Returns:** If a player triggers "Double Roll" three turns in a row, automatically substitute it with a lower-tier tile (like a basic step boost) to prevent runaway leader scenarios and keep matches competitive.
+
+
+---
+### [2026-12-30 15:41 UTC] Viral short-form video hooks (Reels/YouTube Shorts) for showcasing Warrior Battle Ludo
+
+Here are concise, actionable short-form video hooks for **Warrior Battle Ludo**:
+
+*   **The "Betrayal/Rage" Hook (Relatable Drama):**
+    *   *Visual:* Split-screen gameplay with dramatic sound effects. 
+    *   *On-Screen Text:* "When your best friend sends your general back to base 2 steps from the throne."
+    *   *Action:* Show an exaggerated facepalm/angry reaction, then cut to a game screen showing a ruthless retaliation kill.
+*   **The "Anime Parody" Hook (Visual Spectacle):**
+    *   *Visual:* Zoom in intensely on a standard Ludo token moving, but overlay high-energy anime battle effects (slash animations, screen shakes) as it captures an enemy.
+    *   *On-Screen Text:* "When you upgrade regular Ludo to Warrior Battle Ludo."
+    *   *Action:* Highlight the game's unique combat/warrior theme instantly in the first 2 seconds.
+*   **The "1v3 Comeback" Hook (High Stakes):**
+    *   *Visual:* Fast-forward gameplay showing the player surrounded by three enemy tokens.
+    *   *On-Screen Text:* "Surviving a 3-player gang-up in Ludo (IMPOSSIBLE)."
+    *   *Action:* Roll a winning 6, execute a multi-kill, and flash a "Clutch" text overlay to trigger viewer excitement.
+*   **The "No Luck, Pure Strategy" Hook (Challenge):**
+    *   *Visual:* A player tapping the screen aggressively to roll the dice.
+    *   *On-Screen Text:* "Can you win Warrior Battle Ludo without rolling a single 6?"
+    *   *Action:* Walk the viewer through a smart tactical block/move using warrior abilities, ending with a call-to-action: "Think you're smarter? Link in bio to play free."
