@@ -2501,3 +2501,15 @@ Here are concise, actionable short-form video hooks for **Warrior Battle Ludo**:
     *   *Visual:* A player tapping the screen aggressively to roll the dice.
     *   *On-Screen Text:* "Can you win Warrior Battle Ludo without rolling a single 6?"
     *   *Action:* Walk the viewer through a smart tactical block/move using warrior abilities, ending with a call-to-action: "Think you're smarter? Link in bio to play free."
+
+
+---
+### [2026-12-30 17:36 UTC] Best sound effects, haptics, and dice physics juice for mobile Ludo games
+
+Here are concise, actionable notes for **Warrior Battle Ludo**:
+
+*   **Tactile Haptics (Capacitor Vibrate API):** Trigger distinct patterns to reinforce game actions—a subtle "click" on token selection, a sharp double-pulse on dice rolls, and a heavy rumble or multi-stage pattern when capturing an opponent’s warrior.
+*   **Layered Audio Design:** Pair every visual cue with crisp, satisfying audio. Use light wood-clack sounds for board movement, a rolling rattle that peaks on the final dice stop, and an epic combat stinger (sword clash/war cry) specifically for captures.
+*   **Predictable, Fast Dice Physics:** Since mobile Ludo requires fast pacing, use a lightweight 2D physics engine (like Matter.js) rather than heavy 3D. Hardcode the result *before* the roll animation plays, ensuring the physics bounce visually matches the predetermined outcome within 1–1.5 seconds.
+*   **Dynamic "Juice" & Screen Shake:** Add juice to high-stakes moments (like entering the home stretch or capturing a piece). Implement a mild 100ms screen shake and a particle burst (sparks or gold coins) on the destination square to make standard moves feel rewarding.
+*   **Audio/Haptic Toggles:** Ensure immediate responsiveness by playing sounds natively via Web Audio API with preloaded buffers. Always include a persistent settings toggle to instantly mute SFX and disable haptics for battery preservation.
