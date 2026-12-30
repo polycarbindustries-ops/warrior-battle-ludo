@@ -2561,3 +2561,22 @@ Here are concise, actionable balancing notes for **Warrior Battle Ludo**:
 *   **Rethink Swap Mechanics:** Restrict "Swap" so it cannot target tokens in the Home stretch or Safe zones. To prevent perpetual stalemates, apply a 1-turn debuff where swapped tokens cannot be targeted by another Swap immediately.
 *   **Cap Double Roll Stacking:** Prevent infinite-turn loops by limiting Double Rolls to one extra turn per physical turn, regardless of how many Double Roll tiles a token sequentially hits.
 *   **Contextual Tile Spawning:** Dynamically adjust tile spawns based on board state. Spawn defensive tiles (Shields) more frequently for players trailing in last place, and offensive tiles (Dash, Swap) for players in the middle to encourage comebacks.
+
+
+---
+### [2026-12-30 23:28 UTC] Viral short-form video hooks (Reels/YouTube Shorts) for showcasing Warrior Battle Ludo
+
+Here are concise, actionable short-form video hooks for **Warrior Battle Ludo**:
+
+*   **The "Betrayal/Rage" Hook (Relatable Drama):**
+    *   *Visual:* Split-screen gameplay showing a player landing on an opponent’s winning piece just 1 step from home, paired with an exaggerated screaming/crying sound effect (Meme style).
+    *   *Action:* Text overlay: *"Friendships ended over this dice roll."* Drives comments tagging friends.
+*   **The "1v3 Comeback" Flex (Skill/Hype):**
+    *   *Visual:* Fast-paced clip of a player getting trapped by three enemies, rolling the exact number needed to wipe them all out consecutively.
+    *   *Action:* Text overlay: *"Never let them know your next move."* Use trending aggressive phonk/gaming audio.
+*   **The "Real-Time Action" Visual Contrast (Feature Highlight):**
+    *   *Visual:* Show standard boring Ludo on the left vs. *Warrior Battle Ludo* with combat animations, particle effects, and hero characters on the right.
+    *   *Action:* Text overlay: *"Ludo is boring now. Try this instead."* Direct contrast sparks curiosity.
+*   **The "Dev Challenge" (Interactive Engagement):**
+    *   *Visual:* Developer or streamer playing the game and looking directly at the camera: *"I bet $100 you can't beat me in Warrior Battle Ludo."*
+    *   *Action:* Put a direct Call-to-Action (CTA) in the caption/video: *"Download free on Android & try to beat my rank."*
