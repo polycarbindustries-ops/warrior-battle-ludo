@@ -2363,3 +2363,15 @@ Here are concise, actionable notes for designing a fair rewarded ad and coin eco
 * **Handle App Lifecycle/Backgrounding:** Listen to Capacitor's `App.addListener('appStateChange')`. If the app goes to the background, start a 15-second grace period timer before declaring the player "disconnected."
 * **Store Connection State in Presence:** Use Firebase's `.info/connected` to automatically update a player's `isOnline` status to `false` in the room DB if their network drops unexpectedly.
 * **Implement Resync on Reconnect:** Upon reconnection, the client should immediately pull the full room state snapshot, reconcile local game state with the latest `lastActionTimestamp`, and prompt the user to continue.
+
+
+---
+### [2026-12-30 06:53 UTC] Power-up tile balancing (Dash, Swap, Shield, Double Roll) in battle Ludo
+
+Here are concise, actionable balance notes for **Warrior Battle Ludo**:
+
+*   **Cap Dash Tile Range to 2–3 Spaces:** Prevent map-skipping exploits. A predictable 2–3 tile forward jump maintains tactical positioning without breaking the board flow.
+*   **Introduce "Consent-Based" Swap:** To avoid toxic player frustration, restrict the Swap power-up to targets *ahead* of you, or require the swapped enemy to lose a minor resource (e.g., gold/energy) as compensation.
+*   **Durability-Based Shielding:** Limit the Shield to absorb *one* hostile effect (e.g., a capture or another swap) rather than permanent immunity, preventing stalemates in the endgame.
+*   **Mitigate Double Roll RNG:** Pair Double Roll with a tactical trade-off—e.g., movement speed is doubled, but landing on any tile triggers its negative effect automatically, or the second move cannot capture enemy tokens.
+*   **Dynamic Tile Spawns via Match Timer:** Prevent camping on OP tiles by having power-up squares shift positions or expire every 5 turns, forcing constant player movement and mobile-friendly pacing.
