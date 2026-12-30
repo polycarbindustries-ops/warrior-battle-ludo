@@ -2432,3 +2432,15 @@ Here are concise, actionable AI heuristics for your Ludo bot, optimized for perf
 *   **Home Run & Risk Minimization:** Once entering the home column, prioritize advancing pawns closest to victory. *Implementation:* Score home-stretch moves based on steps remaining (e.g., `(6 - steps_to_win) * 10`). Ignore capture risks here since home columns are safe.
 *   **Jailbreak Strategy (Starting Base):** Don't leave pawns in the yard if a 6 is rolled, unless safety dictates otherwise. *Implementation:* If a 6 is rolled and the board has $\le 2$ active pawns, spawn a new pawn automatically to maximize board presence and tactical options.
 *   **Choke-Point & Threat Assessment:** Avoid leaving vulnerable pawns 1–6 tiles ahead of enemy pawns. *Implementation:* Scan the board for enemy positions. Subtract 15 points from any candidate move that leaves the bot's pawn exposed within an opponent's exact dice range (1-6).
+
+
+---
+### [2026-12-30 11:35 UTC] Fast 60 FPS board rendering and animation tips for Capacitor Android WebView
+
+Here are concise, practical tips for smooth 60 FPS performance in your Capacitor Android game:
+
+*   **Force GPU Acceleration:** Apply `transform: translateZ(0)` or `will-change: transform, opacity` on all moving board pieces and tokens to force hardware-accelerated composite layers in the WebView.
+*   **Use CSS/Web Animations over JS loops:** Prefer native CSS transitions or the Web Animations API for moving pawns and rolling dice. They run off the main thread, avoiding JavaScript layout thrashing.
+*   **Isolate Canvas or DOM Layers:** Render static board backgrounds once (via static CSS or a background canvas) and keep animated tokens on a separate HTML5 Canvas or absolute-positioned DOM layer to prevent full-screen redraws.
+*   **Optimize Touch Handling:** Add `touch-action: manipulation` to your game board CSS to instantly remove the 300ms tap delay in Android WebViews and ensure responsive piece selection.
+*   **Cap Device Pixel Ratio (DPR):** Explicitly clamp your canvas rendering context resolution (`window.devicePixelRatio = Math.min(window.devicePixelRatio, 2)`) to prevent rendering lag on high-DPR Android screens.
