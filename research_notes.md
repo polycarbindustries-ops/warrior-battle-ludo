@@ -2464,3 +2464,17 @@ Here are concise, actionable notes for your HTML5/Capacitor Android game:
 *   **Use Optimistic UI with Server Timestamps:** Apply local moves instantly for smooth UX, but write to Firebase using `firebase.database.ServerValue.TIMESTAMP`. Resolve race conditions by strictly following the server-acknowledged timestamp order.
 *   **Debounce Rapid State Syncs:** Cap player input syncs to prevent flooding Firebase. Batch game state changes (e.g., dice rolls + piece movement) into a single transaction node per turn.
 *   **Store a Lightweight Session Token:** Save a unique `playerSessionId` in Capacitor's `Preferences` plugin. If the app crashes, use this token on reboot to re-query Firebase and seamlessly rejoin the active room instead of generating a new player ID.
+
+
+---
+### [2026-12-30 14:44 UTC] Power-up tile balancing (Dash, Swap, Shield, Double Roll) in battle Ludo
+
+Here are concise, actionable balancing notes for **Warrior Battle Ludo**:
+
+*   **Implement Risk-Based Tile Spawning:** Place high-impact tiles (Swap, Double Roll) on higher-risk board zones (e.g., congested middle paths, opponent home zones) while placing defensive tiles (Shield) near safety zones to prevent frustration.
+*   **Cap Inventory & Force Use:** Limit players to holding a maximum of 1 active power-up at a time. This prevents hoarding, speeds up decision-making on mobile screens, and forces tactical usage.
+*   **Add Visual & Haptic Telegraphing:** Trigger distinct device vibrations via Capacitor (`@capacitor/haptics`) and floating particle effects when landing on a power-up tile so the action feels impactful on low-to-mid-range Android devices.
+*   **Balance Dash & Swap with Counterplay:** 
+    *   *Dash:* Allow a Dashing token to be captured if it lands *directly* on an enemy trap, rather than bypassing all board interactions.
+    *   *Swap:* Prevent Swapping with a token currently protected by a Shield, forcing players to waste the Swap or target a different opponent.
+*   **Introduce Dynamic Diminishing Returns:** If a player triggers "Double Roll" three turns in a row, automatically substitute it with a lower-tier tile (like a basic step boost) to prevent runaway leader scenarios and keep matches competitive.
