@@ -2513,3 +2513,15 @@ Here are concise, actionable notes for **Warrior Battle Ludo**:
 *   **Predictable, Fast Dice Physics:** Since mobile Ludo requires fast pacing, use a lightweight 2D physics engine (like Matter.js) rather than heavy 3D. Hardcode the result *before* the roll animation plays, ensuring the physics bounce visually matches the predetermined outcome within 1–1.5 seconds.
 *   **Dynamic "Juice" & Screen Shake:** Add juice to high-stakes moments (like entering the home stretch or capturing a piece). Implement a mild 100ms screen shake and a particle burst (sparks or gold coins) on the destination square to make standard moves feel rewarding.
 *   **Audio/Haptic Toggles:** Ensure immediate responsiveness by playing sounds natively via Web Audio API with preloaded buffers. Always include a persistent settings toggle to instantly mute SFX and disable haptics for battery preservation.
+
+
+---
+### [2026-12-30 19:44 UTC] Fast 60 FPS board rendering and animation tips for Capacitor Android WebView
+
+Here are concise, actionable tips to achieve 60 FPS in your Capacitor Android game:
+
+*   **Force GPU Acceleration & Composite Layers:** Add `transform: translateZ(0)` or `will-change: transform, opacity` to the game board and moving tokens. This promotes elements to separate GPU layers and prevents layout thrashing during animations.
+*   **Use CSS/JS Transforms Instead of Top/Left:** Animate pawns and dice exclusively using CSS `transform` (translate/scale) or Web Animations API. Never animate layout properties like `top`, `left`, `width`, or `height`, which trigger expensive browser reflows.
+*   **Throttle Touch/Pointer Events:** Ludo relies on rapid tapping. Use `requestAnimationFrame` to batch touch inputs and update game state, preventing event-listener bottlenecks from dropping frame rates.
+*   **Optimize DOM Node Count:** Avoid complex CSS shadows, heavy gradients, or excessive DOM elements on the Ludo board. Flatten your UI hierarchy, and for ultra-smooth rendering, consider drawing static board elements on a single HTML5 `<canvas>`.
+*   **Configure Android WebView Settings:** In your Capacitor `MainActivity.java`, ensure hardware acceleration is explicitly enabled and disable over-scrolling (`webView.setOverScrollMode(View.OVER_SCROLL_NEVER)`) to minimize unnecessary WebView redraw cycles.
