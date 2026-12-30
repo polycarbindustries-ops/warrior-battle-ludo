@@ -2444,3 +2444,11 @@ Here are concise, practical tips for smooth 60 FPS performance in your Capacitor
 *   **Isolate Canvas or DOM Layers:** Render static board backgrounds once (via static CSS or a background canvas) and keep animated tokens on a separate HTML5 Canvas or absolute-positioned DOM layer to prevent full-screen redraws.
 *   **Optimize Touch Handling:** Add `touch-action: manipulation` to your game board CSS to instantly remove the 300ms tap delay in Android WebViews and ensure responsive piece selection.
 *   **Cap Device Pixel Ratio (DPR):** Explicitly clamp your canvas rendering context resolution (`window.devicePixelRatio = Math.min(window.devicePixelRatio, 2)`) to prevent rendering lag on high-DPR Android screens.
+
+
+---
+### [2026-12-30 12:42 UTC] Fair rewarded ads and coin economy design for casual board games
+
+Here are concise, practical, actionable notes for designing fair rewarded ads and a coin economy in *Warrior Battle Ludo*:
+
+*   **Cap Daily
