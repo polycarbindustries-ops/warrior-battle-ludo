@@ -2331,3 +2331,13 @@ Here are concise, practical heuristics for your Ludo AI bot, optimized for perfo
 *   **Safe Tile Clustering & Defense:** Prefer ending turns on Globe (safe) or Star tiles, especially when trailing. *Implementation:* Maintain an array of safe-tile indices; add a heuristic bonus if `destination` is in this array and an enemy is within 6 tiles behind (threat range).
 *   **Base-Exit Efficiency:** Don't hoard 6s if pieces are stuck in the yard. *Implementation:* If rolled a 6 and pieces are in base, calculate risk vs. reward: if the board is empty or enemies are distant, prioritize spawning a new piece.
 *   **Progressive Distance Scoring (Fallback):** When no tactical captures or safe moves exist, push the piece closest to home. *Implementation:* Score moves based strictly on `currentPathIndex + dieRoll`, favoring pieces furthest along the track to maintain offensive pressure.
+
+
+---
+### [2026-12-30 03:45 UTC] Fast 60 FPS board rendering and animation tips for Capacitor Android WebView
+
+* **Force GPU Acceleration:** Apply `transform: translateZ(0)` or `will-change: transform` to the game board and moving tokens to promote them to dedicated compositor layers and prevent CPU repaints.
+* **Use CSS/Web Animations Over JS:** Drive pawn movements and dice rolls using CSS transitions or the Web Animations API instead of heavy JavaScript loops (`setInterval`/`requestAnimationFrame`) to offload work to the native WebView compositor.
+* **Minimize DOM Elements:** Render the static Ludo board as a single optimized SVG or a flattened HTML5 `<canvas>`, reserving DOM nodes strictly for interactive tokens and UI overlays to keep the layout tree shallow.
+* **Throttle Touch/Pointer Events:** Attach `passive: true` to touch and click listeners on the game board to bypass scrolling checks and ensure immediate touch-to-action response times.
+* **Optimize Android WebView Settings:** In your Capacitor configuration, ensure hardware acceleration is enabled and disable pinch-to-zoom and overscroll bounce effects to prevent unnecessary layout thrashing.
