@@ -2341,3 +2341,15 @@ Here are concise, practical heuristics for your Ludo AI bot, optimized for perfo
 * **Minimize DOM Elements:** Render the static Ludo board as a single optimized SVG or a flattened HTML5 `<canvas>`, reserving DOM nodes strictly for interactive tokens and UI overlays to keep the layout tree shallow.
 * **Throttle Touch/Pointer Events:** Attach `passive: true` to touch and click listeners on the game board to bypass scrolling checks and ensure immediate touch-to-action response times.
 * **Optimize Android WebView Settings:** In your Capacitor configuration, ensure hardware acceleration is enabled and disable pinch-to-zoom and overscroll bounce effects to prevent unnecessary layout thrashing.
+
+
+---
+### [2026-12-30 04:48 UTC] Fair rewarded ads and coin economy design for casual board games
+
+Here are concise, actionable notes for designing a fair rewarded ad and coin economy for *Warrior Battle Ludo*:
+
+*   **Cap Ad Exposure to Protect Retention:** Limit players to a maximum of 3–5 rewarded ads per day for currency, tied to natural pain points (e.g., recovering from bankruptcy, unlocking a daily bonus multiplier, or reviving a lost match piece). 
+*   **Scale Rewards with Progression:** Tie ad payouts to the player’s current tier/board stakes (e.g., 1x entry fee in beginner lobbies, 0.5x in high-roller lobbies) to keep ads relevant as players advance without breaking the economy.
+*   **Establish a Clear Coin Sink Cycle:** Balance the influx of free coins by introducing predictable daily sinks: mandatory entry fees for ranked matches, cosmetic dice/token upgrades, and a "rematch fee" for high-stakes games. 
+*   **Implement a "Pity" Safety Net:** If a player hits zero coins and has exhausted their daily ads, trigger a one-time "Comeback Bonus" (micro-reward via non-intrusive interstitial or free basic coins) to prevent total churn and keep them in the funnel.
+*   **Keep Capacitance/Performance Lightweight:** Ensure the Capacitor AdMob plugin is pre-loaded during game startup and gracefully handles offline states (common in mobile board games) so rewarded triggers never freeze the Android UI.
