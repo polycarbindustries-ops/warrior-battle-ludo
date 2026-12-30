@@ -2525,3 +2525,15 @@ Here are concise, actionable tips to achieve 60 FPS in your Capacitor Android ga
 *   **Throttle Touch/Pointer Events:** Ludo relies on rapid tapping. Use `requestAnimationFrame` to batch touch inputs and update game state, preventing event-listener bottlenecks from dropping frame rates.
 *   **Optimize DOM Node Count:** Avoid complex CSS shadows, heavy gradients, or excessive DOM elements on the Ludo board. Flatten your UI hierarchy, and for ultra-smooth rendering, consider drawing static board elements on a single HTML5 `<canvas>`.
 *   **Configure Android WebView Settings:** In your Capacitor `MainActivity.java`, ensure hardware acceleration is explicitly enabled and disable over-scrolling (`webView.setOverScrollMode(View.OVER_SCROLL_NEVER)`) to minimize unnecessary WebView redraw cycles.
+
+
+---
+### [2026-12-30 20:36 UTC] Fair rewarded ads and coin economy design for casual board games
+
+Here are concise, actionable notes for designing a fair rewarded ad and coin economy for *Warrior Battle Ludo*:
+
+*   **Cap Daily Ad Rewards:** Limit players to 3–5 rewarded ads per day for currency (e.g., 500 gold per ad). This prevents "ad grinding" economy inflation while keeping high-value retention hooks.
+*   **Contextual Ad Triggers:** Offer immediate, high-impact rewards precisely when frustration peaks—such as a "Revive piece" or a "Roll again" option after losing a crucial turn—rather than just generic currency handouts.
+*   **Tie Coins to Progression, Not P2W:** Make coins essential for cosmetic unlocks (custom dice, warrior skins, boards) and entry fees for high-stakes matches, keeping core gameplay strictly skill-based (pay-to-customize, free-to-win).
+*   **Capacitor AdMob Integration Strategy:** Implement pre-loading via `capacitor-community/admob` plugins during menu navigation so ads serve instantly without causing lag spikes on lower-end Android devices.
+*   **Daily Login Streak Multiplier:** Reward consistent daily logins with escalating coin bonuses, but require a quick 15-second video ad to claim a "2x Mega Bonus" to drive daily active users (DAU) and ad impressions naturally.
