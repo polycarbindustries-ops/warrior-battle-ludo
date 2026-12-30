@@ -2549,3 +2549,15 @@ Here are concise, practical notes for **Warrior Battle Ludo** using Firebase Rea
 *   **Presence via `onDisconnect()`:** Set up Firebase `onDisconnect()` triggers for each player's status and connection timestamp immediately upon joining, ensuring abandoned games are cleaned up if the app crashes or loses signal.
 *   **Idempotent Move Queue:** Store game moves in an append-only `/rooms/{roomId}/moves` list. Clients read this list sequentially to rebuild state, preventing sync drift if a player drops packets and reconnects.
 *   **Local State Caching:** Cache the last known valid board state locally via Capacitor Preferences. On reconnect, fetch the latest Firebase delta and apply it over the local cache to instantly restore the UI without waiting for a full asset reload.
+
+
+---
+### [2026-12-30 22:32 UTC] Power-up tile balancing (Dash, Swap, Shield, Double Roll) in battle Ludo
+
+Here are concise, actionable balancing notes for **Warrior Battle Ludo**:
+
+*   **Cap Dash Tile Spells (Max 6 Steps):** Prevent game-breaking escapes by capping Dash movement at 6 tiles. If a player rolls a 5 and hits a Dash, they move 11 total tiles, not double their roll.
+*   **Implement "Shield Break" Counters:** Give Shields durability (1 block) rather than total immunity. Allow Dash and Swap attacks to bypass shields if the attacker rolls an even number, maintaining offensive momentum.
+*   **Rethink Swap Mechanics:** Restrict "Swap" so it cannot target tokens in the Home stretch or Safe zones. To prevent perpetual stalemates, apply a 1-turn debuff where swapped tokens cannot be targeted by another Swap immediately.
+*   **Cap Double Roll Stacking:** Prevent infinite-turn loops by limiting Double Rolls to one extra turn per physical turn, regardless of how many Double Roll tiles a token sequentially hits.
+*   **Contextual Tile Spawning:** Dynamically adjust tile spawns based on board state. Spawn defensive tiles (Shields) more frequently for players trailing in last place, and offensive tiles (Dash, Swap) for players in the middle to encourage comebacks.
