@@ -2420,3 +2420,15 @@ Here are concise, actionable notes for *Warrior Battle Ludo* on Android:
 *   **Anticipation "Juice":** Freeze the physics engine for 150ms right before the dice stops, accompanied by a rising pitch sweep and a `heavy` heartbeat haptic to maximize tension on critical rolls.
 *   **Combat Audio Stings:** Layer a satisfying metallic "clash" or fantasy sword-hit sound over the standard token capture sound effect whenever a warrior knocks an opponent back to base.
 *   **Lightweight Physics Tuning:** Use Matter.js or Cannon.js with a capped frame rate (60fps) for the dice roll; pre-calculate simple bounce trajectories if mobile performance dips, masking the shortcut with instant particle dust puffs.
+
+
+---
+### [2026-12-30 10:39 UTC] Smart AI bot heuristics for Ludo (capture priority, safe tiles, home run)
+
+Here are concise, actionable AI heuristics for your Ludo bot, optimized for performance in HTML5/Capacitor:
+
+*   **Capture Priority (Aggression Matrix):** Assign the highest score to moves that capture opponent pawns. *Implementation:* If Move $A$ knocks an enemy home, evaluate it +50 points over standard moves, especially if the enemy is past the midpoint of the board.
+*   **Safe Tile Shielding:** Prioritize moving pawns onto designated star/globe safe tiles. *Implementation:* Run a quick lookup array of safe coordinates. Give any move ending on a safe tile a +25 bonus, weighted higher if multiple enemy pawns are within 6 tiles behind it.
+*   **Home Run & Risk Minimization:** Once entering the home column, prioritize advancing pawns closest to victory. *Implementation:* Score home-stretch moves based on steps remaining (e.g., `(6 - steps_to_win) * 10`). Ignore capture risks here since home columns are safe.
+*   **Jailbreak Strategy (Starting Base):** Don't leave pawns in the yard if a 6 is rolled, unless safety dictates otherwise. *Implementation:* If a 6 is rolled and the board has $\le 2$ active pawns, spawn a new pawn automatically to maximize board presence and tactical options.
+*   **Choke-Point & Threat Assessment:** Avoid leaving vulnerable pawns 1–6 tiles ahead of enemy pawns. *Implementation:* Scan the board for enemy positions. Subtract 15 points from any candidate move that leaves the bot's pawn exposed within an opponent's exact dice range (1-6).
