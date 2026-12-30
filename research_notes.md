@@ -2452,3 +2452,15 @@ Here are concise, practical tips for smooth 60 FPS performance in your Capacitor
 Here are concise, practical, actionable notes for designing fair rewarded ads and a coin economy in *Warrior Battle Ludo*:
 
 *   **Cap Daily
+
+
+---
+### [2026-12-30 13:52 UTC] Online multiplayer room sync and reconnect handling with Firebase Realtime DB
+
+Here are concise, actionable notes for your HTML5/Capacitor Android game:
+
+*   **Implement Room Lifecycle Hooks:** Use Firebase `onDisconnect()` to automatically set player status to `offline` and remove them from active turn queues if the app is force-closed or loses connection.
+*   **Handle Mobile App State Changes:** Listen for Capacitor's `AppState` events (`isActive`). If the app is backgrounded >10 seconds, pause the player's turn and show a reconnecting overlay; trigger a manual Firebase database reconnection sync upon returning.
+*   **Use Optimistic UI with Server Timestamps:** Apply local moves instantly for smooth UX, but write to Firebase using `firebase.database.ServerValue.TIMESTAMP`. Resolve race conditions by strictly following the server-acknowledged timestamp order.
+*   **Debounce Rapid State Syncs:** Cap player input syncs to prevent flooding Firebase. Batch game state changes (e.g., dice rolls + piece movement) into a single transaction node per turn.
+*   **Store a Lightweight Session Token:** Save a unique `playerSessionId` in Capacitor's `Preferences` plugin. If the app crashes, use this token on reboot to re-query Firebase and seamlessly rejoin the active room instead of generating a new player ID.
