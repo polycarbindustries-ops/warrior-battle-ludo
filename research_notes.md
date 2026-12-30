@@ -2353,3 +2353,13 @@ Here are concise, actionable notes for designing a fair rewarded ad and coin eco
 *   **Establish a Clear Coin Sink Cycle:** Balance the influx of free coins by introducing predictable daily sinks: mandatory entry fees for ranked matches, cosmetic dice/token upgrades, and a "rematch fee" for high-stakes games. 
 *   **Implement a "Pity" Safety Net:** If a player hits zero coins and has exhausted their daily ads, trigger a one-time "Comeback Bonus" (micro-reward via non-intrusive interstitial or free basic coins) to prevent total churn and keep them in the funnel.
 *   **Keep Capacitance/Performance Lightweight:** Ensure the Capacitor AdMob plugin is pre-loaded during game startup and gracefully handles offline states (common in mobile board games) so rewarded triggers never freeze the Android UI.
+
+
+---
+### [2026-12-30 05:45 UTC] Online multiplayer room sync and reconnect handling with Firebase Realtime DB
+
+* **Use Firebase Atomic Transactions:** Run `runTransaction()` when players join or make a move to prevent race conditions and ensure accurate turn order in the room node.
+* **Implement a Server-Time Offset:** Calculate `serverTimeOffset = firebase.database().ref(".info/serverTimeOffset")` locally and use it for all timestamps to handle device clock drift fairly.
+* **Handle App Lifecycle/Backgrounding:** Listen to Capacitor's `App.addListener('appStateChange')`. If the app goes to the background, start a 15-second grace period timer before declaring the player "disconnected."
+* **Store Connection State in Presence:** Use Firebase's `.info/connected` to automatically update a player's `isOnline` status to `false` in the room DB if their network drops unexpectedly.
+* **Implement Resync on Reconnect:** Upon reconnection, the client should immediately pull the full room state snapshot, reconcile local game state with the latest `lastActionTimestamp`, and prompt the user to continue.
