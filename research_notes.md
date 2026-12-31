@@ -2830,3 +2830,15 @@ Here are concise, actionable notes for your HTML5/Capacitor Android game:
 *   **Graceful Reconnect Window (30-Second Timer):** When a player drops, start a server-side or client-monitored 30-second countdown in Firebase. Display a non-intrusive "Reconnecting..." overlay in your HTML5 UI. If they return within the window, sync their state; otherwise, auto-forfeit or let an AI take over.
 *   **Atomic Transactions for Turn Sync:** Use Firebase `runTransaction()` for critical game actions (e.g., moving a token or rolling dice) to prevent race conditions when multiple packets arrive out of order due to high latency or reconnect bursts.
 *   **Lifecycle Event Handling in Capacitor:** Listen to Capacitor's `App.addListener('appStateChange')`. When the Android app is pushed to the background or loses focus, explicitly pause heavy animations, throttle sync intervals, and ping Firebase to keep the connection alive or signal a temporary pause to opponents.
+
+
+---
+### [2026-12-31 22:30 UTC] Power-up tile balancing (Dash, Swap, Shield, Double Roll) in battle Ludo
+
+Here are concise, actionable balancing notes for 'Warrior Battle Ludo':
+
+*   **Dash Tile (+3 Steps):** Limit to once per turn and disable if it causes an overshoot past the home stretch. This prevents accidental self-sabotage while rewarding board positioning.
+*   **Swap Tile (Position Exchange):** Restrict swaps so they cannot target tokens currently sitting inside Safe Zones or the Home stretch. This maintains defensive sanctuaries and prevents frustrating, unavoidable losses near the finish line.
+*   **Shield Tile (Invulnerability):** Set a strict expiration of 1 full turn cycle (or until the token is successfully attacked once, consuming the shield). This stops players from camping indefinitely on defense.
+*   **Double Roll Tile:** Cap consecutive extra turns at a maximum of 2 to prevent runaway turns and soft-locks. If a player rolls doubles twice in a row, forfeit the third roll to keep match pacing fast for mobile.
+*   **UI/UX Readability:** Add distinct, high-contrast glow animations and particle effects to tiles on the Capacitor/HTML5 canvas so players immediately recognize high-stakes squares before tapping to move.
