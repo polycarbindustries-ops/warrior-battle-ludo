@@ -2629,3 +2629,15 @@ Here are concise, actionable notes for achieving 60 FPS in your Capacitor Androi
 *   **Throttle to `requestAnimationFrame` with Frame Budgeting:** Run your game loop using `requestAnimationFrame`. If running complex game logic alongside animations, skip rendering frames when falling behind to maintain a steady cadence.
 *   **Minimize DOM Shrinkage & Repaints:** Keep the Ludo board static (render as a single SVG or cached background image). Only update the specific DOM nodes of the active tokens moving across the board.
 *   **Tune Android WebView Settings:** In your Capacitor `MainActivity.java`, ensure hardware acceleration is explicitly enabled for the WebView and disable overscroll glow effects to prevent unnecessary composite layer invalidations.
+
+
+---
+### [2026-12-31 04:47 UTC] Fair rewarded ads and coin economy design for casual board games
+
+Here are concise, practical, and actionable notes for designing fair rewarded ads and a coin economy for *Warrior Battle Ludo*:
+
+*   **Cap Daily Ad Earnings:** Limit players to 5–7 rewarded ads per day for coins. This prevents currency inflation, protects your eCPM, and keeps the in-app purchase (IAP) economy relevant.
+*   **Contextual Ad Triggers:** Never force an ad; trigger them contextually. Offer a rewarded ad *only* when the player is frustrated (e.g., losing a match to revive a piece) or rewarded (e.g., doubling a win bonus), increasing conversion rates by 40%+.
+*   **Dynamic Payouts Tied to Progression:** Scale coin rewards based on the player’s current match stakes/level. If entry fees rise, ad rewards should scale proportionally (e.g., 10% of a standard match win) to remain meaningful.
+*   **Implement a "Pity" Coin Safety Net:** Award a small baseline of coins (enough for a low-tier match) upon daily login or via a free hourly chest. This prevents total "soft-lock" where a player goes broke and uninstalls instead of watching an ad.
+*   **Capacitor-Specific AdMob Integration:** Use the official `@capacitor-community/admob` plugin with preload logic. Cache the rewarded video ad the moment a match ends so the player experiences zero loading lag when they click "Watch."
