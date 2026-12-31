@@ -2748,3 +2748,15 @@ Here are concise, actionable balancing notes for **Warrior Battle Ludo**:
 *   **Weigh Swap by Distance:** Restrict the *Swap* power-up so it cannot target tokens in safety zones, and only triggers if the target token is within 6–12 tiles behind the user, preventing early-game griefing.
 *   **Give Shield a Durability Counter:** Make *Shield* last for exactly 1 incoming attack or 1 round (whichever comes first) rather than permanent immunity, forcing tactical timing over hoarding.
 *   **Expose Win/Loss Telemetry:** Log power-up usage via Firebase/Capacitor plugins. If a specific power-up (e.g., Double Roll) correlates with >60% of match wins, reduce its drop rate by 15% in the next balance patch.
+
+
+---
+### [2026-12-31 15:40 UTC] Viral short-form video hooks (Reels/YouTube Shorts) for showcasing Warrior Battle Ludo
+
+Here are concise, actionable viral short-form video hooks for **Warrior Battle Ludo**:
+
+*   **The "Betrayal/Revenge" Hook:** Show a clip of a player landing on an opponent’s piece right before the safe zone, sending them back to start. *Visual text overlay:* "Friendship ended over a board game." (Triggers high emotional engagement and comments tagging friends).
+*   **The 3-Second Rule Break:** Start the video mid-game with chaos—sudden character spell effects, frantic tapping, and dramatic sound effects. *Visual text overlay:* "Ludo is no longer peaceful." (Stops the scroll instantly with high visual contrast from traditional Ludo).
+*   **The "1v3 Comeback" Narrative:** Show a losing player with all pieces at the base rolling a high number to wipe out three opponents at once. *Audio trend:* A rising suspense sound effect dropping into a massive win cheer. *Visual text overlay:* "Never let them know your next move."
+*   **The Feature Showcase (Action Ludo):** Contrast a boring, static classic Ludo board with *Warrior Battle Ludo*’s active combat/special abilities. *Visual text overlay:* "Regular Ludo is boring. Try THIS." (Directly highlights your game's unique selling proposition). 
+*   **The Rage Quit Challenge:** Show a player physically reacting in mock-anger as their winning piece gets knocked out at the last second. *Call to Action (CTA) in caption:* "Can you beat my win streak? Link in bio to play."
