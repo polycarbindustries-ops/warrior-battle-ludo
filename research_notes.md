@@ -2794,3 +2794,15 @@ Here are concise, practical notes for polishing *Warrior Battle Ludo* on Android
 *   **Layered Audio Design:** Split audio into three channels using HTML5 Audio or Web Audio API. Pair the physical dice roll with a high-pitched wooden rattle, pawn movements with heavy stone-slide thuds, and successful attacks/captures with a metallic sword clash + celebratory fanfaric chime.
 *   **Micro-animations for Impact:** When a warrior captures an enemy, don't just snap them to base. Trigger a 0.2s screen shake (`navigator.vibrate` + CSS translate loop), scale the attacking token up by 120% briefly, and spawn a quick particle burst of dust/spark canvas elements.
 *   **Performance Budget (Capacitor/WebView):** Keep audio files strictly as compressed `.webm` or `.mp3` under 100kb, pre-loaded into memory. Ensure physics calculations are locked to a requestAnimationFrame delta-time step to prevent lag spikes on lower-end Android devices.
+
+
+---
+### [2026-12-31 18:37 UTC] Smart AI bot heuristics for Ludo (capture priority, safe tiles, home run)
+
+Here are concise, actionable AI heuristics for *Warrior Battle Ludo*:
+
+*   **Scoring-Based Move Evaluation:** Assign a numeric weight to every legal move. Sum the scores for: capturing an enemy (+50), reaching a safe tile (+20), advancing toward home (+1 per tile), and moving past the start zone (+10). Pick the highest-scoring token move.
+*   **Aggressive Capture Priority:** Scan the board ahead of each token. If an opponent token is within 1 to 6 steps, heavily weight capturing it, *unless* doing so strips your own safe-haven defense. In a combat-heavy Ludo variant, prioritizing kills disrupts human momentum.
+*   **Safe-Tile Camping & Progression:** Program the AI to prioritize landing on designated star/globe safe tiles when no immediate capture is available. If multiple tokens can move, prioritize the one furthest behind to spread risk, unless a leading token is close to the home stretch.
+*   **Home Run & Overroll Math:** Once a token enters the home column, calculate exact-roll requirements. If an exact roll is statistically improbable (e.g., needing a 6 with only one token left), the AI should prioritize moving other board tokens to avoid stalling the entire turn queue.
+*   **Risk-Reward Danger Mapping:** Before moving, check if the destination tile places the AI token in range of an opponent (1 to 6 tiles behind). If so, apply a negative weight penalty unless the move results in a capture or enters a safe zone.
