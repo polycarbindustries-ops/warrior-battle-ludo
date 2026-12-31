@@ -2782,3 +2782,15 @@ Here are concise, actionable UI/UX retention hooks inspired by Ludo King, and ho
 *   **Seamless "Revenge" Rematch Lobbies**
     *   *Ludo King:* Sends you back to the main menu after a loss.
     *   *Warrior Battle Ludo Upgrade:* On the defeat screen, instantly pulse a prominent "Demand Revenge" button. Instantly drop both players into a rematch queue with zero menu friction to spike session lengths.
+
+
+---
+### [2026-12-31 17:38 UTC] Best sound effects, haptics, and dice physics juice for mobile Ludo games
+
+Here are concise, practical notes for polishing *Warrior Battle Ludo* on Android:
+
+*   **Tactile Haptics (Capacitor Haptics Plugin):** Fire short vibrations on key events. Use `Haptics.impact({ style: ImpactStyle.Light })` when hovering/dragging a pawn, `Medium` on dice rolls and normal captures, and `Heavy` (`ImpactStyle.Heavy` or `Vibrate`) for elimination combat and home-stretch wins.
+*   **Dice Physics "Juice" (Matter.js or Cannon.es):** Never snap the dice result. Give it an initial random rotational velocity impulse off a virtual wall, play a rapid "wood-on-wood" clack audio loop while moving, and let it settle for 1.2 seconds before showing the UI overlay.
+*   **Layered Audio Design:** Split audio into three channels using HTML5 Audio or Web Audio API. Pair the physical dice roll with a high-pitched wooden rattle, pawn movements with heavy stone-slide thuds, and successful attacks/captures with a metallic sword clash + celebratory fanfaric chime.
+*   **Micro-animations for Impact:** When a warrior captures an enemy, don't just snap them to base. Trigger a 0.2s screen shake (`navigator.vibrate` + CSS translate loop), scale the attacking token up by 120% briefly, and spawn a quick particle burst of dust/spark canvas elements.
+*   **Performance Budget (Capacitor/WebView):** Keep audio files strictly as compressed `.webm` or `.mp3` under 100kb, pre-loaded into memory. Ensure physics calculations are locked to a requestAnimationFrame delta-time step to prevent lag spikes on lower-end Android devices.
