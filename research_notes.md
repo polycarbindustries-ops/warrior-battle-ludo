@@ -2605,3 +2605,15 @@ Here are concise, actionable notes to juice up *Warrior Battle Ludo* on Android 
 *   **Contextual Combat Audio:** Layer two sounds for captures/attacks: a satisfying "thud/slash" combat sound mixed immediately with a classic Ludo token "pop" as the enemy piece flies back to base. 
 *   **Anticipation Soundscapes:** Pitch-shift the background UI clicks higher as the turn timer runs low, and play a rising tension chime when a player hovers a token that is about to capture an opponent.
 *   **Performance-First Audio Pooling:** Preload all short SFX using Web Audio API to eliminate latency on mobile. Limit simultaneous playback to prevent audio clipping during chaotic multi-capture turns.
+
+
+---
+### [2026-12-31 02:43 UTC] Smart AI bot heuristics for Ludo (capture priority, safe tiles, home run)
+
+Here are concise, practical heuristics for your Ludo AI, tailored for mobile performance:
+
+*   **Prioritize Capture Over All Else:** Assign a massive score bonus to any move that sends an opponent piece back to base. If a capture is available within the die roll, execute it immediately unless a home-run condition overrides it.
+*   **Weighted Safe-Tile Strategy:** Treat star tiles, globes (safe zones), and starting squares as high-value positions. Prioritize landing on them, and calculate the risk of moving off them based on the proximity of enemy tokens behind you (within 1–6 tiles).
+*   **Home Stretch Aggression & Defense:** Once entering the home column, make progress the absolute priority. Inside the home stretch, pieces are safe from capture, so always advance the piece closest to winning to minimize variance.
+*   **The "Target & Trail" Risk Matrix:** When multiple pieces can move, evaluate the board state: if an AI piece is trailing an enemy by 1–6 tiles, it becomes a "hunter." If it is being trailed, it becomes a "runner." Pair moves to maximize hunter pressure while escaping danger.
+*   **Base Spawning Threshold:** Do not automatically spawn a piece out of base on a 6 if it immediately lands on an enemy threat zone. Only deploy when the exit path is statistically safe or when total board presence is needed to block choke points.
