@@ -2699,3 +2699,16 @@ Here are concise, actionable AI heuristics for *Warrior Battle Ludo*:
 *   **Home Run Aggression vs. Defense:** Once a pawn enters the home column (where it can't be captured), remove all defensive weighting. Prioritize advancing these pawns to free up board lanes and close out the win condition.
 *   **Pawn Spread (Risk Management):** Discourage stacking multiple friendly pawns on the same square unless forced. Spread tokens across the board to maintain board control, create multiple capture threats, and increase dice utility.
 *   **Jailbreak Strategy (Rolling a 6):** If the AI rolls a 6, prioritize deploying a new pawn from the yard only if the board is clear of immediate capture opportunities or if an existing pawn can capture an enemy within 6 squares upon deployment.
+
+
+---
+### [2026-12-31 11:39 UTC] Fast 60 FPS board rendering and animation tips for Capacitor Android WebView
+
+Here are concise, actionable notes for achieving 60 FPS in 'Warrior Battle Ludo' on Capacitor Android:
+
+*   **Move Board Rendering to Canvas/WebGL:** Avoid DOM-heavy elements for the Ludo board and tokens. Render the static board once to an HTML5 `<canvas>` (or use Pixi.js) and use WebGL acceleration to composite moving tokens.
+*   **Force GPU Acceleration via CSS:** For any required UI overlays or DOM animations, enforce hardware rendering using `transform: translate3d(0,0,0)` and `will-change: transform` to prevent CPU layout reflows.
+*   **Throttle Capacitor Bridge Traffic:** Minimize calls between the WebView and native Capacitor plugins during gameplay. Batch game state updates and avoid bridge communication inside the 60 FPS animation loop (`requestAnimationFrame`).
+*   **Optimize Android WebView Settings:** In your Capacitor MainActivity, enable hardware acceleration and smooth scrolling, and disable overscroll glow effects: 
+    `webView.setLayerType(View.LAYER_TYPE_HARDWARE, null);`
+*   **Implement Fixed-Time Step Renders:** Use `requestAnimationFrame` with a delta-time cap for animations. Avoid heavy object creation inside the render loop to prevent Garbage Collection (GC) pauses that cause frame drops.
