@@ -2641,3 +2641,15 @@ Here are concise, practical, and actionable notes for designing fair rewarded ad
 *   **Dynamic Payouts Tied to Progression:** Scale coin rewards based on the player’s current match stakes/level. If entry fees rise, ad rewards should scale proportionally (e.g., 10% of a standard match win) to remain meaningful.
 *   **Implement a "Pity" Coin Safety Net:** Award a small baseline of coins (enough for a low-tier match) upon daily login or via a free hourly chest. This prevents total "soft-lock" where a player goes broke and uninstalls instead of watching an ad.
 *   **Capacitor-Specific AdMob Integration:** Use the official `@capacitor-community/admob` plugin with preload logic. Cache the rewarded video ad the moment a match ends so the player experiences zero loading lag when they click "Watch."
+
+
+---
+### [2026-12-31 05:45 UTC] Online multiplayer room sync and reconnect handling with Firebase Realtime DB
+
+Here are concise, practical implementation notes for your Android game:
+
+*   **Atomic State & Presence via `onDisconnect()`:** Store room state under `/rooms/{roomCode}`. Use Firebase's `.info/connected` and `onDisconnect()` triggers to automatically flag a player as "disconnected" and start a 30-second reconnection countdown timer on the server/host.
+*   **Capacitor Lifecycle Event Handlers:** Listen for Android app background/foreground events using `@capacitor/app`. When `appStateChange` fires `isActive: false` (paused/minimized), immediately push a `local_disconnected` status flag to Firebase so other players aren't left waiting.
+*   **Room Rejoin Token Validation:** Generate a secure, randomized `playerToken` stored in `localStorage` when joining a room. If the app restarts via Capacitor, use this token to authenticate and seamlessly reclaim the exact player slot/color instead of creating a new session.
+*   **Client-Side Move Queuing & Reconciliation:** During network drops, queue local moves locally in an array. Upon reconnection, fetch the latest Firebase state, replay pending local actions against it, and push the reconciled state to prevent desyncs.
+*   **Debounced Board State Writes:** Avoid hammering the Realtime Database during rapid dice rolls and pawn movements. Debounce state updates to max 5–10 writes per second, or use Firebase transactions (`transaction()`) strictly for critical game-ending states (e.g., capturing a piece or winning).
