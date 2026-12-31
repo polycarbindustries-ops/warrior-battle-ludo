@@ -2806,3 +2806,15 @@ Here are concise, actionable AI heuristics for *Warrior Battle Ludo*:
 *   **Safe-Tile Camping & Progression:** Program the AI to prioritize landing on designated star/globe safe tiles when no immediate capture is available. If multiple tokens can move, prioritize the one furthest behind to spread risk, unless a leading token is close to the home stretch.
 *   **Home Run & Overroll Math:** Once a token enters the home column, calculate exact-roll requirements. If an exact roll is statistically improbable (e.g., needing a 6 with only one token left), the AI should prioritize moving other board tokens to avoid stalling the entire turn queue.
 *   **Risk-Reward Danger Mapping:** Before moving, check if the destination tile places the AI token in range of an opponent (1 to 6 tiles behind). If so, apply a negative weight penalty unless the move results in a capture or enters a safe zone.
+
+
+---
+### [2026-12-31 19:37 UTC] Fast 60 FPS board rendering and animation tips for Capacitor Android WebView
+
+Here are concise, actionable notes for achieving 60 FPS in 'Warrior Battle Ludo' on Capacitor Android:
+
+*   **Move to CSS/Canvas Layers:** Isolate the static board background on one DOM/Canvas layer and render moving tokens on a separate overlay Canvas to prevent full-board repaints during dice rolls and animations.
+*   **Enforce Hardware Acceleration:** Force GPU rendering on animated elements using `transform: translate3d(0,0,0)` and `will-change: transform` to bypass the CPU and eliminate layout thrashing.
+*   **Bake RequestAnimationFrame (rAF):** Never use `setInterval` or `setTimeout` for token movements. Drive all animation loops via `requestAnimationFrame()` and throttle frame-rate explicitly if devices overheat.
+*   **Minimize DOM/Bridge Overhead:** Keep all gameplay UI (dice, tokens, menus) inside the WebView using Canvas/WebGL or lightweight DOM. Do not cross the Capacitor native bridge during active gameplay loops.
+*   **Optimize Android WebView Settings:** In your Capacitor `MainActivity.java`, enable hardware acceleration (`getWindow().setFlags(FLAG_HARDWARE_ACCELERATED, ...)`) and ensure the WebView's cache and memory modes are optimized for low-end Android hardware.
