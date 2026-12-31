@@ -2675,3 +2675,15 @@ Here are concise, actionable UI/UX retention hooks inspired by Ludo King, tailor
 *   **Daily Spin-to-Win & Streak Calendar:** 
     *   *Ludo King hook:* Daily randomized gold/gem rewards.
     *   *WBL upgrade:* Add a "Warrior’s Chest" streak system. Give escalating rewards (Gold +
+
+
+---
+### [2026-12-31 09:44 UTC] Best sound effects, haptics, and dice physics juice for mobile Ludo games
+
+Here are concise, actionable notes for **Warrior Battle Ludo** on Android:
+
+*   **Tactile Haptics (Capacitor Haptics Plugin):** Fire light `ImpactStyle.Light` on board taps, a sharp `ImpactStyle.Medium` when capturing an opponent, and a heavy `NotificationType.Success` or custom multi-pulse pattern for rolling a 6 or winning.
+*   **Juicy Dice Physics (Matter.js / Cannon.js):** Add random angular velocity and torque on roll so the 3D/2D die bounces wildly against wooden/stone board borders before settling; sync the exact final face value to the game logic *before* the animation fully stops.
+*   **Layered Audio Feedback (Web Audio API/Howler):** Split SFX into distinct layers—a hollow "clack" for token movement, a metallic/crunchy impact for captures, and a triumphant brass horn or drum roll for rolling a 6.
+*   **Anticipation & Screen Shake:** Trigger a micro-screen shake (translate canvas by 2-3px for 100ms) and a pitch-rising "rolling" sound loop right as the dice hits the virtual cup/board to maximize tension.
+*   **Audio/Haptic Toggle:** Implement a persistent, instant-access mute button in the corner that kills audio and haptics simultaneously via local storage to respect player preference in public spaces.
