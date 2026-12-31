@@ -2665,3 +2665,13 @@ Here are concise, actionable balancing notes for **Warrior Battle Ludo**:
 *   **Balance Swap Mechanics:** Restrict *Swap* so it cannot target tokens in the safe zone or home base, and ensure it triggers an automatic combat roll if swapping onto an enemy-occupied tile.
 *   **Nerf Double Roll Combo Potential:** Prevent consecutive *Double Roll* tiles from chaining infinitely by setting a hard limit of one extra turn per movement phase.
 *   **Visual & Haptic Clarity:** Add distinct color-coded particle effects and short Capacitor haptic feedback (vibration) when landing on each tile so mobile players instantly understand the state change.
+
+
+---
+### [2026-12-31 08:02 UTC] Ludo King UI/UX retention hooks and how Warrior Battle Ludo can do them better
+
+Here are concise, actionable UI/UX retention hooks inspired by Ludo King, tailored for **Warrior Battle Ludo** on HTML5/Capacitor Android:
+
+*   **Daily Spin-to-Win & Streak Calendar:** 
+    *   *Ludo King hook:* Daily randomized gold/gem rewards.
+    *   *WBL upgrade:* Add a "Warrior’s Chest" streak system. Give escalating rewards (Gold +
