@@ -2736,3 +2736,15 @@ Here are concise, actionable notes for your HTML5/Capacitor Android game:
 *   **State Machine via Room Epochs:** Store a `roomVersion` (integer counter) in the Realtime Database alongside game moves. Every valid action increments the version; clients reject incoming updates if their local state doesn't match the expected sequential version, resolving race conditions.
 *   **Optimistic Local Rendering with Reconciliation:** Update the UI immediately on local tap via your HTML5 engine, sending the intent to Firebase. If a desync occurs (detected via validation mismatch), force-pull the authoritative Firebase state and animate the correction.
 *   **Persistent Auth Token Caching:** Enable Firebase persistence (`firebase.database().goOffline()/goOnline()`) so that brief cellular drops in-game automatically re-authenticate and resync state seamlessly without forcing the user back to the main menu.
+
+
+---
+### [2026-12-31 14:45 UTC] Power-up tile balancing (Dash, Swap, Shield, Double Roll) in battle Ludo
+
+Here are concise, actionable balancing notes for **Warrior Battle Ludo**:
+
+*   **Implement Dynamic Spawning Caps:** Limit the active board to a maximum of 2 Shield or 2 Swap tiles at once to prevent stalling or chaotic stalemates near the goal.
+*   **Cap Dash and Double Roll Stackability:** Restrict players to one active movement modifier (Dash or Double Roll) per turn. Prevent chaining them to eliminate unpredictable, multi-turn wipeouts.
+*   **Weigh Swap by Distance:** Restrict the *Swap* power-up so it cannot target tokens in safety zones, and only triggers if the target token is within 6–12 tiles behind the user, preventing early-game griefing.
+*   **Give Shield a Durability Counter:** Make *Shield* last for exactly 1 incoming attack or 1 round (whichever comes first) rather than permanent immunity, forcing tactical timing over hoarding.
+*   **Expose Win/Loss Telemetry:** Log power-up usage via Firebase/Capacitor plugins. If a specific power-up (e.g., Double Roll) correlates with >60% of match wins, reduce its drop rate by 15% in the next balance patch.
