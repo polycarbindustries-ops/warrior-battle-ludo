@@ -2724,3 +2724,15 @@ Here are concise, actionable notes for designing a fair rewarded ad and coin eco
 *   **Implement a "Pity" Coin System:** Guarantee a small baseline coin drop or daily login bonus so bankrupt players can always afford the lowest-tier entry fee without hitting a hard paywall.
 *   **Tie Coins to Progression, Not Just Pay-to-Win:** Use coins primarily for cosmetic dice skins, board themes, and character upgrades rather than game-breaking dice manipulation, keeping matches skill- and luck-based.
 *   **Capacitor AdMob Integration:** Use the official `@capacitor-community/admob` plugin to preload rewarded ads during gameplay so the video fires instantly without lag on lower-end Android devices.
+
+
+---
+### [2026-12-31 13:52 UTC] Online multiplayer room sync and reconnect handling with Firebase Realtime DB
+
+Here are concise, actionable notes for your HTML5/Capacitor Android game:
+
+*   **Implement Exponential Backoff with `onDisconnect()`:** Use Firebase's native `onDisconnect()` to automatically update a player's status to `"offline"` or `"away"` when network drops, preventing zombie rooms. 
+*   **Track Mobile Lifecycle States:** Listen for Capacitor App state changes (`appStateChange`). When the app is backgrounded by an Android notification or home button, pause pinging and set a 15-second grace-period timer before triggering a drop/forfeit sequence.
+*   **State Machine via Room Epochs:** Store a `roomVersion` (integer counter) in the Realtime Database alongside game moves. Every valid action increments the version; clients reject incoming updates if their local state doesn't match the expected sequential version, resolving race conditions.
+*   **Optimistic Local Rendering with Reconciliation:** Update the UI immediately on local tap via your HTML5 engine, sending the intent to Firebase. If a desync occurs (detected via validation mismatch), force-pull the authoritative Firebase state and animate the correction.
+*   **Persistent Auth Token Caching:** Enable Firebase persistence (`firebase.database().goOffline()/goOnline()`) so that brief cellular drops in-game automatically re-authenticate and resync state seamlessly without forcing the user back to the main menu.
