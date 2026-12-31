@@ -2842,3 +2842,18 @@ Here are concise, actionable balancing notes for 'Warrior Battle Ludo':
 *   **Shield Tile (Invulnerability):** Set a strict expiration of 1 full turn cycle (or until the token is successfully attacked once, consuming the shield). This stops players from camping indefinitely on defense.
 *   **Double Roll Tile:** Cap consecutive extra turns at a maximum of 2 to prevent runaway turns and soft-locks. If a player rolls doubles twice in a row, forfeit the third roll to keep match pacing fast for mobile.
 *   **UI/UX Readability:** Add distinct, high-contrast glow animations and particle effects to tiles on the Capacitor/HTML5 canvas so players immediately recognize high-stakes squares before tapping to move.
+
+
+---
+### [2026-12-31 23:27 UTC] Viral short-form video hooks (Reels/YouTube Shorts) for showcasing Warrior Battle Ludo
+
+Here are 4 concise, actionable viral video hooks for **Warrior Battle Ludo**:
+
+*   **The "Betrayal/Revenge" Hook:** Show a clip of a red piece ruthlessly capturing a blue piece right before the finish line. 
+    * *Implementation:* Text overlay: *"Never trust your best friend in Warrior Battle Ludo 💀."* Include dramatic sound effects and a quick zoom on the captured piece.
+*   **The "Casual vs. Chaos" Hook:** Contrast traditional Ludo with your game's combat/warrior theme. 
+    * *Implementation:* Split-screen or quick-cut showing boring normal Ludo vs. an intense hero ability activation or combat animation in your game. Text: *"Regular Ludo is boring. We added WAR."*
+*   **The "1v3 Comeback" Hook:** Showcase a losing player turning the tables at the last second using a game mechanic.
+    * *Implementation:* Fast-forward through a tense moment, freeze-frame on the winning dice roll, and end with the victory screen. Text: *"Down 3 pieces to 1. Watch how I clutched this."*
+*   **The "Real-Life Tabletop vs. Mobile" Hook:** Address the relatable pain of arguing over board game rules.
+    * *Implementation:* Skit style (one person holding a phone): *"Stop ruining friendships over a board. Play Warrior Battle Ludo online instead."* Show gameplay immediately after.
