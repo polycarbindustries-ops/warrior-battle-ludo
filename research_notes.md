@@ -2617,3 +2617,15 @@ Here are concise, practical heuristics for your Ludo AI, tailored for mobile per
 *   **Home Stretch Aggression & Defense:** Once entering the home column, make progress the absolute priority. Inside the home stretch, pieces are safe from capture, so always advance the piece closest to winning to minimize variance.
 *   **The "Target & Trail" Risk Matrix:** When multiple pieces can move, evaluate the board state: if an AI piece is trailing an enemy by 1–6 tiles, it becomes a "hunter." If it is being trailed, it becomes a "runner." Pair moves to maximize hunter pressure while escaping danger.
 *   **Base Spawning Threshold:** Do not automatically spawn a piece out of base on a 6 if it immediately lands on an enemy threat zone. Only deploy when the exit path is statistically safe or when total board presence is needed to block choke points.
+
+
+---
+### [2026-12-31 03:43 UTC] Fast 60 FPS board rendering and animation tips for Capacitor Android WebView
+
+Here are concise, actionable notes for achieving 60 FPS in your Capacitor Android game:
+
+*   **Force GPU Acceleration & Composite Layers:** Add `transform: translateZ(0)` or `will-change: transform, opacity` to the game board and moving pieces to force hardware acceleration and isolate them onto separate compositor layers.
+*   **Use CSS Transforms Instead of Layout Properties:** Never animate `top`, `left`, `width`, or `height` (which trigger layout reflows). Animate movement exclusively via `transform: translate()` and scaling via `transform: scale()`.
+*   **Throttle to `requestAnimationFrame` with Frame Budgeting:** Run your game loop using `requestAnimationFrame`. If running complex game logic alongside animations, skip rendering frames when falling behind to maintain a steady cadence.
+*   **Minimize DOM Shrinkage & Repaints:** Keep the Ludo board static (render as a single SVG or cached background image). Only update the specific DOM nodes of the active tokens moving across the board.
+*   **Tune Android WebView Settings:** In your Capacitor `MainActivity.java`, ensure hardware acceleration is explicitly enabled for the WebView and disable overscroll glow effects to prevent unnecessary composite layer invalidations.
