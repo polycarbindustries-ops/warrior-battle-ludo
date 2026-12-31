@@ -2687,3 +2687,15 @@ Here are concise, actionable notes for **Warrior Battle Ludo** on Android:
 *   **Layered Audio Feedback (Web Audio API/Howler):** Split SFX into distinct layers—a hollow "clack" for token movement, a metallic/crunchy impact for captures, and a triumphant brass horn or drum roll for rolling a 6.
 *   **Anticipation & Screen Shake:** Trigger a micro-screen shake (translate canvas by 2-3px for 100ms) and a pitch-rising "rolling" sound loop right as the dice hits the virtual cup/board to maximize tension.
 *   **Audio/Haptic Toggle:** Implement a persistent, instant-access mute button in the corner that kills audio and haptics simultaneously via local storage to respect player preference in public spaces.
+
+
+---
+### [2026-12-31 10:43 UTC] Smart AI bot heuristics for Ludo (capture priority, safe tiles, home run)
+
+Here are concise, actionable AI heuristics for *Warrior Battle Ludo*:
+
+*   **Target-Rich Capture Priority:** Score potential moves by rewarding captures heavily (+100 pts). If multiple opponent pawns are in range, prioritize knocking back the one closest to *their* Home (to maximize set-back time).
+*   **Safe-Tile Camping & Threat Evaluation:** Treat standard safe zones (stars/globes) as high-priority destinations. Before moving a pawn into an open tile, evaluate enemy distances behind it (specifically 1-6 squares); if vulnerable, apply a high "danger penalty" (-50 pts) unless no other moves exist.
+*   **Home Run Aggression vs. Defense:** Once a pawn enters the home column (where it can't be captured), remove all defensive weighting. Prioritize advancing these pawns to free up board lanes and close out the win condition.
+*   **Pawn Spread (Risk Management):** Discourage stacking multiple friendly pawns on the same square unless forced. Spread tokens across the board to maintain board control, create multiple capture threats, and increase dice utility.
+*   **Jailbreak Strategy (Rolling a 6):** If the AI rolls a 6, prioritize deploying a new pawn from the yard only if the board is clear of immediate capture opportunities or if an existing pawn can capture an enemy within 6 squares upon deployment.
