@@ -2818,3 +2818,15 @@ Here are concise, actionable notes for achieving 60 FPS in 'Warrior Battle Ludo'
 *   **Bake RequestAnimationFrame (rAF):** Never use `setInterval` or `setTimeout` for token movements. Drive all animation loops via `requestAnimationFrame()` and throttle frame-rate explicitly if devices overheat.
 *   **Minimize DOM/Bridge Overhead:** Keep all gameplay UI (dice, tokens, menus) inside the WebView using Canvas/WebGL or lightweight DOM. Do not cross the Capacitor native bridge during active gameplay loops.
 *   **Optimize Android WebView Settings:** In your Capacitor `MainActivity.java`, enable hardware acceleration (`getWindow().setFlags(FLAG_HARDWARE_ACCELERATED, ...)`) and ensure the WebView's cache and memory modes are optimized for low-end Android hardware.
+
+
+---
+### [2026-12-31 21:28 UTC] Online multiplayer room sync and reconnect handling with Firebase Realtime DB
+
+Here are concise, actionable notes for your HTML5/Capacitor Android game:
+
+*   **Implement Exponential Backoff with `onDisconnect()`:** Use Firebase's `.onDisconnect().update()` to automatically flag a player as "disconnected" on the server the moment their socket drops. Pair this with client-side exponential backoff retry logic to handle flaky mobile connections gracefully without spamming reconnection requests.
+*   **State Machine with Local Cache Fallback:** Store the current match state (dice rolled, token positions, turn index) locally in Capacitor's `localStorage` or IndexedDB on every valid move. If the app suspends or loses connection, restore this exact state upon reconnection while querying Firebase for the authoritative diff.
+*   **Graceful Reconnect Window (30-Second Timer):** When a player drops, start a server-side or client-monitored 30-second countdown in Firebase. Display a non-intrusive "Reconnecting..." overlay in your HTML5 UI. If they return within the window, sync their state; otherwise, auto-forfeit or let an AI take over.
+*   **Atomic Transactions for Turn Sync:** Use Firebase `runTransaction()` for critical game actions (e.g., moving a token or rolling dice) to prevent race conditions when multiple packets arrive out of order due to high latency or reconnect bursts.
+*   **Lifecycle Event Handling in Capacitor:** Listen to Capacitor's `App.addListener('appStateChange')`. When the Android app is pushed to the background or loses focus, explicitly pause heavy animations, throttle sync intervals, and ping Firebase to keep the connection alive or signal a temporary pause to opponents.
