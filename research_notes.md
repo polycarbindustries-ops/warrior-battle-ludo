@@ -2653,3 +2653,15 @@ Here are concise, practical implementation notes for your Android game:
 *   **Room Rejoin Token Validation:** Generate a secure, randomized `playerToken` stored in `localStorage` when joining a room. If the app restarts via Capacitor, use this token to authenticate and seamlessly reclaim the exact player slot/color instead of creating a new session.
 *   **Client-Side Move Queuing & Reconciliation:** During network drops, queue local moves locally in an array. Upon reconnection, fetch the latest Firebase state, replay pending local actions against it, and push the reconciled state to prevent desyncs.
 *   **Debounced Board State Writes:** Avoid hammering the Realtime Database during rapid dice rolls and pawn movements. Debounce state updates to max 5–10 writes per second, or use Firebase transactions (`transaction()`) strictly for critical game-ending states (e.g., capturing a piece or winning).
+
+
+---
+### [2026-12-31 06:54 UTC] Power-up tile balancing (Dash, Swap, Shield, Double Roll) in battle Ludo
+
+Here are concise, actionable balancing notes for **Warrior Battle Ludo**:
+
+*   **Implement a Dynamic Spawn Rate:** Cap active power-up tiles to a maximum of 2 per quadrant to prevent board congestion and chaotic death-loops on mobile screens.
+*   **Cap Shield Duration & Charges:** Limit the *Shield* to blocking exactly *one* attack or lasting a maximum of 2 turns. Prevent stacking multiple shields on a single token.
+*   **Balance Swap Mechanics:** Restrict *Swap* so it cannot target tokens in the safe zone or home base, and ensure it triggers an automatic combat roll if swapping onto an enemy-occupied tile.
+*   **Nerf Double Roll Combo Potential:** Prevent consecutive *Double Roll* tiles from chaining infinitely by setting a hard limit of one extra turn per movement phase.
+*   **Visual & Haptic Clarity:** Add distinct color-coded particle effects and short Capacitor haptic feedback (vibration) when landing on each tile so mobile players instantly understand the state change.
