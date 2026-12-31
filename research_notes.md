@@ -2712,3 +2712,15 @@ Here are concise, actionable notes for achieving 60 FPS in 'Warrior Battle Ludo'
 *   **Optimize Android WebView Settings:** In your Capacitor MainActivity, enable hardware acceleration and smooth scrolling, and disable overscroll glow effects: 
     `webView.setLayerType(View.LAYER_TYPE_HARDWARE, null);`
 *   **Implement Fixed-Time Step Renders:** Use `requestAnimationFrame` with a delta-time cap for animations. Avoid heavy object creation inside the render loop to prevent Garbage Collection (GC) pauses that cause frame drops.
+
+
+---
+### [2026-12-31 12:43 UTC] Fair rewarded ads and coin economy design for casual board games
+
+Here are concise, actionable notes for designing a fair rewarded ad and coin economy for *Warrior Battle Ludo*:
+
+*   **Cap Daily Ad Rewards:** Limit players to 5–8 rewarded ads per day (e.g., for gold spins or match revives) to protect your in-app purchase (IAP) value and prevent economic inflation.
+*   **Contextual Ad Triggers:** Offer rewarded ads *only* when players truly need them—such as a free "retry" after a close loss, or doubling winnings after a dramatic win—rather than forcing unprompted interruptions.
+*   **Implement a "Pity" Coin System:** Guarantee a small baseline coin drop or daily login bonus so bankrupt players can always afford the lowest-tier entry fee without hitting a hard paywall.
+*   **Tie Coins to Progression, Not Just Pay-to-Win:** Use coins primarily for cosmetic dice skins, board themes, and character upgrades rather than game-breaking dice manipulation, keeping matches skill- and luck-based.
+*   **Capacitor AdMob Integration:** Use the official `@capacitor-community/admob` plugin to preload rewarded ads during gameplay so the video fires instantly without lag on lower-end Android devices.
