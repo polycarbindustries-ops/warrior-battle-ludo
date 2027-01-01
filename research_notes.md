@@ -3083,3 +3083,15 @@ Here are concise, actionable AI heuristics for *Warrior Battle Ludo*:
 *   **Safe Zone & Star Camping:** Prioritize moving tokens onto designated star or global safe tiles when vulnerable opponents are within striking distance (1–6 dice roll behind). Treat these tiles as defensive checkpoints.
 *   **Token Staggering (Risk Management):** Avoid stacking all AI tokens on the same tile (unless playing a specific capture-stack variant). Keep them spaced out by at least 6 tiles so a single enemy lucky roll can't wipe out multiple AI pieces.
 *   **Home Run & Lock-Down Strategy:** Once a token enters the home column, prioritize advancing it to the finish. For remaining board tokens, calculate if the risk of moving outweighs the reward; if close to winning, play defensively by hiding on safe tiles rather than aggressively hunting.
+
+
+---
+### [2027-01-01 19:38 UTC] Fast 60 FPS board rendering and animation tips for Capacitor Android WebView
+
+Here are concise, actionable notes for achieving fast 60 FPS in *Warrior Battle Ludo* on Capacitor Android:
+
+*   **Force GPU Acceleration:** Ensure all animated elements use CSS 3D transforms (`transform: translate3d(0,0,0)`) or `will-change: transform` to force hardware acceleration in the Android WebView and offload rendering to the GPU.
+*   **Layer-Based DOM Management (or Canvas):** Keep the static board background as a static image or HTML layer, and render only the moving tokens on an HTML5 `<canvas>` or separate composited DOM layers to minimize layout reflows during dice rolls and token movements.
+*   **RequestAnimationFrame over Timers:** Drive all token sliding animations and particle effects exclusively via `requestAnimationFrame` instead of `setInterval` or `setTimeout` to sync updates with the Android display refresh rate.
+*   **Optimize CSS Shadows and Blurs:** Avoid heavy CSS `box-shadow`, `border-radius`, and `backdrop-filter` on moving tokens or the game board, as these trigger expensive software redraws in the WebView on mobile GPUs.
+*   **Capacitor WebView Settings:** Ensure your Capacitor configuration uses the modern Android system WebView and disable overscroll glow (`overscroll-behavior: none;`) to prevent unnecessary compositing passes during touch drags.
