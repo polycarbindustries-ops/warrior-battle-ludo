@@ -2881,3 +2881,15 @@ Here are concise, actionable juice implementation notes for *Warrior Battle Ludo
 *   **Anticipation Frame-Freeze (Hitstop):** When a warrior pawn captures another, freeze the game for 3-4 frames (approx. 50ms) and trigger a medium haptic pulse right before the "elimination smash" sound and particle burst to make the impact visceral.
 *   **Dynamic Sound Layering:** Scale audio intensity to the game state—play a subtle, muffled drum loop during normal turns, but dynamically layer in war horns and faster percussion only when a player’s pawn is 3 squares away from "Home" or in immediate danger of capture.
 *   **Inertial Dice Physics:** Ensure the dice physics profile uses high gravity and low bounciness off wooden textures; players need to feel the physical weight and friction of the die rather than floating, frictionless geometry.
+
+
+---
+### [2027-01-01 02:50 UTC] Smart AI bot heuristics for Ludo (capture priority, safe tiles, home run)
+
+Here are concise, actionable AI heuristics for *Warrior Battle Ludo*:
+
+*   **Aggressive Capture Priority:** Assign high heuristic weight to capturing opponent tokens. If a dice roll can knock an opponent back to base—especially within 6 steps of their goal—the AI must prioritize this over all other moves to set back their progress.
+*   **Safe Tile Clustering:** Treat Star, Home, and Shield tiles as priority waypoints. When multiple valid moves exist, prefer landing on or moving *off* safe tiles only if it triggers an immediate capture or unblocks a critical path.
+*   **Home Run & Risk Balancing:** Once a token enters the home column, calculate exact-roll requirements. AI should avoid moving tokens deep into the home column if a dice roll risks trapping them, prioritizing tokens that can safely finish or score.
+*   **Threat-Radius Avoidance:** Implement a 1-to-6 tile "danger zone" lookahead behind every opponent token. If a friendly token must sit unprotected in this zone, calculate the statistical probability of the opponent rolling that exact number and avoid the move if safer options exist.
+*   **Base-Exit Threshold:** Don't automatically spawn a token on a rolling a 6 if the current board state has an advanced token under immediate threat. Weigh the value of board defense/offense vs. introducing a new, vulnerable target at the start.
