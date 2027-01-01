@@ -2917,3 +2917,15 @@ Here are concise, actionable notes for designing a fair rewarded ad and coin eco
 *   **Dynamic Coin Sinks:** Implement continuous coin drains via cosmetic unlocks (custom dice, warrior skins, board themes) and entry fees for higher-tier multiplayer arenas to keep the currency circulating.
 *   **Guaranteed Payouts for Losses:** Give a small consolation coin payout for losing a match (scaled by progress), ensuring free-to-play players never hit a complete "soft lock" where they can't afford match entry fees.
 *   **Value Transparency:** Clearly label ad buttons with exact rewards (e.g., *"+500 Gold"* or *"+1 Free Reroll"*) so players instantly perceive the value before committing to the watch.
+
+
+---
+### [2027-01-01 05:50 UTC] Online multiplayer room sync and reconnect handling with Firebase Realtime DB
+
+Here are concise, actionable notes for your HTML5/Capacitor Android game:
+
+*   **Atomic State & Presence:** Store room state (`status: "playing"`, `turn: player_id`) in Firebase Realtime DB. Use `onDisconnect().update()` to automatically flag a player as `disconnected` if the Capacitor app loses connection or the WebView closes.
+*   **Heartbeat & Reconnect Window:** Implement a 3-second `setInterval` heartbeat updating a timestamp (`last_seen`). Give disconnected players a 15-second grace period (stored as `reconnect_deadline`) before auto-forfeiting their turn or booting them to the lobby.
+*   **Capacitor App-State Handling:** Listen to Capacitor's `AppState` plugin (`App.addListener('appStateChange', ...)`). When the app is backgrounded or minimized (common on Android when notifications pop up), pause heavy rendering and pause your Firebase heartbeat, but maintain the socket connection.
+*   **Optimized Room Sync:** Use Firebase transactions (`on('value')`) sparingly; instead, rely on targeted path listeners (e.g., `/rooms/{roomId}/current_move`) to minimize bandwidth and battery drain on mobile devices.
+*   **Idempotent Local Actions:** When reconnecting, fetch the latest room state once, compare local vs. remote timestamps, and redraw the board. Ensure all game actions sent to Firebase include a move-counter to prevent duplicate roll/move executions upon re-sync.
