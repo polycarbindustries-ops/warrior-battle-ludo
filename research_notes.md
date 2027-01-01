@@ -2869,3 +2869,15 @@ Here are concise, actionable UI/UX notes to boost retention in *Warrior Battle L
 *   **Instant Re-engagement via Push/In-App Reminders:** Use Capacitor Local Notifications to alert players when their "Energy" refills or when a friend challenges them to a quick 1v1 grudge match. *Better than Ludo King:* Keep notifications personalized to the warrior theme ("Your Archer is rested and ready for battle!").
 *   **Accelerated "Quick Battle" Mode:** Reduce classic Ludo fatigue by offering a 10-minute "Blitz Mode" prominently on the home screen with fast-rolling animations. *Better than Ludo King:* Ludo King matches can drag out; prioritizing a snappy, mobile-first speed mode improves session frequency.
 *   **Social Vengeance & Emote Economy:** Implement quick-tap tactical emotes (taunts/shields) during gameplay and a "Revenge" button on the defeat screen to instantly challenge the winner. *Better than Ludo King:* Leverage the "Warrior" theme to make losses feel personal, instantly driving a rematch loop.
+
+
+---
+### [2027-01-01 01:57 UTC] Best sound effects, haptics, and dice physics juice for mobile Ludo games
+
+Here are concise, actionable juice implementation notes for *Warrior Battle Ludo*:
+
+*   **Tactile Dice Roll Haptics:** Trigger a light, rapid `Haptics.impact({ style: 'light' })` loop *while* the 3D dice is tumbling, culminating in a heavy `Haptics.impact({ style: 'heavy' })` and a sharp wooden/plastic clack sound the exact millisecond the dice settles.
+*   **Procedural Audio Pitch Shifting:** Avoid audio fatigue by randomly shifting the pitch ($\pm 10\%$) of pawn-movement clicks, capture slashes, and board-taps so repetitive actions always sound fresh.
+*   **Anticipation Frame-Freeze (Hitstop):** When a warrior pawn captures another, freeze the game for 3-4 frames (approx. 50ms) and trigger a medium haptic pulse right before the "elimination smash" sound and particle burst to make the impact visceral.
+*   **Dynamic Sound Layering:** Scale audio intensity to the game state—play a subtle, muffled drum loop during normal turns, but dynamically layer in war horns and faster percussion only when a player’s pawn is 3 squares away from "Home" or in immediate danger of capture.
+*   **Inertial Dice Physics:** Ensure the dice physics profile uses high gravity and low bounciness off wooden textures; players need to feel the physical weight and friction of the die rather than floating, frictionless geometry.
