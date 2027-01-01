@@ -2929,3 +2929,15 @@ Here are concise, actionable notes for your HTML5/Capacitor Android game:
 *   **Capacitor App-State Handling:** Listen to Capacitor's `AppState` plugin (`App.addListener('appStateChange', ...)`). When the app is backgrounded or minimized (common on Android when notifications pop up), pause heavy rendering and pause your Firebase heartbeat, but maintain the socket connection.
 *   **Optimized Room Sync:** Use Firebase transactions (`on('value')`) sparingly; instead, rely on targeted path listeners (e.g., `/rooms/{roomId}/current_move`) to minimize bandwidth and battery drain on mobile devices.
 *   **Idempotent Local Actions:** When reconnecting, fetch the latest room state once, compare local vs. remote timestamps, and redraw the board. Ensure all game actions sent to Firebase include a move-counter to prevent duplicate roll/move executions upon re-sync.
+
+
+---
+### [2027-01-01 06:56 UTC] Power-up tile balancing (Dash, Swap, Shield, Double Roll) in battle Ludo
+
+Here are concise, practical balancing notes for **Warrior Battle Ludo**:
+
+*   **Implement "Risk-vs-Reward" Cooldowns/Costs:** Prevent power-up spam by tying them to a shared energy meter gained exclusively by capturing enemy tokens or rolling exact matches, rather than passive time.
+*   **Cap Shield Duration & Stacking:** Limit the **Shield** to block the next *single* attack or last for a maximum of 1 full turn cycle. Do not allow players to stack multiple shields on one token.
+*   **Rework Swap to Prevent Soft-Locks:** Ensure **Swap** cannot target tokens that are currently inside the safe zone/home stretch, and add a brief 1-second visual warning on Android to prevent disorienting UI jumps.
+*   **Balance Double Roll with Movement Caps:** Allow **Double Roll**, but cap the maximum total steps to prevent bypassing critical bottleneck zones (e.g., if total roll exceeds 12, cap it at 12 or force a re-roll of the second die).
+*   **Tune Dash for Tactile Feedback:** Make **Dash** (e.g., +3 steps) high-risk by exposing the moving token to capture on any tile it passes over, rather than just the landing tile, turning it into a calculated tactical gamble.
