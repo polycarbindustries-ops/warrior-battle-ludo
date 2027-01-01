@@ -3059,3 +3059,15 @@ Here are concise, actionable UI/UX retention hooks inspired by Ludo King, tailor
 *   **Capacitor Native Haptic Feedback on Captures:**
     *   *Ludo King:* Relies solely on standard audio/visuals.
     *   *Warrior Better:* Use the Capacitor Haptics plugin (`Haptics.impact()`) to trigger a heavy vibration when rolling a 6 or capturing a rival piece, giving tactile weight to crucial game moments.
+
+
+---
+### [2027-01-01 17:30 UTC] Best sound effects, haptics, and dice physics juice for mobile Ludo games
+
+Here are concise, actionable notes for **Warrior Battle Ludo**:
+
+*   **Tactile Dice Physics & Haptics:** Use lightweight web audio clicks during the roll, culminating in a heavy `HapticFeedback.impact({ style: 'medium' })` pulse the exact millisecond the dice hits the board.
+*   **Actionable Combat Audio:** Pair pawn captures with sharp, metallic impact sounds layered with a bass drop to emphasize the "Warrior" theme, triggered instantly via Web Audio API to avoid mobile latency.
+*   **Subtle Motion Cues:** Implement CSS/JS spring-physics for the dice cup shake; trigger a rapid, low-intensity haptic tick (`HapticFeedback.impact({ style: 'light' })`) on each shake oscillation to simulate physical texture.
+*   **Turn-State Audio Feedback:** Use distinct, pitch-ascending chime notes for safe-zone arrivals and a rewarding, triumphant brass stinger for home-stretching a warrior pawn.
+*   **Capacitor Haptics Fallback:** Always wrap Capacitor Haptics calls in a `try/catch` block with a toggle in settings; ensure older Android devices gracefully fall back to silent animations without dropping frames.
