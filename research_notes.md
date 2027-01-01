@@ -2989,3 +2989,15 @@ Here are concise, actionable notes for achieving 60 FPS in **Warrior Battle Ludo
 *   **Optimize Capacitor WebView Settings:** In `capacitor.config.json`, ensure hardware acceleration is enabled and disable overscroll/bounce effects. Avoid heavy native plugins firing synchronous bridge calls during animations.
 *   **Use `requestAnimationFrame` with Delta Time:** Never use `setInterval` or `setTimeout` for token sliding or dice rolling animations. Drive all loops via `requestAnimationFrame` paired with delta time calculations to maintain smooth frame pacing.
 *   **Minimize Garbage Collection (GC) Stutters:** Pre-allocate game objects, reuse particle and token coordinate objects, and avoid creating new strings, arrays, or anonymous functions inside your main 60 FPS render/animation loop.
+
+
+---
+### [2027-01-01 12:42 UTC] Fair rewarded ads and coin economy design for casual board games
+
+Here are concise, actionable notes for designing a fair rewarded ad and coin economy for *Warrior Battle Ludo*:
+
+*   **Cap Daily Ad Rewards:** Limit players to 5-7 rewarded ads per day for coins. This prevents economic inflation, protects your eCPM, and keeps the premium currency feeling valuable.
+*   **Tie Ads to Core Gameplay Loops:** Offer coin rewards for *recovering* from losses (e.g., "Watch an ad to double your rank points after a close defeat" or "Revive a captured warrior") rather than just handing out free gold. 
+*   **Dynamic Ad Pacing:** Trigger ad prompts naturally when the player hits a "poverty threshold" (e.g., falling below 100 coins), rather than spamming unprompted banners that frustrate casual board gamers.
+*   **Implement a "Piggy Bank" Mechanic:** Let players accumulate bonus coins by winning matches, which they can then *unlock* by watching a rewarded ad or paying a small IAP. This dramatically increases ad engagement rates.
+*   **Capitor-Specific AdMob Integration:** Use the official `capacitor-community/admob` plugin with test mode enabled during development. Implement a pre-loading queue so rewarded ads trigger instantly without freezing the Android UI during matches.
