@@ -2977,3 +2977,15 @@ Here are concise, actionable AI heuristics for *Warrior Battle Ludo*:
 *   **Risk-Reward Distance Matrix:** Calculate distance to home for all movable tokens. If no capture or safe-tile move exists, prefer advancing the token closest to the home stretch *unless* moving it exposes it to a high-probability enemy attack (enemy is 1-6 tiles behind).
 *   **Base Exit Efficiency:** Only deploy a new token from the base if the starting roll (usually a 6) cannot be used to make a high-value tactical move (like a capture or entering the home path). Avoid crowding the starting zone.
 *   **Home Run Aggression:** Once a token enters the home column, make its advancement top priority. Prevent the AI from overshooting exact-number requirements by calculating the exact dice roll needed and holding back tokens if necessary.
+
+
+---
+### [2027-01-01 11:36 UTC] Fast 60 FPS board rendering and animation tips for Capacitor Android WebView
+
+Here are concise, actionable notes for achieving 60 FPS in **Warrior Battle Ludo** on Android Capacitor:
+
+*   **Enforce Hardware Acceleration & CSS Isolation:** Force GPU rendering on the game board container using `transform: translateZ(0)` or `will-change: transform`. Keep moving game pieces on a separate DOM layer above the static board background to prevent full-screen repaints.
+*   **Offload Heavy Board Rendering to HTML5 Canvas:** If DOM node counts exceed 50 elements (board grid + multiple tokens/dice), render the board and animations via a 2D Canvas or WebGL context instead of manipulating DOM elements.
+*   **Optimize Capacitor WebView Settings:** In `capacitor.config.json`, ensure hardware acceleration is enabled and disable overscroll/bounce effects. Avoid heavy native plugins firing synchronous bridge calls during animations.
+*   **Use `requestAnimationFrame` with Delta Time:** Never use `setInterval` or `setTimeout` for token sliding or dice rolling animations. Drive all loops via `requestAnimationFrame` paired with delta time calculations to maintain smooth frame pacing.
+*   **Minimize Garbage Collection (GC) Stutters:** Pre-allocate game objects, reuse particle and token coordinate objects, and avoid creating new strings, arrays, or anonymous functions inside your main 60 FPS render/animation loop.
