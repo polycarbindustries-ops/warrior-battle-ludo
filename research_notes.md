@@ -2893,3 +2893,15 @@ Here are concise, actionable AI heuristics for *Warrior Battle Ludo*:
 *   **Home Run & Risk Balancing:** Once a token enters the home column, calculate exact-roll requirements. AI should avoid moving tokens deep into the home column if a dice roll risks trapping them, prioritizing tokens that can safely finish or score.
 *   **Threat-Radius Avoidance:** Implement a 1-to-6 tile "danger zone" lookahead behind every opponent token. If a friendly token must sit unprotected in this zone, calculate the statistical probability of the opponent rolling that exact number and avoid the move if safer options exist.
 *   **Base-Exit Threshold:** Don't automatically spawn a token on a rolling a 6 if the current board state has an advanced token under immediate threat. Weigh the value of board defense/offense vs. introducing a new, vulnerable target at the start.
+
+
+---
+### [2027-01-01 03:48 UTC] Fast 60 FPS board rendering and animation tips for Capacitor Android WebView
+
+Here are concise, actionable tips for achieving 60 FPS board rendering and animations in your HTML5/Capacitor Android game:
+
+*   **Force GPU Acceleration via CSS:** Force hardware rendering on moving elements to bypass the CPU. Apply `transform: translateZ(0)` or `will-change: transform, opacity` strictly to animated items (e.g., rolling dice, moving tokens) to prevent unnecessary full-screen repaints.
+*   **Use Canvas/WebGL for the Board Static Layer:** Do not animate DOM elements for the main board. Render the static Ludo board once onto a 2D HTML5 Canvas (or PixiJS/Phaser WebGL context), keeping only active game pieces as lightweight, absolutely-positioned DOM or canvas sprites.
+*   **Throttle Touch Events and Prevent Default:** Disable pinch-to-zoom and touch-action delays in CSS (`touch-action: manipulation`). Use `requestAnimationFrame` to throttle touch/click handlers so inputs are only processed once per frame sync.
+*   **Optimize Capacitor WebView Settings:** In your `MainActivity.java`, ensure hardware acceleration is enabled (`getWindow().setFlags(WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED, ...)`). Additionally, test with Android's modern WebView implementation and avoid heavy JS bridge calls during active animations.
+*   **Minimize DOM Thrashing and Garbage Collection:** Pre-allocate game objects and reuse DOM elements or particle pools. Avoid layout reads (`offsetTop`, `getBoundingClientRect`) inside your 60 FPS animation loops to prevent forced synchronous layouts.
