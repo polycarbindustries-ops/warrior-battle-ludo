@@ -3107,3 +3107,15 @@ Here are concise, practical notes for designing a fair rewarded ad and coin econ
 *   **Dynamic Soft-Currency Sinks:** Balance the coin inflow by introducing continuous sinks: entry fees for higher-tier multiplayer boards, cosmetic dice/pawn upgrades, and power-ups for casual play.
 *   **Ad-Freeing Milestone (Piggy Bank):** Introduce a "Ludo Vault" that accumulates coins as the player wins matches; let them watch an ad or pay a small microtransaction to unlock it, bridging ads and IAP gently.
 *   **Capacitor-Specific Ad Caching:** Implement Google AdMob via Capacitor plugins with aggressive pre-loading and fallback logic so players never see a blank screen or experience app freezes during rewarded flows.
+
+
+---
+### [2027-01-01 21:28 UTC] Online multiplayer room sync and reconnect handling with Firebase Realtime DB
+
+Here are concise, practical notes for implementing online multiplayer sync and reconnects for *Warrior Battle Ludo* using Firebase Realtime Database:
+
+*   **Establish Presence via `.info/connected`:** Write a boolean `true` to `/rooms/{roomId}/players/{uid}/isOnline` on connection, and use `.onDisconnect().set(false)` to automatically flag disconnected players when the app drops or backgrounds.
+*   **Implement a 15-Second Reconnect Grace Period:** When a player drops (`isOnline: false`), pause the turn timer and start a local countdown. If they reconnect within 15 seconds, restore their state; otherwise, auto-skip their turn or trigger an AI replacement.
+*   **Atomic State Updates for Dice & Moves:** Use Firebase transactions (`runTransaction`) for critical game actions (rolling dice, moving pieces) to prevent race conditions and ensure server-authoritative state sequencing.
+*   **Handle Capacitor App Lifecycle States:** Listen to `appStateChange` events in your Capacitor app. When the app goes to the background, pause heavy polling; on resume, immediately force a manual Firebase `once()` sync to catch up on missed room data.
+*   **Clean Up Inactive Rooms:** Store a `lastUpdated` timestamp on every move. Run a scheduled Firebase Cloud Function (or client-side check by the room host) to delete rooms inactive for more than 30 minutes to keep your database lean.
