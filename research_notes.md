@@ -3119,3 +3119,11 @@ Here are concise, practical notes for implementing online multiplayer sync and r
 *   **Atomic State Updates for Dice & Moves:** Use Firebase transactions (`runTransaction`) for critical game actions (rolling dice, moving pieces) to prevent race conditions and ensure server-authoritative state sequencing.
 *   **Handle Capacitor App Lifecycle States:** Listen to `appStateChange` events in your Capacitor app. When the app goes to the background, pause heavy polling; on resume, immediately force a manual Firebase `once()` sync to catch up on missed room data.
 *   **Clean Up Inactive Rooms:** Store a `lastUpdated` timestamp on every move. Run a scheduled Firebase Cloud Function (or client-side check by the room host) to delete rooms inactive for more than 30 minutes to keep your database lean.
+
+
+---
+### [2027-01-01 22:28 UTC] Power-up tile balancing (Dash, Swap, Shield, Double Roll) in battle Ludo
+
+Here are concise, actionable balancing notes for 'Warrior Battle Ludo':
+
+*   **Implement a Dynamic Rarity Tiers System:** Assign spawn weights to tiles
