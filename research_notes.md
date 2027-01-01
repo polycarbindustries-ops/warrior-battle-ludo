@@ -3095,3 +3095,15 @@ Here are concise, actionable notes for achieving fast 60 FPS in *Warrior Battle 
 *   **RequestAnimationFrame over Timers:** Drive all token sliding animations and particle effects exclusively via `requestAnimationFrame` instead of `setInterval` or `setTimeout` to sync updates with the Android display refresh rate.
 *   **Optimize CSS Shadows and Blurs:** Avoid heavy CSS `box-shadow`, `border-radius`, and `backdrop-filter` on moving tokens or the game board, as these trigger expensive software redraws in the WebView on mobile GPUs.
 *   **Capacitor WebView Settings:** Ensure your Capacitor configuration uses the modern Android system WebView and disable overscroll glow (`overscroll-behavior: none;`) to prevent unnecessary compositing passes during touch drags.
+
+
+---
+### [2027-01-01 20:29 UTC] Fair rewarded ads and coin economy design for casual board games
+
+Here are concise, practical notes for designing a fair rewarded ad and coin economy for *Warrior Battle Ludo*:
+
+*   **Cap Daily Ad Rewards:** Limit players to 5-7 rewarded ads per day for currency (e.g., watching an ad for +500 gold) to prevent economy inflation and protect your eCPM.
+*   **Contextual Ad Triggers:** Offer rewarded ads *only* at points of high friction or delight: double winnings after a close win, or a free "revive/extra roll" when narrowly losing a match.
+*   **Dynamic Soft-Currency Sinks:** Balance the coin inflow by introducing continuous sinks: entry fees for higher-tier multiplayer boards, cosmetic dice/pawn upgrades, and power-ups for casual play.
+*   **Ad-Freeing Milestone (Piggy Bank):** Introduce a "Ludo Vault" that accumulates coins as the player wins matches; let them watch an ad or pay a small microtransaction to unlock it, bridging ads and IAP gently.
+*   **Capacitor-Specific Ad Caching:** Implement Google AdMob via Capacitor plugins with aggressive pre-loading and fallback logic so players never see a blank screen or experience app freezes during rewarded flows.
