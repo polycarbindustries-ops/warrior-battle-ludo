@@ -3025,3 +3025,15 @@ Here are concise, actionable balancing notes for **Warrior Battle Ludo**:
 *   **Shield Tile (Invulnerability):** Cap the duration at strictly **1 full circuit** or **1 turn cycle**, and display a clear glowing aura on the token via CSS/Canvas so mobile players instantly notice it.
 *   **Double Roll (Bonus Turn):** Restrict consecutive triggers to a maximum of **2 in a row** to prevent runaway RNG luck from ruining match pacing.
 *   **Capacitor Performance Check:** Ensure all tile particle/activation animations run on CSS/RequestAnimationFrame to maintain a steady 60 FPS on low-end Android devices during chaotic multiplayer board states.
+
+
+---
+### [2027-01-01 15:40 UTC] Viral short-form video hooks (Reels/YouTube Shorts) for showcasing Warrior Battle Ludo
+
+Here are concise, actionable viral video hooks for **Warrior Battle Ludo**:
+
+*   **The "Betrayal" Hook:** Start a 3-second clip of a close-up angry face, cut immediately to the game screen where a player hits a "Home" token right before the finish line. *On-screen text: "Friendships ended over this move."*
+*   **The 3v1 Clutch:** Show a panicked player surrounded by three enemy warrior tokens, rolling the exact number needed to take all three out in one turn. *On-screen text: "Never tell me the odds in Ludo."*
+*   **Real vs. Digital Rage:** Split-screen: Top half shows a friend throwing a pillow in real life; bottom half shows the exact in-game moment their Ludo warrior got sent back to base. *On-screen text: "Ludo is not a peaceful game."*
+*   **The Speed-Run Flex:** Fast-forward through a high-stakes, aggressive match set to trending chaotic audio, highlighting how fast combat-Ludo moves compared to classic Ludo. *On-screen text: "Classic Ludo is boring. We added combat."*
+*   **Interactive "Choose the Move":** Pause the video right when the player has two choices (play safe vs. attack the enemy). *On-screen text: "What's the right play? Pause and comment."* (Drives algorithm engagement).
