@@ -2965,3 +2965,15 @@ Here are concise, actionable notes for *Warrior Battle Ludo*:
 *   **Anticipation Ticks:** Play a rapid, ascending sequence of woodblock or drum-roll ticks while the dice rolls or when a token is auto-moving, cutting off abruptly the moment the action resolves.
 *   **Spatial Audio Cues:** Pitch-shift the token-move sound slightly higher each time a player completes a lap or moves closer to the home stretch to create a subconscious sense of progression and urgency.
 *   **Performance & Battery Guard:** Preload all audio assets using Web Audio API (avoid HTML5 `<audio>` lag) and cap haptic triggers to a 50ms minimum cooldown to prevent thread-blocking and battery drain on low-end Android devices.
+
+
+---
+### [2027-01-01 10:41 UTC] Smart AI bot heuristics for Ludo (capture priority, safe tiles, home run)
+
+Here are concise, actionable AI heuristics for *Warrior Battle Ludo*:
+
+*   **Prioritize Captures (The "Kill" Rule):** Assign the highest score to any move that captures an opponent's token. If a bot token can land on an opponent's exact tile within 1–6 steps, force that move to set the enemy back to base and gain a bonus turn.
+*   **Safe Tile Camping & Shielding:** Treat *Stars*, *Globes*, and *Home Columns* as high-priority safe zones. When multiple bot tokens are vulnerable, prioritize moving the one currently exposed on an unsafe tile to the nearest safe tile.
+*   **Risk-Reward Distance Matrix:** Calculate distance to home for all movable tokens. If no capture or safe-tile move exists, prefer advancing the token closest to the home stretch *unless* moving it exposes it to a high-probability enemy attack (enemy is 1-6 tiles behind).
+*   **Base Exit Efficiency:** Only deploy a new token from the base if the starting roll (usually a 6) cannot be used to make a high-value tactical move (like a capture or entering the home path). Avoid crowding the starting zone.
+*   **Home Run Aggression:** Once a token enters the home column, make its advancement top priority. Prevent the AI from overshooting exact-number requirements by calculating the exact dice roll needed and holding back tokens if necessary.
