@@ -3071,3 +3071,15 @@ Here are concise, actionable notes for **Warrior Battle Ludo**:
 *   **Subtle Motion Cues:** Implement CSS/JS spring-physics for the dice cup shake; trigger a rapid, low-intensity haptic tick (`HapticFeedback.impact({ style: 'light' })`) on each shake oscillation to simulate physical texture.
 *   **Turn-State Audio Feedback:** Use distinct, pitch-ascending chime notes for safe-zone arrivals and a rewarding, triumphant brass stinger for home-stretching a warrior pawn.
 *   **Capacitor Haptics Fallback:** Always wrap Capacitor Haptics calls in a `try/catch` block with a toggle in settings; ensure older Android devices gracefully fall back to silent animations without dropping frames.
+
+
+---
+### [2027-01-01 18:34 UTC] Smart AI bot heuristics for Ludo (capture priority, safe tiles, home run)
+
+Here are concise, actionable AI heuristics for *Warrior Battle Ludo*:
+
+*   **Scoring-Based Move Evaluation:** Assign a numeric weight to every legal move. Sum the scores for: *Capture (+50)*, *Safe Tile (+20)*, *Moving closer to home (+1 per tile)*, and *Exposing a token to danger (-30)*. Always pick the highest-scoring move.
+*   **Aggressive Capture Priority:** Scan the board for enemy tokens within 1–6 tiles ahead of any AI token. If a kill is possible, heavily weight that move to secure the capture, send the enemy back to base, and earn an extra turn.
+*   **Safe Zone & Star Camping:** Prioritize moving tokens onto designated star or global safe tiles when vulnerable opponents are within striking distance (1–6 dice roll behind). Treat these tiles as defensive checkpoints.
+*   **Token Staggering (Risk Management):** Avoid stacking all AI tokens on the same tile (unless playing a specific capture-stack variant). Keep them spaced out by at least 6 tiles so a single enemy lucky roll can't wipe out multiple AI pieces.
+*   **Home Run & Lock-Down Strategy:** Once a token enters the home column, prioritize advancing it to the finish. For remaining board tokens, calculate if the risk of moving outweighs the reward; if close to winning, play defensively by hiding on safe tiles rather than aggressively hunting.
