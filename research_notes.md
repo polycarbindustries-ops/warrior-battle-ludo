@@ -2905,3 +2905,15 @@ Here are concise, actionable tips for achieving 60 FPS board rendering and anima
 *   **Throttle Touch Events and Prevent Default:** Disable pinch-to-zoom and touch-action delays in CSS (`touch-action: manipulation`). Use `requestAnimationFrame` to throttle touch/click handlers so inputs are only processed once per frame sync.
 *   **Optimize Capacitor WebView Settings:** In your `MainActivity.java`, ensure hardware acceleration is enabled (`getWindow().setFlags(WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED, ...)`). Additionally, test with Android's modern WebView implementation and avoid heavy JS bridge calls during active animations.
 *   **Minimize DOM Thrashing and Garbage Collection:** Pre-allocate game objects and reuse DOM elements or particle pools. Avoid layout reads (`offsetTop`, `getBoundingClientRect`) inside your 60 FPS animation loops to prevent forced synchronous layouts.
+
+
+---
+### [2027-01-01 04:51 UTC] Fair rewarded ads and coin economy design for casual board games
+
+Here are concise, actionable notes for designing a fair rewarded ad and coin economy for *Warrior Battle Ludo*:
+
+*   **Cap Daily Ad Rewards:** Limit players to 5–8 rewarded ads per day (e.g., for gold/revives) to prevent economy inflation and burnout, while keeping high-intent players engaged.
+*   **Tie Ads to Gameplay Recovery, Not Paywalls:** Offer rewarded ads for high-value micro-moments—like rerolling a bad dice throw, recovering a captured token, or doubling win coins—making the ad feel like a tactical tool rather than a chore.
+*   **Dynamic Coin Sinks:** Implement continuous coin drains via cosmetic unlocks (custom dice, warrior skins, board themes) and entry fees for higher-tier multiplayer arenas to keep the currency circulating.
+*   **Guaranteed Payouts for Losses:** Give a small consolation coin payout for losing a match (scaled by progress), ensuring free-to-play players never hit a complete "soft lock" where they can't afford match entry fees.
+*   **Value Transparency:** Clearly label ad buttons with exact rewards (e.g., *"+500 Gold"* or *"+1 Free Reroll"*) so players instantly perceive the value before committing to the watch.
