@@ -3013,3 +3013,15 @@ Here are concise, practical notes for implementing Firebase Realtime DB sync and
 *   **Handle App Backgrounding (Capacitor Lifecycle):** Android aggressively kills background apps. Use `@capacitor/app` to listen for `appStateChange`. If the app goes to the background, manually pause WebSocket syncing or write a short 15-second grace period timer before declaring the player disconnected.
 *   **State Recovery on Reconnect:** On app restart/reconnect, query `/rooms/{roomId}` once. If the game is ongoing, hydrate the local Capacitor webview state immediately using the fetched snapshot instead of replaying all past game events.
 *   **Implement a 30-Second Reconnection Grace Period:** When a player disconnects, show a non-blocking UI overlay ("Player Reconnecting...") and start a 30-second countdown in the DB. If they don't reconnect, the host safely auto-moves their turn or boots them to the lobby.
+
+
+---
+### [2027-01-01 14:43 UTC] Power-up tile balancing (Dash, Swap, Shield, Double Roll) in battle Ludo
+
+Here are concise, actionable balancing notes for **Warrior Battle Ludo**:
+
+*   **Dash Tile (+3 Steps):** Limit to once per turn and disable if it overshoots the exact count needed for the home stretch to prevent accidental soft-locks.
+*   **Swap Tile (Position Exchange):** Exclude players who currently possess an active *Shield* to prevent frustrating, inescapable positioning loops.
+*   **Shield Tile (Invulnerability):** Cap the duration at strictly **1 full circuit** or **1 turn cycle**, and display a clear glowing aura on the token via CSS/Canvas so mobile players instantly notice it.
+*   **Double Roll (Bonus Turn):** Restrict consecutive triggers to a maximum of **2 in a row** to prevent runaway RNG luck from ruining match pacing.
+*   **Capacitor Performance Check:** Ensure all tile particle/activation animations run on CSS/RequestAnimationFrame to maintain a steady 60 FPS on low-end Android devices during chaotic multiplayer board states.
