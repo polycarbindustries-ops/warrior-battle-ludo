@@ -3127,3 +3127,15 @@ Here are concise, practical notes for implementing online multiplayer sync and r
 Here are concise, actionable balancing notes for 'Warrior Battle Ludo':
 
 *   **Implement a Dynamic Rarity Tiers System:** Assign spawn weights to tiles
+
+
+---
+### [2027-01-01 23:26 UTC] Viral short-form video hooks (Reels/YouTube Shorts) for showcasing Warrior Battle Ludo
+
+Here are concise, actionable short-form video hooks for **Warrior Battle Ludo**:
+
+*   **The "Betrayal/Revenge" Hook:** Show a clip of a player getting their winning piece sent back to base right before victory, paired with text: *"Friendships ended over this move."* Follow with fast-paced gameplay of the brutal counter-attack.
+*   **The "Mechanic Twist" Hook:** Highlight the combat/warrior element immediately. Show standard Ludo movement instantly transforming into a battle animation with the text: *"Normal Ludo is boring. We added WAR."*
+*   **The "Split-Screen Rage" Hook:** Use a 9:16 split-screen showing the actual board game on top and real-world friends screaming/laughing over a phone on the bottom. Caption: *"Never play this with your best friend."*
+*   **The 3-Second Sound-Sync Hook:** Start a Reel with the iconic "vine boom" sound effect synced to a piece capturing an opponent, zooming into the facial expression of the warrior token. 
+*   **The "Direct Challenge" Hook:** Look at the camera holding a phone and say: *"I bet you can't beat me in Warrior Ludo without losing a piece."* (Drives comments and engagement as users reply to accept the challenge).
