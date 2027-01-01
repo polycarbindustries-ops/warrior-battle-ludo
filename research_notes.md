@@ -3001,3 +3001,15 @@ Here are concise, actionable notes for designing a fair rewarded ad and coin eco
 *   **Dynamic Ad Pacing:** Trigger ad prompts naturally when the player hits a "poverty threshold" (e.g., falling below 100 coins), rather than spamming unprompted banners that frustrate casual board gamers.
 *   **Implement a "Piggy Bank" Mechanic:** Let players accumulate bonus coins by winning matches, which they can then *unlock* by watching a rewarded ad or paying a small IAP. This dramatically increases ad engagement rates.
 *   **Capitor-Specific AdMob Integration:** Use the official `capacitor-community/admob` plugin with test mode enabled during development. Implement a pre-loading queue so rewarded ads trigger instantly without freezing the Android UI during matches.
+
+
+---
+### [2027-01-01 13:50 UTC] Online multiplayer room sync and reconnect handling with Firebase Realtime DB
+
+Here are concise, practical notes for implementing Firebase Realtime DB sync and reconnection in *Warrior Battle Ludo*:
+
+*   **Implement Host-Authoritative State:** Designate Room Creator (Player 1) as the host who writes game state (dice rolls, token moves) to `/rooms/{roomId}/gameState`. Clients only write *intents* (e.g., `/rooms/{roomId}/moves`), preventing race conditions and desyncs.
+*   **Leverage `.info/connected` for Instant Drop Detection:** Use Firebase’s presence system to track online status. Set a `onDisconnect()` trigger at `/rooms/{roomId}/players/{uid}/isOnline = false` so the DB instantly flags a dropped player the millisecond connection is lost.
+*   **Handle App Backgrounding (Capacitor Lifecycle):** Android aggressively kills background apps. Use `@capacitor/app` to listen for `appStateChange`. If the app goes to the background, manually pause WebSocket syncing or write a short 15-second grace period timer before declaring the player disconnected.
+*   **State Recovery on Reconnect:** On app restart/reconnect, query `/rooms/{roomId}` once. If the game is ongoing, hydrate the local Capacitor webview state immediately using the fetched snapshot instead of replaying all past game events.
+*   **Implement a 30-Second Reconnection Grace Period:** When a player disconnects, show a non-blocking UI overlay ("Player Reconnecting...") and start a 30-second countdown in the DB. If they don't reconnect, the host safely auto-moves their turn or boots them to the lobby.
