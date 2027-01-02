@@ -3192,3 +3192,15 @@ Here are concise, actionable notes for achieving 60 FPS in 'Warrior Battle Ludo'
     ```
 *   **Implement Dirty-Rectangles for Canvas (If applicable):** If rendering the Ludo board via HTML5 Canvas, avoid clearing and redrawing the entire grid every frame. Only redraw the specific bounding box coordinates where pawns are actively moving.
 *   **Cap Device Pixel Ratio (DPR):** Prevent high-end or folded Android devices from rendering at unnecessarily high resolutions (e.g., DPR 3 or 4). Cap the canvas rendering context resolution at `window.devicePixelRatio = Math.min(window.devicePixelRatio, 2);` to drastically save GPU fill-rate.
+
+
+---
+### [2027-01-02 04:39 UTC] Fair rewarded ads and coin economy design for casual board games
+
+Here are concise, practical, actionable notes for **Warrior Battle Ludo**’s rewarded ads and coin economy:
+
+*   **Cap Daily Ad Views & Value:** Limit rewarded ads to **5 views per day** per player. Make each view yield enough coins for roughly 1 match entry to prevent grinding fatigue while keeping the reward high-value.
+*   **Contextual Ad Triggers (No Pop-ups):** Never force ads. Only offer rewarded ads at moments of friction: *Bankruptcy* (watch to get a "Second Chance" or bailout coin pack) or *Win Streak Bonus* (double your match winnings).
+*   **Dynamic Sink Balancing:** Tie coin sinks directly to progression (e.g., custom dice skins, board themes, and emoji packs). Ensure high-tier items act as permanent prestige sinks so wealthy players always have something to spend on.
+*   **In-Game Utility Over P2W:** Keep gameplay strictly skill/dice-based. Use coins exclusively for match stakes, cosmetics, and tournament entry fees to maintain competitive integrity and high player retention.
+*   **Capacitor AdMob Integration:** Use the official `capacitor-community/admob` plugin. Preload rewarded ads during the main menu idle state so tapping the ad button triggers playback instantly without stuttering on lower-end Android devices.
