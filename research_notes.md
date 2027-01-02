@@ -3221,3 +3221,15 @@ Here are concise, practical notes for implementing online multiplayer sync and r
     On app restart or resume from background, fetch the entire `/rooms/{roomID}` snapshot once, re-initialize the local game engine state, and attach a `child_changed` listener to catch up on missed actions.
 *   **Manage Capacitor Lifecycle States:** 
     Listen to Capacitor's `App.addListener('appStateChange')`. If the app goes to the background, pause heavy polling, but maintain the Firebase socket connection for up to 5 seconds before allowing standard OS suspension.
+
+
+---
+### [2027-01-02 06:40 UTC] Power-up tile balancing (Dash, Swap, Shield, Double Roll) in battle Ludo
+
+Here are concise, actionable balancing notes for **Warrior Battle Ludo**:
+
+*   **Cap Dash Range to 3-5 Spaces:** Prevent board-breaking skips by limiting Dash to short jumps. This maintains tactical positioning without allowing players to effortlessly bypass choke points or safely enter the home stretch.
+*   **Prevent Soft-Locks on Swap:** Restrict the Swap mechanic so it cannot target tokens currently sitting inside Safe Zones or the Final Home path. This avoids frustrating, inescapable stalemates late in the match.
+*   **Limit Shield to 1 Turn or 1 Hit:** Make the Shield absorb exactly *one* capture attempt or expire after a single full round. This prevents players from parking armored tokens indefinitely on high-traffic choke tiles.
+*   **Risk/Reward Double Roll:** If a player uses Double Roll and lands on a penalty tile (or rolls doubles and fails to move), force a minor setback, such as moving backward 2 spaces. This curbs luck-stacking and adds genuine tactical risk.
+*   **Dynamic Tile Spawns via RNG:** Refresh power-up tiles on the board every 5 turns rather than keeping them static. This forces mobile players to constantly adapt their strategy instead of camping on high-value squares.
