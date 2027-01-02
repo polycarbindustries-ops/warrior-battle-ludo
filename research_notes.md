@@ -3204,3 +3204,20 @@ Here are concise, practical, actionable notes for **Warrior Battle Ludo**’s re
 *   **Dynamic Sink Balancing:** Tie coin sinks directly to progression (e.g., custom dice skins, board themes, and emoji packs). Ensure high-tier items act as permanent prestige sinks so wealthy players always have something to spend on.
 *   **In-Game Utility Over P2W:** Keep gameplay strictly skill/dice-based. Use coins exclusively for match stakes, cosmetics, and tournament entry fees to maintain competitive integrity and high player retention.
 *   **Capacitor AdMob Integration:** Use the official `capacitor-community/admob` plugin. Preload rewarded ads during the main menu idle state so tapping the ad button triggers playback instantly without stuttering on lower-end Android devices.
+
+
+---
+### [2027-01-02 05:35 UTC] Online multiplayer room sync and reconnect handling with Firebase Realtime DB
+
+Here are concise, practical notes for implementing online multiplayer sync and reconnects in *Warrior Battle Ludo* using Firebase Realtime DB:
+
+*   **Handle Disconnections Gracefully with `.onDisconnect()`:** 
+    Use Firebase's built-in `.onDisconnect()` to instantly update player status (`status: "disconnected"`) and start a 30-second reconnect countdown timer in the room node if the client drops connection.
+*   **Implement Optimistic UI with Server-Side Validation:** 
+    Move token movement pieces locally for instant feedback, but write the intended move to a `/pending_moves` queue in Firebase. Let a transaction rule validate dice rolls and board collisions to prevent cheating.
+*   **Atomic State Updates via Transactions:** 
+    Use `runTransaction()` for critical game states (e.g., capturing an opponent's piece, winning the game) to prevent race conditions when two players trigger events simultaneously.
+*   **Smart State Hydration on Reconnect:** 
+    On app restart or resume from background, fetch the entire `/rooms/{roomID}` snapshot once, re-initialize the local game engine state, and attach a `child_changed` listener to catch up on missed actions.
+*   **Manage Capacitor Lifecycle States:** 
+    Listen to Capacitor's `App.addListener('appStateChange')`. If the app goes to the background, pause heavy polling, but maintain the Firebase socket connection for up to 5 seconds before allowing standard OS suspension.
