@@ -3163,3 +3163,15 @@ Here are concise, practical notes for polishing **Warrior Battle Ludo** on Andro
 *   **Thematic Audio Layering:** Pair every action with a dual-layer sound effect (UI click + fantasy weight). Use a satisfying *clack* for token movement, a metallic sword clash on capture, and an escalating drumroll during the auto-roll countdown.
 *   **Predictable Animation Tweens:** Use CSS transitions or JS requestAnimationFrame with `cubic-bezier(0.34, 1.56, 0.64, 1)` for token hops. This adds a slight, delightful "overshoot" bounce when landing on a tile.
 *   **Performance Budget & Audio Pooling:** Pre-load all short SFX using HTML5 Audio or Web Audio API with an audio sprite sheet. Limit simultaneous physics calculations to the active dice container to maintain a locked 60 FPS on low-end Android devices.
+
+
+---
+### [2027-01-02 02:39 UTC] Smart AI bot heuristics for Ludo (capture priority, safe tiles, home run)
+
+Here are concise, actionable AI heuristics for *Warrior Battle Ludo*:
+
+*   **Prioritize Captures (High Weight):** Assign the highest score to moves that knock an opponent back to base. If a bot token can land on an enemy-occupied tile, execute it immediately unless a home-run condition overrides it.
+*   **Safe Tile Camping & Shielding:** Value star/globe and home-column tiles significantly higher than standard tracks. Program the AI to favor ending its turn on safe zones, especially when vulnerable enemy tokens are 1–6 steps behind.
+*   **Home Run Aggression:** Once a token enters the home stretch, lock its target priority to maximizing progress toward the finish. Prevent bots from needlessly circling the board if a safe winning move is available.
+*   **Risk vs. Reward Distance Scoring:** For non-capture, non-safe moves, calculate a heuristic score: `Score = (Distance Traveled) - (Danger Factor of Landing Tile)`. The Danger Factor increases if the landing spot is within 1–6 tiles of *any* opponent token.
+*   **Tactical Stacking (The "Blockade" Rule):** If the game rules allow two same-color tokens on one tile to form a block, give the AI a strong bonus to move the trailing token onto the leading token to trap advancing enemies.
