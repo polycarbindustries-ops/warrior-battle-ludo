@@ -3175,3 +3175,20 @@ Here are concise, actionable AI heuristics for *Warrior Battle Ludo*:
 *   **Home Run Aggression:** Once a token enters the home stretch, lock its target priority to maximizing progress toward the finish. Prevent bots from needlessly circling the board if a safe winning move is available.
 *   **Risk vs. Reward Distance Scoring:** For non-capture, non-safe moves, calculate a heuristic score: `Score = (Distance Traveled) - (Danger Factor of Landing Tile)`. The Danger Factor increases if the landing spot is within 1–6 tiles of *any* opponent token.
 *   **Tactical Stacking (The "Blockade" Rule):** If the game rules allow two same-color tokens on one tile to form a block, give the AI a strong bonus to move the trailing token onto the leading token to trap advancing enemies.
+
+
+---
+### [2027-01-02 03:38 UTC] Fast 60 FPS board rendering and animation tips for Capacitor Android WebView
+
+Here are concise, actionable notes for achieving 60 FPS in 'Warrior Battle Ludo' on Capacitor Android:
+
+*   **Move to CSS/Canvas GPU Layers:** Force hardware acceleration for the board and moving pieces by applying `will-change: transform;` or `transform: translateZ(0);` to create isolated compositing layers and avoid CPU layout thrashing.
+*   **Use CSS/JS RequestAnimationFrame Interp:** Animate pawn movements using `requestAnimationFrame` and CSS `transform` (translations/scales) rather than top/left properties, ensuring animations bypass the layout and paint phases.
+*   **Optimize WebView Rendering Settings:** In your Capacitor `MainActivity.java`, enable hardware acceleration and optimize WebView settings:
+    ```java
+    WebView webView = this.getBridge().getWebView();
+    webView.setLayerType(View.LAYER_TYPE_HARDWARE, null);
+    webView.getSettings().setCacheMode(WebSettings.LOAD_CACHE_ELSE_NETWORK);
+    ```
+*   **Implement Dirty-Rectangles for Canvas (If applicable):** If rendering the Ludo board via HTML5 Canvas, avoid clearing and redrawing the entire grid every frame. Only redraw the specific bounding box coordinates where pawns are actively moving.
+*   **Cap Device Pixel Ratio (DPR):** Prevent high-end or folded Android devices from rendering at unnecessarily high resolutions (e.g., DPR 3 or 4). Cap the canvas rendering context resolution at `window.devicePixelRatio = Math.min(window.devicePixelRatio, 2);` to drastically save GPU fill-rate.
