@@ -3288,3 +3288,15 @@ Here are concise, actionable AI heuristics for *Warrior Battle Ludo*:
 *   **Home Run Aggression:** Once a token enters the home stretch (colored path), calculate the exact dice roll needed to home it. Prioritize exact-roll finishes to clear board clutter and lock in guaranteed points.
 *   **Risk/Reward Distance Scoring:** For non-capture, non-safe moves, calculate a score for each token: `Score = (Distance Traveled) - (Vulnerability Factor * Distance to Nearest Enemy Behind)`. This prevents the AI from blindly rushing its lead token into danger.
 *   **Blockade Formation:** If two AI tokens land on the same tile, form a blockade (if game rules allow). Adjust AI weights to keep these pairs locked together as long as possible to block human player progression.
+
+
+---
+### [2027-01-02 11:25 UTC] Fast 60 FPS board rendering and animation tips for Capacitor Android WebView
+
+Here are concise, actionable notes for achieving 60 FPS in **Warrior Battle Ludo** on Capacitor Android:
+
+*   **Enforce Hardware Acceleration & CSS Isolation:** Force GPU rendering on game containers (`transform: translate3d(0,0,0)` or `will-change: transform`). Isolate dynamic layers (pawns, dice rolling) from the static board using absolute positioning and separate DOM sub-trees to prevent full-page repaints.
+*   **Opt for Canvas/WebGL Over DOM for Pawns:** Render the static Ludo board via HTML5 Canvas (or Pixi.js/Phaser), reserving DOM elements only for UI overlays. If using DOM for pawns, animate exclusively via CSS `transform` and `opacity`—never animate `top`, `left`, `width`, or `height`.
+*   **Throttle Capacitor Bridge Traffic:** Minimize JS-to-Native bridge calls (Haptics, Audio, Storage) during active animations. Batch state updates and cache Capacitor plugin responses to avoid blocking the WebView's main UI thread.
+*   **Optimize Android WebView & Asset Memory:** In your Capacitor `MainActivity.java`, ensure hardware acceleration is explicitly enabled. Compress texture atlases to ETC2/ASTC formats, keep DOM node counts low, and strictly clean up event listeners/timers when switching game screens.
+*   **Synchronize with `requestAnimationFrame`:** Drive all custom animation loops and pawn movement interpolations using `requestAnimationFrame` (rAF) combined with delta-time calculations, ensuring smooth frame pacing regardless of Android device refresh rates (60Hz/120Hz).
