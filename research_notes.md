@@ -3300,3 +3300,15 @@ Here are concise, actionable notes for achieving 60 FPS in **Warrior Battle Ludo
 *   **Throttle Capacitor Bridge Traffic:** Minimize JS-to-Native bridge calls (Haptics, Audio, Storage) during active animations. Batch state updates and cache Capacitor plugin responses to avoid blocking the WebView's main UI thread.
 *   **Optimize Android WebView & Asset Memory:** In your Capacitor `MainActivity.java`, ensure hardware acceleration is explicitly enabled. Compress texture atlases to ETC2/ASTC formats, keep DOM node counts low, and strictly clean up event listeners/timers when switching game screens.
 *   **Synchronize with `requestAnimationFrame`:** Drive all custom animation loops and pawn movement interpolations using `requestAnimationFrame` (rAF) combined with delta-time calculations, ensuring smooth frame pacing regardless of Android device refresh rates (60Hz/120Hz).
+
+
+---
+### [2027-01-02 12:34 UTC] Fair rewarded ads and coin economy design for casual board games
+
+Here are concise, practical notes for designing a fair rewarded ad and coin economy for *Warrior Battle Ludo*:
+
+*   **Cap Daily Ad Rewards:** Limit players to 3–5 rewarded ads per day for currency (e.g., gold to buy dice skins or warrior tokens) to prevent farming, protect your eCPM, and maintain a healthy in-game scarcity.
+*   **Offer Utility, Not Pay-to-Win:** Use earned coins strictly for cosmetic upgrades (custom boards, animations, chat stamps) or match entry fees. Never sell gameplay-altering advantages to keep matches balanced and skill-based.
+*   **Implement "Resurrection" or "Retry" Ads:** Allow players to watch a rewarded ad to continue a losing match *once* per game or recover lost entry fees after a bad dice roll, tying the ad value directly to immediate emotional relief.
+*   **Use Capacitor AdMob/AdColony Plugins:** Integrate lightweight native plugins to ensure smooth, non-blocking ad loads on lower-end Android devices. Prefetch interstitial and rewarded ads during menu navigation to eliminate loading lag.
+*   **Balance the Core Economy Loop:** Set match entry fees low and win rewards high enough to sustain casual players, but introduce high-tier, exclusive cosmetic sinks for hardcore players to spend accumulated wealth, preventing hyper-inflation.
