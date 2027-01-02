@@ -3151,3 +3151,15 @@ Here are concise, actionable UI/UX retention hooks inspired by Ludo King, tailor
 *   **High-Impact Tactile Feedback (Crucial for HTML5):** Ludo King feels snappy because of audio-visual sync. Add native Android haptic feedback (via Capacitor Haptics plugin) and crisp sound effects for dice rolls, token captures, and home-runs to make basic moves feel intensely satisfying.
 *   **Asynchronous "Ghost" Quick Matches:** Reduce churn from player dropouts by implementing bot backfills that mimic human speed and emojis. If a player disconnects on mobile, seamlessly swap in a smart AI without breaking the game flow or displaying a loading screen.
 *   **Social Bragging Rights (Clans/Factions):** Add a lightweight clan system where players pick a warrior faction (e.g., Knights vs. Samurai). Show a weekly global map control percentage; give players a personal stake in logging in daily to contribute wins for their faction's leaderboard.
+
+
+---
+### [2027-01-02 01:49 UTC] Best sound effects, haptics, and dice physics juice for mobile Ludo games
+
+Here are concise, practical notes for polishing **Warrior Battle Ludo** on Android:
+
+*   **Tactile Haptics (Capacitor Haptics Plugin):** Trigger subtle `ImpactStyle.Medium` when a token is selected, a heavy `ImpactStyle.Heavy` on captures/sixes, and a light `NotificationType.Success` upon winning a match. Keep vibrations under 50ms to prevent battery drain and sluggish feel.
+*   **Juicy Dice Physics (Matter.js or Cannon.js):** Don't just show an animation; simulate a 3D dice roll on a 2D plane. Add randomized initial torque, heavy gravity, and screen-edge bounce sounds that scale in pitch based on collision velocity.
+*   **Thematic Audio Layering:** Pair every action with a dual-layer sound effect (UI click + fantasy weight). Use a satisfying *clack* for token movement, a metallic sword clash on capture, and an escalating drumroll during the auto-roll countdown.
+*   **Predictable Animation Tweens:** Use CSS transitions or JS requestAnimationFrame with `cubic-bezier(0.34, 1.56, 0.64, 1)` for token hops. This adds a slight, delightful "overshoot" bounce when landing on a tile.
+*   **Performance Budget & Audio Pooling:** Pre-load all short SFX using HTML5 Audio or Web Audio API with an audio sprite sheet. Limit simultaneous physics calculations to the active dice container to maintain a locked 60 FPS on low-end Android devices.
