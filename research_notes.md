@@ -3267,3 +3267,12 @@ Here are concise, actionable UI/UX retention hooks inspired by Ludo King, tailor
 *   **In-Game Emote & Quick-Chat "Taunt" Wheels:** Ludo King thrives on social friction. Add a floating radial menu with combat-themed emojis, voice lines, and quick-chats (e.g., "Prepare to die!") that players can spam during opponent turns to drive emotional engagement.
 *   **Tiered Progression Map (World/Arena Tour):** Replace a static menu with a linear, scrolling battlefield map (like Candy Crush or Clash Royale). Show friends' avatars progressing along the path to trigger social rivalry and the "just one more match" urge.
 *   **Capacitor-Optimized Haptic Feedback:** Enhance tactile retention. Use the Capacitor Haptics plugin to trigger distinct, satisfying vibrations on critical gameplay moments (rolling a 6, capturing an enemy warrior, and winning) to make the web-based UI feel native and punchy on Android.
+
+
+---
+### [2027-01-02 09:29 UTC] Best sound effects, haptics, and dice physics juice for mobile Ludo games
+
+Here are concise, actionable notes for *Warrior Battle Ludo*:
+
+*   **Tactile Dice Physics & Haptics:** Use lightweight procedural physics (Matter.js or Cannon-light) so the dice bounce realistically off board edges. Trigger a sharp, low-latency `HapticFeedback.impact({ style: 'medium' })` on every table collision, escalating to a heavy thud on the final rest.
+*   **Juicy Roll Triggers:** Implement a "swipe-to-roll" gesture. As the player drags, play a rising metallic rattle sound; release triggers a satisfying wooden tumble sound combined with a continuous light
