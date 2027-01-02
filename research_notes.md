@@ -3276,3 +3276,15 @@ Here are concise, actionable notes for *Warrior Battle Ludo*:
 
 *   **Tactile Dice Physics & Haptics:** Use lightweight procedural physics (Matter.js or Cannon-light) so the dice bounce realistically off board edges. Trigger a sharp, low-latency `HapticFeedback.impact({ style: 'medium' })` on every table collision, escalating to a heavy thud on the final rest.
 *   **Juicy Roll Triggers:** Implement a "swipe-to-roll" gesture. As the player drags, play a rising metallic rattle sound; release triggers a satisfying wooden tumble sound combined with a continuous light
+
+
+---
+### [2027-01-02 10:27 UTC] Smart AI bot heuristics for Ludo (capture priority, safe tiles, home run)
+
+Here are concise, actionable AI heuristics for *Warrior Battle Ludo*:
+
+*   **Prioritize Captures (The "Kill" Rule):** Assign the highest utility score to moves that capture an opponent token. If multiple tokens can capture, prefer the one that sends the opponent furthest back to their yard, maximizing lost progress and frustration.
+*   **Safe Tile Camping vs. Advancing:** Treat Star tiles and Home columns as high-priority sanctuaries. If an AI token is vulnerable on a normal tile, prioritize moving it to safety over advancing a token that is already safe.
+*   **Home Run Aggression:** Once a token enters the home stretch (colored path), calculate the exact dice roll needed to home it. Prioritize exact-roll finishes to clear board clutter and lock in guaranteed points.
+*   **Risk/Reward Distance Scoring:** For non-capture, non-safe moves, calculate a score for each token: `Score = (Distance Traveled) - (Vulnerability Factor * Distance to Nearest Enemy Behind)`. This prevents the AI from blindly rushing its lead token into danger.
+*   **Blockade Formation:** If two AI tokens land on the same tile, form a blockade (if game rules allow). Adjust AI weights to keep these pairs locked together as long as possible to block human player progression.
